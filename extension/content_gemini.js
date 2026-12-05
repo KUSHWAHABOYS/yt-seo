@@ -6,6 +6,21 @@
     try { return Boolean(chrome && chrome.runtime && chrome.runtime.id); } catch (e) { return false; }
   }
 
+  function showBridgeBadge(msg, isDone) {
+    try {
+      let el = document.getElementById('ssiro-bridge-toast');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'ssiro-bridge-toast';
+        el.style.cssText = 'position:fixed;top:14px;right:14px;z-index:999999;padding:8px 14px;border-radius:10px;background:#0f172a;color:#fbbf24;border:1px solid #f59e0b;font:700 12px/1.3 sans-serif;box-shadow:0 8px 24px rgba(0,0,0,0.45);transition:opacity .3s;';
+        document.body.appendChild(el);
+      }
+      el.textContent = msg;
+      el.style.opacity = '1';
+      if (isDone) setTimeout(() => { if (el) el.style.opacity = '0'; }, 4000);
+    } catch (e) {}
+  }
+
   function dataUrlToFile(dataUrl, idx) {
     try {
       const [meta, b64] = dataUrl.split(',');
@@ -43,9 +58,9 @@
     try {
       editor.focus();
       document.execCommand('selectAll', false, null);
-      if (document.execCommand('insertText', false, text)) {
+      if (document.execCommand('insertText', false, text) && (editor.innerText || '').trim().length >= Math.min(20, text.length)) {
         editor.dispatchEvent(new InputEvent('input', { bubbles: true, data: text }));
-        if ((editor.innerText || '').trim().length >= Math.min(20, text.length)) return true;
+        return true;
       }
     } catch (e) {}
     try {
@@ -63,12 +78,29 @@
     } catch (e) { return false; }
   }
 
-  function attachSingleFile(editor, file) {
-    if (!editor) return;
-    const dt = new DataTransfer();
-    dt.items.add(file);
-    editor.focus();
-    editor.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: dt }));
+  function attachFilesToGemini(editor, files) {
+    if (!files || !files.length) return;
+    const fileInput = document.querySelector('input[type="file"]');
+    if (fileInput) {
+      try {
+        const dt = new DataTransfer();
+        files.forEach(f => dt.items.add(f));
+        fileInput.files = dt.files;
+        fileInput.dispatchEvent(new Event('input', { bubbles: true }));
+        fileInput.dispatchEvent(new Event('change', { bubbles: true }));
+        return;
+      } catch (e) {}
+    }
+    files.forEach((f, idx) => {
+      setTimeout(() => {
+        const ed = findGeminiEditor() || editor;
+        if (!ed) return;
+        const dt = new DataTransfer();
+        dt.items.add(f);
+        ed.focus();
+        ed.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: dt }));
+      }, 250 + idx * 450);
+    });
   }
 
   function waitAndClickSend(prompt, attemptsLeft, onSent) {
@@ -82,11 +114,14 @@
       document.querySelector('button.send-button');
     if (sendBtn && !sendBtn.disabled && sendBtn.getAttribute('aria-disabled') !== 'true') {
       sendBtn.click();
+      showBridgeBadge('✅ SSIRO: Prompt & Photos Sent!', true);
       if (onSent) onSent();
       return;
     }
     if (attemptsLeft > 0) {
-      setTimeout(() => waitAndClickSend(prompt, attemptsLeft - 1, onSent), 450);
+      setTimeout(() => waitAndClickSend(prompt, attemptsLeft - 1, onSent), 500);
+    } else {
+      showBridgeBadge('⚠️ SSIRO: Ready — click Send manually!', true);
     }
   }
 
@@ -167,9 +202,10 @@
       ? q.images.map((d, i) => dataUrlToFile(d, i)).filter(Boolean)
       : [];
 
+    showBridgeBadge(`⚡ SSIRO Batch ${q.index + 1}/${q.prompts.length} (${files.length} photos)...`, false);
     insertTextClean(editor, item.text);
-    files.forEach((f, idx) => setTimeout(() => attachSingleFile(findGeminiEditor() || editor, f), 250 + idx * 450));
-    const sendDelay = files.length ? (files.length * 450 + 1100) : 500;
+    attachFilesToGemini(editor, files);
+    const sendDelay = files.length ? (files.length * 450 + 1100) : 600;
     setTimeout(() => {
       waitAndClickSend(item.text, 40, () => {
         let polls = 0;
@@ -203,31 +239,35 @@
 
   function tryInsertAndSend(prompt, images, ts) {
     if (!prompt || !ts || ts <= lastHandledTs) return;
-    if (Date.now() - ts > 60000) return;
+    if (Date.now() - ts > 120000) return;
     const editor = findGeminiEditor();
     if (!editor) { setTimeout(() => tryInsertAndSend(prompt, images, ts), 600); return; }
     lastHandledTs = ts;
     chrome.storage.local.remove(['ssiro_gemini_prompt', 'ssiro_gemini_images', 'ssiro_gemini_ts']);
     const validFiles = Array.isArray(images) ? images.map((d, i) => dataUrlToFile(d, i)).filter(Boolean) : [];
+    showBridgeBadge(`⚡ SSIRO: Inserting prompt & ${validFiles.length} photos...`, false);
     insertTextClean(editor, prompt);
-    validFiles.forEach((f, idx) => setTimeout(() => attachSingleFile(findGeminiEditor() || editor, f), 250 + idx * 450));
-    const sendDelay = validFiles.length ? (validFiles.length * 450 + 1100) : 500;
+    attachFilesToGemini(editor, validFiles);
+    const sendDelay = validFiles.length ? (validFiles.length * 450 + 1100) : 550;
     setTimeout(() => waitAndClickSend(prompt, 40), sendDelay);
   }
 
   function checkStorage() {
     if (!isAlive()) return;
     chrome.storage.local.get(['ssiro_gemini_prompt', 'ssiro_gemini_images', 'ssiro_gemini_ts', 'ssiro_gemini_queue'], (res) => {
-      if (res && res.ssiro_gemini_queue && !queueRunning) {
+      const pTs = Number(res?.ssiro_gemini_ts || 0);
+      const qTs = Number(res?.ssiro_gemini_queue?.ts || 0);
+      if (res?.ssiro_gemini_prompt && pTs >= qTs) {
+        tryInsertAndSend(res.ssiro_gemini_prompt, res.ssiro_gemini_images || [], pTs);
+      } else if (res?.ssiro_gemini_queue && !queueRunning) {
         runBatchQueue(res.ssiro_gemini_queue);
-      } else if (res && res.ssiro_gemini_prompt && res.ssiro_gemini_ts) {
-        tryInsertAndSend(res.ssiro_gemini_prompt, res.ssiro_gemini_images || [], res.ssiro_gemini_ts);
       }
     });
   }
 
   if (isAlive()) {
     chrome.storage.onChanged.addListener((changes, area) => {
+      if (area === 'local' && changes.ssiro_gemini_queue && changes.ssiro_gemini_queue.newValue) { queueRunning = false; }
       if (area === 'local' && ((changes.ssiro_gemini_prompt && changes.ssiro_gemini_prompt.newValue) || (changes.ssiro_gemini_queue && changes.ssiro_gemini_queue.newValue))) {
         checkStorage();
       }

@@ -14,7 +14,7 @@
   <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
   <meta content="web_dashboard" name="shell-type"/>
   <title>YT SEO — Powered by SSIRO • v1.0 | Thumbnail Generator</title>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Bebas+Neue&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Khand:wght@600;700&amp;family=Montserrat:wght@800;900&amp;family=Noto+Sans+Devanagari:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Teko:wght@600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Bangers&amp;family=Bebas+Neue&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Khand:wght@600;700&amp;family=Montserrat:wght@800;900&amp;family=Noto+Sans+Devanagari:wght@600;700;800;900&amp;family=Oswald:wght@700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Poppins:wght@700;800;900&amp;family=Rozha+One&amp;family=Teko:wght@600;700&amp;display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script id="tailwind-config">
@@ -1490,7 +1490,33 @@
         </div>
       </div>
 
-      <!-- CLEAN PRO GENERATE PANEL (AUTO-PILOT SELECTS PATTERN, FONT & CASE AUTOMATICALLY) -->
+      <!-- VIRAL THUMBNAIL FONT & CASE SELECTOR (10 VIRAL HINDI + ENGLISH FONTS + LIVE PREVIEW) -->
+      <div class="p-3 rounded-2xl bg-surface-container-lowest border border-outline-variant/45 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px]">
+          <span class="font-bold uppercase text-tertiary">🔤 Viral Font Style (Sent to ChatGPT):</span>
+          <div id="studioCaseBar" class="flex flex-wrap gap-1">
+            <button type="button" data-fcase="auto" onclick="setStudioFontCase('auto')" class="fcase-btn px-2 py-0.5 rounded bg-tertiary text-on-tertiary font-extrabold">Auto Case</button>
+            <button type="button" data-fcase="upper" onclick="setStudioFontCase('upper')" class="fcase-btn px-2 py-0.5 rounded bg-surface-container text-on-surface-variant border border-outline-variant/50 font-bold">ALL CAPS</button>
+            <button type="button" data-fcase="title" onclick="setStudioFontCase('title')" class="fcase-btn px-2 py-0.5 rounded bg-surface-container text-on-surface-variant border border-outline-variant/50 font-bold">Title (Aa)</button>
+          </div>
+        </div>
+        <div id="studioFontPickerBar" class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+          <button type="button" data-ffont="auto" onclick="setStudioFontFamily('auto')" class="ffont-btn px-2 py-1 rounded-lg bg-tertiary text-on-tertiary font-extrabold">Auto (AI)</button>
+          <button type="button" data-ffont="Khand" onclick="setStudioFontFamily('Khand')" class="ffont-btn px-2 py-1 rounded-lg bg-surface-container text-on-surface-variant border border-outline-variant/50 font-bold">Khand (HI)</button>
+          <button type="button" data-ffont="Teko" onclick="setStudioFontFamily('Teko')" class="ffont-btn px-2 py-1 rounded-lg bg-surface-container text-on-surface-variant border border-outline-variant/50 font-bold">Teko (HI)</button>
+          <button type="button" data-ffont="Poppins" onclick="setStudioFontFamily('Poppins')" class="ffont-btn px-2 py-1 rounded-lg bg-surface-container text-on-surface-variant border border-outline-variant/50 font-bold">Poppins (HI)</button>
+          <button type="button" data-ffont="Rozha One" onclick="setStudioFontFamily('Rozha One')" class="ffont-btn px-2 py-1 rounded-lg bg-surface-container text-on-surface-variant border border-outline-variant/50 font-bold">Rozha One (HI)</button>
+          <button type="button" data-ffont="Noto Black" onclick="setStudioFontFamily('Noto Black')" class="ffont-btn px-2 py-1 rounded-lg bg-surface-container text-on-surface-variant border border-outline-variant/50 font-bold">Noto Black (HI)</button>
+          <button type="button" data-ffont="Anton" onclick="setStudioFontFamily('Anton')" class="ffont-btn px-2 py-1 rounded-lg bg-surface-container text-on-surface-variant border border-outline-variant/50 font-bold">Anton (EN)</button>
+          <button type="button" data-ffont="Bebas Neue" onclick="setStudioFontFamily('Bebas Neue')" class="ffont-btn px-2 py-1 rounded-lg bg-surface-container text-on-surface-variant border border-outline-variant/50 font-bold">Bebas Neue</button>
+          <button type="button" data-ffont="Montserrat" onclick="setStudioFontFamily('Montserrat')" class="ffont-btn px-2 py-1 rounded-lg bg-surface-container text-on-surface-variant border border-outline-variant/50 font-bold">Montserrat</button>
+          <button type="button" data-ffont="Oswald" onclick="setStudioFontFamily('Oswald')" class="ffont-btn px-2 py-1 rounded-lg bg-surface-container text-on-surface-variant border border-outline-variant/50 font-bold">Oswald (EN)</button>
+          <button type="button" data-ffont="Bangers" onclick="setStudioFontFamily('Bangers')" class="ffont-btn px-2 py-1 rounded-lg bg-surface-container text-on-surface-variant border border-outline-variant/50 font-bold">Bangers (EN)</button>
+        </div>
+        <div id="studioFontLivePreview" class="px-3 py-1.5 rounded-xl bg-[#071020] border border-outline-variant/30 text-center truncate text-base tracking-wide"></div>
+      </div>
+
+      <!-- CLEAN PRO GENERATE PANEL -->
       <div class="p-3.5 rounded-2xl bg-surface-container border border-outline-variant/50 space-y-3 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="font-display text-xs font-extrabold text-white tracking-wide">Generate Thumbnail</span>
@@ -1558,24 +1584,7 @@
               <button type="button" data-hlang="english" onclick="setGlobalHookLanguageLock('english')" class="hlang-btn px-2 py-0.5 rounded bg-surface-container text-on-surface-variant border border-outline-variant/50 font-bold">English</button>
             </div>
           </div>
-          <div class="space-y-1.5 font-mono text-[10px]">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-bold uppercase text-tertiary">🔤 Brand Font &amp; Case:</span>
-              <div id="studioCaseBar" class="flex flex-wrap gap-1">
-                <button type="button" data-fcase="auto" onclick="setStudioFontCase('auto')" class="fcase-btn px-2 py-0.5 rounded bg-tertiary text-on-tertiary font-extrabold">Auto</button>
-                <button type="button" data-fcase="upper" onclick="setStudioFontCase('upper')" class="fcase-btn px-2 py-0.5 rounded bg-surface-container text-on-surface-variant border border-outline-variant/50 font-bold">CAPS</button>
-                <button type="button" data-fcase="title" onclick="setStudioFontCase('title')" class="fcase-btn px-2 py-0.5 rounded bg-surface-container text-on-surface-variant border border-outline-variant/50 font-bold">Title (Aa)</button>
-              </div>
-            </div>
-            <div id="studioFontPickerBar" class="flex flex-wrap gap-1.5">
-              <button type="button" data-ffont="auto" onclick="setStudioFontFamily('auto')" class="ffont-btn px-2 py-0.5 rounded bg-tertiary text-on-tertiary font-extrabold">Auto (AI)</button>
-              <button type="button" data-ffont="Khand" onclick="setStudioFontFamily('Khand')" class="ffont-btn px-2 py-0.5 rounded bg-surface-container text-on-surface-variant border border-outline-variant/50 font-bold">Khand (HI)</button>
-              <button type="button" data-ffont="Teko" onclick="setStudioFontFamily('Teko')" class="ffont-btn px-2 py-0.5 rounded bg-surface-container text-on-surface-variant border border-outline-variant/50 font-bold">Teko (HI)</button>
-              <button type="button" data-ffont="Anton" onclick="setStudioFontFamily('Anton')" class="ffont-btn px-2 py-0.5 rounded bg-surface-container text-on-surface-variant border border-outline-variant/50 font-bold">Anton (EN)</button>
-              <button type="button" data-ffont="Bebas Neue" onclick="setStudioFontFamily('Bebas Neue')" class="ffont-btn px-2 py-0.5 rounded bg-surface-container text-on-surface-variant border border-outline-variant/50 font-bold">Bebas Neue</button>
-              <button type="button" data-ffont="Montserrat" onclick="setStudioFontFamily('Montserrat')" class="ffont-btn px-2 py-0.5 rounded bg-surface-container text-on-surface-variant border border-outline-variant/50 font-bold">Montserrat</button>
-            </div>
-          </div>
+
         </div>
       </details>
 
@@ -4292,7 +4301,7 @@ Ensure "concepts" contains EXACTLY 6 distinct concepts and "observedViralVideos"
     function getGlossyPoseAndPatternSpec(v, fmt, niche, pCtx) {
       const sc = (v?.shortCode || 'A').toUpperCase();
       const ov = (appState.selectedPatternOverride || 'auto').toLowerCase();
-      const isDebate = (fmt?.id === 'debate' || fmt?.id === 'podcast' || (pCtx && pCtx.mode === 'reply_two_person'));
+      const isDebate = (fmt?.id === 'debate' || fmt?.id === 'podcast' || appState.videoIntentDirection === 'debate' || appState.videoIntentDirection === 'exposing' || (pCtx && pCtx.mode === 'reply_two_person'));
       const isHeritage = ['history', 'religion', 'ancient', 'mythology', 'documentary'].includes((niche?.id || '').toLowerCase());
 
       if (ov === 'yellow_split' || (ov === 'auto' && sc === 'B')) {
@@ -4314,7 +4323,7 @@ Ensure "concepts" contains EXACTLY 6 distinct concepts and "observedViralVideos"
           ? 'DESIGN PATTERN (IMPERIAL 3-LAYER HERITAGE + STUDIO GLOSS): Foreground-Left features crisp historical monument/artifact; Midground-Center holds architectural/archival scene; Foreground-Right anchors Hero Portrait with warm golden rim-light and clean dark/amber sky on Upper-Left for text.'
           : 'DESIGN PATTERN (ULTRA-CLOSE STUDIO TENSION): Massive foreground close-up portrait on one third (filling 55-65% frame height) balanced against high-contrast dark navy/obsidian backdrop + primary proof/2nd subject on the opposite side.',
         isDebate
-          ? 'DETAILED POSE, EYES & HANDS: Tight shoulder-up close-up facing straight into camera; eyebrows raised/knitted in sharp disbelief, crisp white catchlights in both pupils, slight assertive smirk/questioning mouth tension, shoulders squared with decisive debating presence.'
+          ? 'DEBATE SPLIT & TEXT SAFE-ZONE LOCK: Divide composition cleanly into Host Zone (one side, tight shoulder-up close-up, knitted furrowed brow, crisp white iris catchlights, pointing/rebuttal hand gesture) vs Claim/Opponent Proof Zone (opposite side with subtle red/gold callout) + DEDICATED DARK TOP SAFE-ZONE SCRIM so the headline NEVER overlaps faces or loses formatting.'
           : 'DETAILED POSE, EYES & HANDS: 85mm chest-up portrait angled 25° toward the proof; intense focused eyes with bright specular catchlights, natural skin pores & individual beard/hair strands, one hand subtly gesturing toward the magnified evidence.'
       ].join(' ');
     }
@@ -4586,7 +4595,7 @@ ${line2 ? `• Render this exact 2-line thumbnail headline in "${v.textPlacement
 • STRICT TYPOGRAPHY & ZERO-TYPO SPELLING LOCK:
   - ATTACHED FONT SPECIMEN IMAGE: Use the attached "${typoSpec.fontName.toUpperCase()} FONT BLUEPRINT" image as your EXACT visual font reference—replicate its exact letterform geometry, stroke weight, #FFD700 Yellow Line 1 + #FFFFFF White Line 2, and clean matra/character proportions (NEVER substitute generic rounded or bubbly fonts!).
   - Colors MUST be exact: Line 1 = SOLID GOLDEN YELLOW (#FFD700), Line 2 = SOLID PURE WHITE (#FFFFFF), with heavy black 3D drop-shadow and dark vignette scrim behind the text.
-  - DEVANAGARI / HINDI SPELLING & SMART HINGLISH FALLBACK: Render "${line1}" and "${line2}" cleanly with ZERO typos. If any complex Hindi/Sanskrit conjunct word risks a spelling error or broken matra in image generation, automatically transliterate THAT tricky word into clean uppercase Hinglish/English (or use mixed Hindi + English in the EXACT SAME 'Khand Bold' font style, #FFD700 Yellow Line 1 + #FFFFFF White Line 2)—NEVER output broken or garbled Hindi letters!
+  - DEVANAGARI / HINDI SPELLING & SMART HINGLISH FALLBACK: Render "${line1}" and "${line2}" cleanly with ZERO typos. If any complex Hindi/Sanskrit conjunct word risks a spelling error or broken matra in image generation, automatically transliterate THAT tricky word into clean uppercase Hinglish/English (or use mixed Hindi + English in the EXACT SAME '${typoSpec.fontName}' font style, #FFD700 Yellow Line 1 + #FFFFFF White Line 2)—NEVER output broken or garbled Hindi letters!
 • Do NOT add any other random words, gibberish text, or extra labels anywhere on the image.
 
 ===================================================================
@@ -4597,7 +4606,7 @@ STEP 4 — GLOSSY PURE-HD 8K SHARPNESS, COLOR ACCURACY & 3-LAYER DEPTH LOCK:
   1. Subject Skin Key Light: Clean 5400K neutral-natural daylight studio softbox on the face with authentic satin skin sheen, crisp white eye catchlights, and ZERO muddy yellow/brown color cast.
   2. Mandatory Deep Cobalt-Obsidian Studio Contrast (-2.5 EV): NEVER place bright washed-out daytime blue sky behind the headline! Always render a Deep Royal Cobalt-Obsidian twilight/studio backdrop (#071020 to #0C1A33) with a smooth Dark Scrim behind the headline text, golden rim-light on hair/shoulders, and crisp radial spotlight on the proof.
   3. Razor-Sharp Dual Rim Light: Crisp 2px electric gold (#FFD700) or electric cyan (#00D4FF) rim light tracing outer hair, jawline & shoulders for 3D pop-out separation.
-• 3-Layer Photoshop Editorial Depth: Layer 1 (Back) = -2.5 EV true-color graded real photographic backdrop with clean f/2.0 optical bokeh; Layer 2 (Mid) = subtle atmospheric depth haze + authentic real/attached artifact or 2nd person with grounded Contact Shadow & micro-detailing; Layer 3 (Front) = tack-sharp hero Creator Portrait (Dodge & Burn micro-pores, crisp iris catchlights) + ultra-crisp 2-line Khand Bold headline (ZERO dull flat lighting, ZERO plastic CGI look).
+• 3-Layer Photoshop Editorial Depth: Layer 1 (Back) = -2.5 EV true-color graded real photographic backdrop with clean f/2.0 optical bokeh; Layer 2 (Mid) = subtle atmospheric depth haze + authentic real/attached artifact or 2nd person with grounded Contact Shadow & micro-detailing; Layer 3 (Front) = tack-sharp hero Creator Portrait (Dodge & Burn micro-pores, crisp iris catchlights) + ultra-crisp ${typoSpec.fontName} headline (ZERO dull flat lighting, ZERO plastic CGI look).
 • Magnifier & Corner Hygiene: If a Magnifier Ring is shown, place it ONLY over the exact distinct detail the finger points to (NEVER duplicate a nearby statue). Keep the bottom-right corner 100% dark and clean with ZERO AI stars, sparkles, watermarks, or channel logos.
 ${heritageBlock}`;
       return heritageSafe ? sanitizePromptForHeritageSafety(rawPrompt) : rawPrompt;
@@ -5510,9 +5519,14 @@ Return strict JSON: {"details": "..."}`;
       const metaMap = {
         'Khand': { weight: '700', descriptor: 'Khand Bold (tall condensed geometric Devanagari display)', canvasFont: '"Khand", "Noto Sans Devanagari", sans-serif' },
         'Teko': { weight: '700', descriptor: 'Teko Bold (tall blocky high-energy Devanagari display)', canvasFont: '"Teko", "Noto Sans Devanagari", sans-serif' },
+        'Poppins': { weight: '900', descriptor: 'Poppins ExtraBold/Black (clean modern Dhruv Rathee style Devanagari)', canvasFont: '"Poppins", "Noto Sans Devanagari", sans-serif' },
+        'Rozha One': { weight: '400', descriptor: 'Rozha One (dramatic high-contrast editorial heritage Devanagari)', canvasFont: '"Rozha One", "Noto Sans Devanagari", serif' },
+        'Noto Black': { weight: '900', descriptor: 'Noto Sans Devanagari Black 900 (ultra-heavy impact Devanagari)', canvasFont: '"Noto Sans Devanagari", "Khand", sans-serif' },
         'Anton': { weight: '400', descriptor: 'Anton (ultra-heavy condensed viral YouTube display)', canvasFont: '"Anton", "Impact", sans-serif' },
         'Bebas Neue': { weight: '400', descriptor: 'Bebas Neue (tall structured documentary display)', canvasFont: '"Bebas Neue", "Anton", sans-serif' },
-        'Montserrat': { weight: '900', descriptor: 'Montserrat Black 900 (wide geometric premium display)', canvasFont: '"Montserrat", "Plus Jakarta Sans", sans-serif' }
+        'Montserrat': { weight: '900', descriptor: 'Montserrat Black 900 (wide geometric premium display)', canvasFont: '"Montserrat", "Plus Jakarta Sans", sans-serif' },
+        'Oswald': { weight: '700', descriptor: 'Oswald Bold (tall high-contrast news/fact-check display)', canvasFont: '"Oswald", "Bebas Neue", sans-serif' },
+        'Bangers': { weight: '400', descriptor: 'Bangers (high-energy comic-punch shock YouTube display)', canvasFont: '"Bangers", "Anton", cursive' }
       };
       const meta = metaMap[fontName] || metaMap['Khand'];
 
@@ -5572,15 +5586,47 @@ Return strict JSON: {"details": "..."}`;
         const l2El = document.getElementById('stamperLine2Input');
         if (l1El && l1El.value) l1El.value = formatSmartEnglishCase(l1El.value, spec.caseMode);
         if (l2El && l2El.value) l2El.value = formatSmartEnglishCase(l2El.value, spec.caseMode);
+        if (typeof updateStudioFontLivePreview === 'function') updateStudioFontLivePreview(spec);
         if (typeof renderInteractiveStamperCanvas === 'function' && stamperImgObj) renderInteractiveStamperCanvas();
         if (typeof renderVariantsComparisonAndCards === 'function') renderVariantsComparisonAndCards();
       }
     }
 
+    function updateStudioFontLivePreview(specOpt) {
+      const prevEl = document.getElementById('studioFontLivePreview');
+      if (!prevEl) return;
+      const v = appState.variantsList?.[activeStudioVariantIndex || 0];
+      const spec = specOpt || getActiveThumbnailTypographySpec(v?.activeHook || 'असली प्रमाण?', getActiveNicheObj(), getActiveFormatObj());
+      prevEl.style.fontFamily = spec.canvasFont;
+      prevEl.style.fontWeight = spec.weight;
+      prevEl.innerHTML = spec.line2
+        ? `<span style="color:#FFD700">${escHtml(spec.line1)}</span> <span style="color:#FFFFFF;margin-left:6px">${escHtml(spec.line2)}</span> <span style="font:600 10px monospace;color:#94a3b8;margin-left:8px">[${escHtml(spec.fontName)}]</span>`
+        : `<span style="color:#FFD700">${escHtml(spec.line1)}</span> <span style="font:600 10px monospace;color:#94a3b8;margin-left:8px">[${escHtml(spec.fontName)}]</span>`;
+    }
+
+    async function ensureStudioFontsPreloaded() {
+      try {
+        if (!document.fonts || !document.fonts.load) return;
+        await Promise.allSettled([
+          document.fonts.load('700 48px "Khand"'),
+          document.fonts.load('700 48px "Teko"'),
+          document.fonts.load('900 48px "Poppins"'),
+          document.fonts.load('400 48px "Rozha One"'),
+          document.fonts.load('900 48px "Noto Sans Devanagari"'),
+          document.fonts.load('400 48px "Anton"'),
+          document.fonts.load('400 48px "Bebas Neue"'),
+          document.fonts.load('900 48px "Montserrat"'),
+          document.fonts.load('700 48px "Oswald"'),
+          document.fonts.load('400 48px "Bangers"')
+        ]);
+      } catch (e) {}
+    }
+
     function renderKhandFontReferenceSheet(line1, line2) {
       try {
         if (typeof document === 'undefined' || !document.createElement) return null;
-        const spec = getActiveThumbnailTypographySpec((line1 || '') + ' | ' + (line2 || ''));
+        const combined = (line2 && line2.trim()) ? ((line1 || '') + ' | ' + line2) : (line1 || '');
+        const spec = getActiveThumbnailTypographySpec(combined, typeof getActiveNicheObj === 'function' ? getActiveNicheObj() : null, typeof getActiveFormatObj === 'function' ? getActiveFormatObj() : null);
         const c = document.createElement('canvas');
         c.width = 960;
         c.height = 420;
@@ -7479,7 +7525,9 @@ Return strict JSON:
       if (titleEl && v) titleEl.innerHTML = `<span class="material-symbols-outlined text-tertiary">auto_fix_high</span><span>Image Studio — Variant ${v.code}</span>`;
       loadSavedCreatorFace();
       renderExtraStudioPreview();
+      ensureStudioFontsPreloaded().then(() => updateStudioFontLivePreview());
       setStudioPatternOverride(appState.selectedPatternOverride || 'auto');
+      updateStudioFontLivePreview();
       renderWinningStyleBanner();
       setTimeout(updatePreFlightQualityGuard, 80);
       const resBox = document.getElementById('studioImageResultBox');
