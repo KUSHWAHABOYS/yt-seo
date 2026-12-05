@@ -1725,7 +1725,7 @@
             <span class="font-mono text-[10px] text-amber-200/90 block mt-0.5">Auto-senses Today's Parv, Tithi &amp; Daily Theme • Ready Prompts for ChatGPT / Gemini / In-App</span>
           </div>
         </div>
-        <button type="button" onclick="autoDetectTodayParvWithAi(true)" class="px-3.5 py-2 rounded-xl bg-[#1b1930] hover:bg-amber-500/20 text-amber-300 border border-amber-400/40 font-mono text-[11px] font-bold flex items-center justify-center gap-1.5 shrink-0 transition">
+        <button type="button" onclick="autoDetectTodayParvWithAi(true, this)" class="px-3.5 py-2 rounded-xl bg-[#1b1930] hover:bg-amber-500/20 text-amber-300 border border-amber-400/40 font-mono text-[11px] font-bold flex items-center justify-center gap-1.5 shrink-0 transition">
           <span class="material-symbols-outlined text-[15px]">refresh</span>
           <span>Live AI Panchang Check</span>
         </button>
@@ -10366,7 +10366,7 @@ Return strict JSON: {"videoSummary": "2-sentence summary of what is actually spo
       }
     }
 
-    async function autoDetectTodayParvWithAi(manualClick = false) {
+    async function autoDetectTodayParvWithAi(manualClick = false, btnEl = null) {
       const baseInfo = getLocalCalendarAndParvSense();
       applyParvInfoToUI(baseInfo);
       try {
@@ -10377,37 +10377,43 @@ Return strict JSON: {"videoSummary": "2-sentence summary of what is actually spo
         }
       } catch (e) {}
 
-      const hasKey = !!(getActiveGeminiKey() || getActiveGroqKey() || getActiveOpenRouterKey());
-      if (!hasKey) {
-        if (manualClick) showToast('📅 Local Calendar updated! Connect Gemini/Groq Key for live Hindu Panchang Tithi check.');
+      if (!hasAnyTextAiKey()) {
+        if (manualClick) showToast('📅 Local Calendar updated! Connect Gemini/Groq Key in Settings for Live AI Panchang check.', true);
         return;
       }
 
-      if (manualClick) showToast('🔍 Checking live Indian Panchang & Festivals for today...');
+      const origHtml = btnEl ? btnEl.innerHTML : '';
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.innerHTML = '<span class="material-symbols-outlined text-[15px] animate-spin">progress_activity</span><span>Checking Panchang...</span>';
+      }
+      if (manualClick) showToast('🔍 Checking live Indian Panchang & Tithi with AI...');
+
       const prompt = `Today's Gregorian date in India is ${baseInfo.isoDate} (${baseInfo.hiDate}, Indian National Calendar: ${baseInfo.indianCal}).
-Check if today is any Hindu Vrat/Parv/Ekadashi/Purnima/Amavasya/Festival, Indian National Day, or Mahapurush Jayanti.
+Using live search, check today's Hindu Panchang Tithi (e.g. Margashirsha Shukla Panchami/Shashthi, Vivah Panchami, Ekadashi, Purnima, Amavasya), any Indian Festival/Vrat/Jayanti, or National/International Day in India.
 Return ONLY valid JSON:
-{"isFestival": true/false, "occasionTitle": "Crisp Hindi + English name of today's main Parv/Tithi or Daily Inspiration", "tithiNote": "Short Tithi/Special note"}`;
+{"isFestival": true, "occasionTitle": "Crisp Hindi + English name of today's main Parv/Tithi or Special Day", "tithiNote": "Short Tithi/Panchang note"}`;
       try {
-        const txt = await callBestAiWithFailover(prompt, 0.3, false, 'poster_sense');
-        const parsed = safeParseAiJson(txt);
+        const parsed = await callGeminiJsonAPI(prompt, true);
         if (parsed && parsed.occasionTitle) {
           const merged = {
             ...baseInfo,
             isFestival: !!parsed.isFestival || baseInfo.isFestival,
-            occasionTitle: parsed.occasionTitle.trim(),
+            occasionTitle: String(parsed.occasionTitle).trim() + (parsed.tithiNote ? ` (${String(parsed.tithiNote).trim()})` : ''),
             badge: (parsed.isFestival || baseInfo.isFestival) ? '🎉 आज का पर्व / तिथि (AI Verified)' : baseInfo.badge
           };
           localStorage.setItem(PARV_AI_CACHE_KEY, JSON.stringify(merged));
           applyParvInfoToUI(merged);
-          if (manualClick) {
-            const occInp = document.getElementById('posterOccasionInput');
-            if (occInp) occInp.value = merged.occasionTitle;
-            showToast('✅ Live Panchang/Parv updated: ' + merged.occasionTitle);
-          }
+          const occInp = document.getElementById('posterOccasionInput');
+          if (manualClick && occInp) occInp.value = merged.occasionTitle;
+          if (manualClick) showToast('✅ Live Panchang/Parv: ' + merged.occasionTitle);
+        } else if (manualClick) {
+          showToast('⚠️ AI did not return Panchang details — using local Indian Calendar.', true);
         }
       } catch (e) {
-        if (manualClick) showToast('📅 Using built-in Indian Calendar for today.');
+        if (manualClick) showToast('⚠️ Live AI check error: ' + (e?.message || 'Check API key/quota'), true);
+      } finally {
+        if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = origHtml; }
       }
     }
 
@@ -10557,9 +10563,8 @@ Return ONLY valid JSON:
 
       let parsed = null;
       try {
-        if (getActiveGeminiKey() || getActiveGroqKey() || getActiveOpenRouterKey()) {
-          const raw = await callBestAiWithFailover(aiPrompt, 0.5, false, 'poster_gen');
-          parsed = safeParseAiJson(raw);
+        if (hasAnyTextAiKey()) {
+          parsed = await callGeminiJsonAPI(aiPrompt, false);
         }
       } catch (e) {}
 
@@ -10663,7 +10668,7 @@ Return ONLY valid JSON:
     async function generatePosterViaGeminiInApp(idx, btnEl) {
       const pt = posterGeneratedVariants[idx];
       if (!pt) return;
-      const key = getActiveGeminiKey();
+      const key = getActiveGeminiKeyEntries()[0]?.[1] || '';
       if (!key) {
         showToast('⚠️ Add Gemini API Key in Settings for In-App 1:1 generation (or click ChatGPT/Gemini).', true);
         return;
