@@ -5694,6 +5694,39 @@ Return strict JSON: {"details": "..."}`;
     let activeStudioVariantIndex = 0;
     let studioCreatorPhotoB64 = null;
     let studioExtraPhotosB64 = [];
+    let studioExtraDeselectedSet = new Set();
+
+    function getSelectedExtraManualUrls() {
+      return studioExtraPhotosB64.filter((u, idx) => u && !studioExtraDeselectedSet.has(idx));
+    }
+
+    function getAllSelectedBridgeImages() {
+      const pptPickedImgs = [...pptxSelectedImageIndices].map(i => pptxExtractedImages[i]?.dataUrl).filter(Boolean);
+      const fontRefImg = getActiveKhandFontRefImage();
+      const manualPicked = getSelectedExtraManualUrls();
+      return [studioCreatorPhotoB64, fontRefImg, ...pptPickedImgs, ...manualPicked].filter(Boolean).slice(0, 6);
+    }
+
+    function buildPromptWithAttachedImageManifest(basePrompt) {
+      const pptPickedImgs = [...pptxSelectedImageIndices].map(i => pptxExtractedImages[i]?.dataUrl).filter(Boolean);
+      const manualPicked = getSelectedExtraManualUrls();
+      const refCount = pptPickedImgs.length + manualPicked.length;
+      const totalImgs = (studioCreatorPhotoB64 ? 1 : 0) + 1 + refCount;
+      if (!refCount) return basePrompt;
+      const startIdx = studioCreatorPhotoB64 ? 3 : 2;
+      const endIdx = startIdx + refCount - 1;
+      const rangeLabel = refCount === 1 ? `IMAGE #${startIdx}` : `IMAGES #${startIdx} through #${endIdx}`;
+      const manifest = [
+        '===================================================================',
+        `MANDATORY ATTACHED IMAGES MANIFEST (TOTAL: ${Math.min(6, totalImgs)} IMAGES — USE 100% OF THEM!):`,
+        '===================================================================',
+        studioCreatorPhotoB64 ? '• IMAGE #1: Creator Real Face Anchor (99% exact biometric likeness — NEVER swap).' : '',
+        `• IMAGE #${studioCreatorPhotoB64 ? 2 : 1}: Typography Blueprint (use for text font & #FFD700/#FFFFFF colors only).`,
+        `• ${rangeLabel} (${refCount} Selected Reference/Evidence Photo${refCount > 1 ? 's' : ''}): YOU MUST INCLUDE AND COMPOSITE EVERY SINGLE ONE OF THESE ${refCount} ATTACHED PHOTO${refCount > 1 ? 'S' : ''} VISIBLY IN THE THUMBNAIL EXACTLY AS-IS (apply ONLY Camera Raw color grading, shadow & rim-light). STRICTLY FORBIDDEN: NEVER ignore, skip, or replace any attached photo with random AI-generated objects!`,
+        ''
+      ].filter(Boolean).join('\n');
+      return manifest + '\n' + basePrompt;
+    }
 
     async function copyTextSafe(txt, toastMsg) {
       try {
@@ -5940,14 +5973,13 @@ Return strict JSON: {"details": "..."}`;
     }
 
     function dispatchToChatGPTBridge(promptText, toastMsg) {
-      copyTextSafe(promptText, toastMsg || 'Prompt copied! Sending to ChatGPT...');
+      const finalPrompt = buildPromptWithAttachedImageManifest(promptText);
+      const rawImgs = getAllSelectedBridgeImages();
+      copyTextSafe(finalPrompt, toastMsg || 'Prompt copied! Sending to ChatGPT...');
       try {
-        const pptPickedImgs = [...pptxSelectedImageIndices].map(i => pptxExtractedImages[i]?.dataUrl).filter(Boolean);
-        const fontRefImg = getActiveKhandFontRefImage();
-        const rawImgs = [studioCreatorPhotoB64, fontRefImg, ...pptPickedImgs, ...studioExtraPhotosB64].filter(Boolean).slice(0, 6);
-        window.postMessage({ type: 'SSIRO_CHATGPT_SEND', prompt: promptText, images: rawImgs, ts: Date.now() }, getSafePostMessageOrigin());
+        window.postMessage({ type: 'SSIRO_CHATGPT_SEND', prompt: finalPrompt, images: rawImgs, ts: Date.now() }, getSafePostMessageOrigin());
       } catch (e) {}
-      const qParam = (!studioCreatorPhotoB64 && !studioExtraPhotosB64.length && promptText.length <= 2800) ? '?q=' + encodeURIComponent(promptText) : '';
+      const qParam = (!studioCreatorPhotoB64 && !getSelectedExtraManualUrls().length && finalPrompt.length <= 2800) ? '?q=' + encodeURIComponent(finalPrompt) : '';
       const openedWin = window.open('https://chatgpt.com/' + qParam, '_blank');
       if (!openedWin) document.getElementById('studioPopupFallbackBar')?.classList.remove('hidden');
     }
@@ -6247,10 +6279,8 @@ Return ONLY JSON: {"nicheId": "...", "formatId": "..."}`;
         showToast('⚠️ Pehle Variants A, B, C generate karen!', true);
         return;
       }
-      const prompts = appState.variantsList.slice(0, 3).map(v => ({ code: v.code || v.shortCode, text: v.promptText }));
-      const pptPickedImgs = [...pptxSelectedImageIndices].map(i => pptxExtractedImages[i]?.dataUrl).filter(Boolean);
-      const fontRefImg = getActiveKhandFontRefImage();
-      const rawImgs = [studioCreatorPhotoB64, fontRefImg, ...pptPickedImgs, ...studioExtraPhotosB64].filter(Boolean).slice(0, 6);
+      const prompts = appState.variantsList.slice(0, 3).map(v => ({ code: v.code || v.shortCode, text: buildPromptWithAttachedImageManifest(v.promptText) }));
+      const rawImgs = getAllSelectedBridgeImages();
 
       // Compact each image <= 720px synchronously or pass pre-compressed refs so chrome.storage.local NEVER overflows
       if (target === 'chatgpt' || target === 'both') {
@@ -7206,12 +7236,23 @@ Return strict JSON:
       if (!silentAuto) showToast(`🌐 Added ${pickedItems.length} best non-copyright photos to Extra Reference Photos!`);
     }
 
+    function toggleExtraOrPptSelection(kind, idx) {
+      if (kind === 'ppt') {
+        if (pptxSelectedImageIndices.has(idx)) pptxSelectedImageIndices.delete(idx);
+        else pptxSelectedImageIndices.add(idx);
+      } else {
+        if (studioExtraDeselectedSet.has(idx)) studioExtraDeselectedSet.delete(idx);
+        else studioExtraDeselectedSet.add(idx);
+      }
+      renderExtraStudioPreview();
+    }
+
     function renderExtraStudioPreview() {
       setTimeout(updatePreFlightQualityGuard, 40);
       const prev = document.getElementById('studioExtraPreview');
       if (!prev) return;
-      const pptItems = [...pptxSelectedImageIndices].map(i => ({ kind: 'ppt', idx: i, url: pptxExtractedImages[i]?.dataUrl })).filter(x => x.url);
-      const manualItems = studioExtraPhotosB64.map((url, i) => ({ kind: 'manual', idx: i, url })).filter(x => x.url);
+      const pptItems = pptxExtractedImages.map((im, i) => ({ kind: 'ppt', idx: i, url: im?.dataUrl, selected: pptxSelectedImageIndices.has(i) })).filter(x => x.url);
+      const manualItems = studioExtraPhotosB64.map((url, i) => ({ kind: 'manual', idx: i, url, selected: !studioExtraDeselectedSet.has(i) })).filter(x => x.url);
       const all = [...pptItems, ...manualItems];
       if (!all.length) {
         prev.classList.add('hidden');
@@ -7219,9 +7260,11 @@ Return strict JSON:
         return;
       }
       prev.classList.remove('hidden');
-      prev.innerHTML = all.map(item => `
-        <div class="relative w-14 h-14 rounded-lg overflow-hidden border ${item.kind === 'ppt' ? 'border-tertiary' : 'border-secondary'} shrink-0">
-          <img src="${item.url}" class="w-full h-full object-cover" />
+      const selCount = all.filter(x => x.selected).length;
+      prev.innerHTML = `<div class="w-full flex items-center justify-between text-[10px] font-mono text-emerald-300 pb-1"><span>✓ ${selCount}/${all.length} Selected (Tap photo to Tick/Untick)</span></div>` + all.map(item => `
+        <div class="relative w-16 h-16 rounded-lg overflow-hidden border-2 ${item.selected ? 'border-emerald-400 ring-2 ring-emerald-400/30' : 'border-outline-variant/40 opacity-45'} shrink-0 transition">
+          <img src="${item.url}" onclick="toggleExtraOrPptSelection('${item.kind}', ${item.idx})" title="Tap to Select/Unselect" class="w-full h-full object-cover cursor-pointer" />
+          <button type="button" onclick="toggleExtraOrPptSelection('${item.kind}', ${item.idx})" class="absolute bottom-0 right-0 px-1.5 py-0.5 text-[9px] font-mono font-extrabold ${item.selected ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300'}">${item.selected ? '✓' : '○'}</button>
           <span class="absolute bottom-0 left-0 px-1 bg-black/75 text-[8px] font-mono text-white">${item.kind === 'ppt' ? 'PPT' : 'IMG'}</span>
           <button type="button" onclick="openFigureCropModal('${item.kind}', ${item.idx})" title="Crop Figure" class="absolute top-0 left-0 w-4 h-4 bg-tertiary text-on-tertiary text-[9px] font-bold flex items-center justify-center leading-none">✂</button>
           <button type="button" onclick="removeExtraOrPptImage('${item.kind}', ${item.idx})" title="Remove photo" class="absolute top-0 right-0 w-4 h-4 bg-red-600 text-white text-[10px] font-bold flex items-center justify-center leading-none">×</button>
@@ -7243,6 +7286,7 @@ Return strict JSON:
 
     function clearExtraStudioPhotos() {
       studioExtraPhotosB64 = [];
+      studioExtraDeselectedSet.clear();
       const prev = document.getElementById('studioExtraPreview');
       if (prev) { prev.classList.add('hidden'); prev.innerHTML = ''; }
       const inp = document.getElementById('studioExtraPhotosInput');
@@ -7701,7 +7745,7 @@ Return strict JSON:
       fEl.className = `px-2 py-0.5 rounded font-bold ${hasFace ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'}`;
       fEl.textContent = hasFace ? '✓ Creator Face Ready' : '⚠ No Creator Face';
 
-      const refCount = (pptxSelectedImageIndices ? pptxSelectedImageIndices.size : 0) + (studioExtraPhotosB64 ? studioExtraPhotosB64.length : 0);
+      const refCount = (pptxSelectedImageIndices ? pptxSelectedImageIndices.size : 0) + (typeof getSelectedExtraManualUrls === 'function' ? getSelectedExtraManualUrls().length : studioExtraPhotosB64.length);
       rEl.className = `px-2 py-0.5 rounded font-bold ${refCount > 0 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'}`;
       rEl.textContent = refCount > 0 ? `✓ ${refCount} Ref Photo${refCount > 1 ? 's' : ''}` : '⚠ 0 Ref Photos';
     }
@@ -7866,12 +7910,11 @@ Return strict JSON:
 
 
     function dispatchToGeminiBridge(promptText, toastMsg) {
-      copyTextSafe(promptText, toastMsg || '📋 Prompt copied & sent to Gemini! (अगर टेक्स्ट न दिखे तो Paste करें)');
+      const finalPrompt = buildPromptWithAttachedImageManifest(promptText);
+      const rawImgs = getAllSelectedBridgeImages();
+      copyTextSafe(finalPrompt, toastMsg || '📋 Prompt copied & sent to Gemini! (अगर टेक्स्ट न दिखे तो Paste करें)');
       try {
-        const pptPickedImgs = [...pptxSelectedImageIndices].map(i => pptxExtractedImages[i]?.dataUrl).filter(Boolean);
-        const fontRefImg = getActiveKhandFontRefImage();
-        const rawImgs = [studioCreatorPhotoB64, fontRefImg, ...pptPickedImgs, ...studioExtraPhotosB64].filter(Boolean).slice(0, 6);
-        window.postMessage({ type: 'SSIRO_GEMINI_SEND', prompt: promptText, images: rawImgs, ts: Date.now() }, getSafePostMessageOrigin());
+        window.postMessage({ type: 'SSIRO_GEMINI_SEND', prompt: finalPrompt, images: rawImgs, ts: Date.now() }, getSafePostMessageOrigin());
       } catch (e) {}
       const openedWin = window.open('https://gemini.google.com/app', '_blank');
       if (!openedWin) document.getElementById('studioPopupFallbackBar')?.classList.remove('hidden');
@@ -7960,10 +8003,10 @@ Return strict JSON:
       }
       if (statusEl) statusEl.textContent = '⏳ Calling Gemini Image API (if supported on your key)...';
       try {
-        const cleanedPrompt = v.promptText
-          .replace(/STOP AND CHECK BEFORE GENERATING ANY IMAGE[\s\S]*?WAIT until the user uploads their portrait photo \(or explicitly replies 'skip'\)\./i, 'GENERATE IMAGE NOW USING ATTACHED PHOTOS.');
+        const cleanedPrompt = buildPromptWithAttachedImageManifest(v.promptText)
+          .replace(/STOP AND CHECK BEFORE GENERATING ANY IMAGE[\s\S]*?WAIT until the user uploads their portrait photo \(or explicitly replies 'skip'\)\./i, 'GENERATE IMAGE NOW USING ALL ATTACHED PHOTOS.');
         const parts = [{ text: cleanedPrompt }];
-        const fontRefImg = getActiveKhandFontRefImage(); const allImgs = [studioCreatorPhotoB64, fontRefImg, pptxCombinedRefSheetB64, ...studioExtraPhotosB64].filter(Boolean);
+        const allImgs = getAllSelectedBridgeImages();
         allImgs.forEach(dataUrl => {
           const [meta, b64] = dataUrl.split(',');
           const mime = (meta.match(/data:(.*?);/) || [])[1] || 'image/jpeg';
@@ -8897,6 +8940,7 @@ Return strict JSON: {"winnerIndex": 0, "summary": "...", "audits": [{"index": 0,
       const vt = document.getElementById('videoTitleInput');
       if (seoVal && vt) vt.value = seoVal;
       switchWorkspaceTab('dashboard');
+      window.scrollTo(0, 0);
       showToast('🎨 Title loaded into Thumbnail Studio!');
     }
 
