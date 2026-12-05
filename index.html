@@ -254,8 +254,8 @@
       background-image: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%) !important;
       border-color: #fdba74 !important;
     }
-    html.light-mode .from-\[\#090d16\],
-    html.light-mode .from-\[\#0b0f19\] {
+    html.light-mode .from-\[\#090d16\]:not(.dark-badge-keep),
+    html.light-mode .from-\[\#0b0f19\]:not(.dark-badge-keep) {
       background-image: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%) !important;
       border-color: #cbd5e1 !important;
     }
@@ -360,14 +360,28 @@
     html.light-mode .bg-black\/75,
     html.light-mode .bg-black\/75 *,
     html.light-mode .dark-badge-keep,
-    html.light-mode .dark-badge-keep *,
-    html.light-mode .mini-thumb-card,
-    html.light-mode .mini-thumb-card .text-white {
+    html.light-mode .mini-thumb-card {
+      background-color: #090b10 !important;
+      background-image: linear-gradient(145deg, #0b0f19 0%, #141c2f 55%, #090d16 100%) !important;
+      border-color: rgba(245, 158, 11, 0.45) !important;
       color: #ffffff !important;
     }
-    html.light-mode .dark-badge-keep {
-      background-color: #090b10 !important;
-    }
+    html.light-mode .dark-badge-keep .text-white,
+    html.light-mode .dark-badge-keep .text-\[\#FFFFFF\],
+    html.light-mode .mini-thumb-card .text-white { color: #ffffff !important; }
+    html.light-mode .dark-badge-keep .text-\[\#FFD700\] { color: #FFD700 !important; }
+    html.light-mode .dark-badge-keep .text-tertiary { color: #fbbf24 !important; }
+    html.light-mode .dark-badge-keep .text-secondary { color: #34d399 !important; }
+    html.light-mode .dark-badge-keep .text-emerald-300 { color: #6ee7b7 !important; }
+    html.light-mode .dark-badge-keep .text-sky-300 { color: #7dd3fc !important; }
+    html.light-mode .dark-badge-keep .text-rose-300,
+    html.light-mode .dark-badge-keep .text-red-300 { color: #fda4af !important; }
+    html.light-mode .dark-badge-keep .text-slate-300,
+    html.light-mode .dark-badge-keep .text-slate-400 { color: #cbd5e1 !important; }
+    html.light-mode .dark-badge-keep .bg-emerald-500\/20,
+    html.light-mode .dark-badge-keep .bg-secondary\/20 { background-color: rgba(16, 185, 129, 0.22) !important; }
+    html.light-mode .dark-badge-keep .bg-tertiary\/20,
+    html.light-mode .dark-badge-keep .bg-tertiary\/15 { background-color: rgba(245, 158, 11, 0.22) !important; }
     html.light-mode .bg-\[\#FFD700\] {
       background-color: #facc15 !important;
       color: #0f172a !important;
@@ -7645,30 +7659,154 @@ Return strict JSON:
       const isSq = sz.ratio === '1:1';
       const aspectCls = sz.ratio === '9:16' ? 'aspect-[9/16] max-w-[130px] mx-auto' : (sz.ratio === '4:5' ? 'aspect-[4/5] max-w-[155px] mx-auto' : (isSq ? 'aspect-square max-w-[165px] mx-auto' : 'aspect-video w-full'));
 
+      const titleVal = (document.getElementById('videoTitleInput')?.value || '').trim();
+      const detailsVal = (document.getElementById('videoTopicDetailsInput')?.value || '').trim();
+      const fullBlob = (titleVal + ' ' + detailsVal + ' ' + line1 + ' ' + line2).toLowerCase();
+
+      const intentMode = (typeof smartIntentState !== 'undefined' && smartIntentState?.intentMode) ? smartIntentState.intentMode : '';
+      const isDebate = appState.selectedMood === 'debate' ||
+        appState.selectedFormatId === 'debate_vs' ||
+        intentMode === 'debate_two_person' ||
+        intentMode === 'support_two_person' ||
+        /(बनाम|\bvs\.?\b|डिबेट|debate|बहस|मुकाबला|टक्कर|लड़ाई|युद्ध|battle|war|clash|comparison)/i.test(fullBlob);
+      const isTribute = !isDebate && (appState.selectedFormatId === 'tribute' || intentMode === 'mahapurush_tribute' || /(महाराणा|शिवाजी|शंकराचार्य|बुद्ध|विवेकानंद|चाणक्य|राम|कृष्ण|महापुरुष|गौरव|maharana|shivaji|buddha)/i.test(fullBlob));
+      const isShock = !isDebate && (appState.selectedMood === 'shock' || appState.selectedFormatId === 'exposing' || /(खुलासा|पर्दाफाश|शॉक|झूठ|गायब|exposed|shock|secret|mystery|hidden)/i.test(fullBlob));
+
+      const pptPicked = (typeof pptxSelectedImageIndices !== 'undefined' && typeof pptxExtractedImages !== 'undefined')
+        ? [...pptxSelectedImageIndices].map(i => pptxExtractedImages[i]?.dataUrl).filter(Boolean)
+        : [];
+      const manualPicked = (typeof getSelectedExtraManualUrls === 'function') ? getSelectedExtraManualUrls() : [];
+      const refImgs = [...pptPicked, ...manualPicked];
+      const creatorImg = (typeof studioCreatorPhotoB64 !== 'undefined' && studioCreatorPhotoB64) ? studioCreatorPhotoB64 : null;
+
+      const renderSlotBox = (imgUrl, fallbackEmoji, fallbackLabel, borderCls = 'border-amber-400/70 bg-amber-500/15', extraCls = '') => {
+        if (imgUrl) {
+          return `<div class="relative rounded-xl overflow-hidden border ${borderCls} shadow-lg ${extraCls}">
+            <img src="${imgUrl}" class="w-full h-full object-cover" />
+            <span class="absolute bottom-0 inset-x-0 bg-black/75 text-[7px] font-mono text-white text-center py-0.5 truncate px-1">${fallbackLabel}</span>
+          </div>`;
+        }
+        return `<div class="rounded-xl border ${borderCls} flex flex-col items-center justify-center text-center p-1 ${extraCls}">
+          <span class="text-sm leading-none">${fallbackEmoji}</span>
+          <span class="text-[8px] font-mono font-bold text-amber-200 leading-tight mt-0.5">${fallbackLabel}</span>
+        </div>`;
+      };
+
       if (isVert) {
+        if (isDebate) {
+          return `<div class="dark-badge-keep ${aspectCls} rounded-xl bg-gradient-to-b from-[#1b102c] via-[#131a2b] to-[#080a10] border border-amber-400/45 p-2 flex flex-col justify-between relative overflow-hidden">
+            <div class="text-center pt-0.5 z-10">
+              <span class="font-mono text-[7px] px-1.5 py-0.5 rounded bg-red-500/25 text-red-300 font-bold">⚔️ 2-HERO VS (${sz.ratio})</span>
+              <p class="font-khand text-xs font-bold text-[#FFD700] leading-tight mt-0.5 truncate">${escHtml(line1)}</p>
+              <p class="font-khand text-[11px] font-bold text-[#FFFFFF] leading-tight truncate">${escHtml(line2)}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 items-center my-auto relative">
+              ${renderSlotBox(creatorImg || refImgs[0], '👤', 'Hero 1', 'border-amber-400/70 bg-amber-500/15', 'h-16')}
+              ${renderSlotBox(refImgs[1] || refImgs[0], '⚔️', 'Hero 2', 'border-rose-400/70 bg-rose-500/15', 'h-16')}
+              <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-1 py-0.5 rounded-full bg-orange-500 text-white font-mono text-[8px] font-black shadow">VS</span>
+            </div>
+            <div class="text-center pb-0.5">
+              <span class="inline-block px-2 py-0.5 rounded bg-secondary/20 border border-secondary/40 font-mono text-[8px] text-secondary font-bold">🔍 Center Proof</span>
+            </div>
+          </div>`;
+        }
         return `<div class="dark-badge-keep ${aspectCls} rounded-xl bg-gradient-to-b from-[#0b0f19] via-[#131a2b] to-[#080a10] border border-tertiary/40 p-2 flex flex-col justify-between relative overflow-hidden">
           <div class="text-center pt-1">
             <span class="font-mono text-[8px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300">${sz.ratio} SAFE</span>
             <p class="font-khand text-xs font-bold text-[#FFD700] leading-tight mt-1 truncate">${escHtml(line1)}</p>
             <p class="font-khand text-[11px] font-bold text-[#FFFFFF] leading-tight truncate">${escHtml(line2)}</p>
           </div>
-          <div class="my-auto mx-auto w-14 h-14 rounded-full bg-tertiary/20 border border-tertiary/60 flex items-center justify-center text-[10px] font-mono text-tertiary font-bold text-center leading-tight">👤 Face<br/>Center</div>
-          <div class="text-center pb-2">
-            <span class="inline-block px-2 py-0.5 rounded bg-secondary/20 border border-secondary/40 font-mono text-[9px] text-secondary font-bold">🔍 Proof Zone</span>
+          ${renderSlotBox(creatorImg || refImgs[0], isTribute ? '👑' : '👤', isTribute ? 'Hero Aura' : 'Hero Face', 'border-amber-400/70 bg-amber-500/15', 'w-16 h-16 mx-auto my-auto')}
+          <div class="text-center pb-1">
+            <span class="inline-block px-2 py-0.5 rounded bg-secondary/20 border border-secondary/40 font-mono text-[8px] text-secondary font-bold">${isShock ? '⚡ Shock Proof' : '🔍 Topic Proof'}</span>
           </div>
         </div>`;
       }
 
-      const isSplit = v.shortCode === 'B';
-      return `<div class="dark-badge-keep ${aspectCls} rounded-xl bg-gradient-to-r from-[#090d16] via-[#141c2f] to-[#0a0d14] border border-tertiary/40 p-2.5 grid grid-cols-12 gap-1.5 items-center relative overflow-hidden">
-        <div class="${isSplit ? 'col-span-6' : 'col-span-7'} space-y-0.5 z-10">
-          <span class="font-mono text-[8px] px-1.5 py-0.5 rounded bg-tertiary/20 text-tertiary font-bold">${sz.ratio} TEXT ZONE</span>
+      // 16:9 / 1:1 DYNAMIC COMPOSITIONS BY TOPIC + VARIANT (A, B, C)
+      // 1) DEBATE / 2-HERO VS LAYOUT (for Debate, Clash, Battle, Two-Person)
+      if (isDebate) {
+        const hero1Img = creatorImg || refImgs[0] || null;
+        const hero2Img = creatorImg ? (refImgs[0] || null) : (refImgs[1] || null);
+        const proofBadge = refImgs[creatorImg ? 1 : 2] ? '🖼️ Real Evidence' : '⚔️ Clash Backdrop';
+        if (v.shortCode === 'B') {
+          return `<div class="dark-badge-keep ${aspectCls} rounded-xl bg-gradient-to-r from-[#28121e] via-[#121629] to-[#13263d] border border-amber-400/50 p-2 flex flex-col justify-between relative overflow-hidden">
+            <div class="text-center z-10">
+              <span class="font-mono text-[7px] px-1.5 py-0.5 rounded bg-orange-500/25 text-amber-300 font-bold">⚡ 50/50 DEBATE SPLIT (${sz.ratio})</span>
+              <p class="font-khand text-sm font-bold text-[#FFD700] leading-none mt-0.5 truncate">${escHtml(line1)} <span class="text-[#FFFFFF]">${escHtml(line2)}</span></p>
+            </div>
+            <div class="grid grid-cols-11 gap-1 items-center flex-1 mt-1">
+              <div class="col-span-5 h-full flex items-center">${renderSlotBox(hero1Img, '👤', 'Side 1 Hero', 'border-amber-400/80 bg-amber-500/15', 'w-full h-14')}</div>
+              <div class="col-span-1 flex items-center justify-center"><span class="px-1 py-0.5 rounded bg-orange-500 text-white font-mono text-[8px] font-black shadow">VS</span></div>
+              <div class="col-span-5 h-full flex items-center">${renderSlotBox(hero2Img, '⚔️', 'Side 2 Hero', 'border-rose-400/80 bg-rose-500/15', 'w-full h-14')}</div>
+            </div>
+          </div>`;
+        }
+        return `<div class="dark-badge-keep ${aspectCls} rounded-xl bg-gradient-to-r from-[#1c102b] via-[#141c2f] to-[#0f1f38] border border-amber-400/45 p-2.5 grid grid-cols-12 gap-1.5 items-center relative overflow-hidden">
+          <div class="col-span-6 space-y-0.5 z-10">
+            <span class="font-mono text-[7px] px-1.5 py-0.5 rounded bg-rose-500/25 text-rose-300 font-bold">⚔️ 2-HERO VS (${v.shortCode})</span>
+            <p class="font-khand text-sm font-bold text-[#FFD700] leading-tight truncate">${escHtml(line1)}</p>
+            <p class="font-khand text-xs font-bold text-[#FFFFFF] leading-tight truncate">${escHtml(line2)}</p>
+            <span class="inline-block mt-0.5 px-1.5 py-0.5 rounded bg-secondary/20 text-secondary font-mono text-[8px] font-bold">${proofBadge}</span>
+          </div>
+          <div class="col-span-6 grid grid-cols-2 gap-1 items-center relative">
+            ${renderSlotBox(hero1Img, '👤', 'Hero 1', 'border-amber-400/75 bg-amber-500/15', 'h-14')}
+            ${renderSlotBox(hero2Img, '🛡️', 'Hero 2', 'border-sky-400/75 bg-sky-500/15', 'h-14')}
+            <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-1 rounded bg-orange-500 text-white font-mono text-[7px] font-black">VS</span>
+          </div>
+        </div>`;
+      }
+
+      // 2) VARIANT B (High-Contrast Split with Topic-Aware Backdrop + Proof)
+      if (v.shortCode === 'B') {
+        return `<div class="dark-badge-keep ${aspectCls} rounded-xl bg-gradient-to-r from-[#1f1333] via-[#141c2f] to-[#0a1d26] border border-sky-400/45 p-2.5 grid grid-cols-12 gap-1.5 items-center relative overflow-hidden">
+          <div class="col-span-5 h-full flex items-center justify-center">
+            ${renderSlotBox(refImgs[0], isTribute ? '🏛️' : '📜', isTribute ? 'Monument' : 'Proof Scene', 'border-emerald-400/70 bg-emerald-500/15', 'w-full h-14')}
+          </div>
+          <div class="col-span-7 space-y-0.5 text-right z-10">
+            <span class="font-mono text-[7px] px-1.5 py-0.5 rounded bg-sky-500/25 text-sky-300 font-bold">⚡ SPLIT PROOF (${sz.ratio})</span>
+            <p class="font-khand text-sm font-bold text-[#FFD700] leading-tight truncate">${escHtml(line1)}</p>
+            <p class="font-khand text-xs font-bold text-[#FFFFFF] leading-tight truncate">${escHtml(line2)}</p>
+            <span class="inline-block mt-0.5 px-1.5 py-0.5 rounded bg-tertiary/20 text-tertiary font-mono text-[8px] font-bold">${creatorImg ? '👤 Host Anchor' : '🎯 Hero Focal'}</span>
+          </div>
+        </div>`;
+      }
+
+      // 3) VARIANT C (Cinema Scale / Wide Scene + Foreground Hero)
+      if (v.shortCode === 'C') {
+        return `<div class="dark-badge-keep ${aspectCls} rounded-xl bg-gradient-to-tr from-[#090d16] via-[#261742] to-[#1a130b] border border-purple-400/45 p-2.5 flex flex-col justify-between relative overflow-hidden">
+          <div class="flex items-center justify-between gap-2 z-10">
+            <span class="font-mono text-[7px] px-1.5 py-0.5 rounded bg-purple-500/30 text-purple-200 font-bold">🎬 CINEMA SCENE (${sz.ratio})</span>
+            <span class="font-mono text-[7px] px-1.5 py-0.5 rounded bg-secondary/20 text-secondary font-bold">${isTribute ? '👑 Epic Aura' : '🔍 Reveal Proof'}</span>
+          </div>
+          <div class="grid grid-cols-12 gap-1.5 items-end mt-1">
+            <div class="col-span-7">
+              <p class="font-khand text-sm font-bold text-[#FFD700] leading-tight truncate">${escHtml(line1)}</p>
+              <p class="font-khand text-xs font-bold text-[#FFFFFF] leading-tight truncate">${escHtml(line2)}</p>
+            </div>
+            <div class="col-span-5 grid grid-cols-2 gap-1">
+              ${renderSlotBox(creatorImg || refImgs[0], isTribute ? '👑' : '👤', 'Subject', 'border-amber-400/70 bg-amber-500/15', 'h-11')}
+              ${renderSlotBox(refImgs[creatorImg ? 0 : 1], '🏛️', 'Backdrop', 'border-purple-400/70 bg-purple-500/15', 'h-11')}
+            </div>
+          </div>
+        </div>`;
+      }
+
+      // 4) VARIANT A (Hero Close-Up & Proof)
+      const heroA = creatorImg || refImgs[0] || null;
+      const proofA = creatorImg ? (refImgs[0] || null) : (refImgs[1] || null);
+      return `<div class="dark-badge-keep ${aspectCls} rounded-xl bg-gradient-to-r from-[#090d16] via-[#141c2f] to-[#0a0d14] border border-tertiary/45 p-2.5 grid grid-cols-12 gap-1.5 items-center relative overflow-hidden">
+        <div class="col-span-7 space-y-0.5 z-10">
+          <span class="font-mono text-[7px] px-1.5 py-0.5 rounded bg-tertiary/20 text-tertiary font-bold">${isShock ? '🚨 EXPOSING' : (isTribute ? '👑 TRIBUTE' : '🎯 HERO CLOSE-UP')} (${sz.ratio})</span>
           <p class="font-khand text-sm font-bold text-[#FFD700] leading-tight truncate">${escHtml(line1)}</p>
           <p class="font-khand text-xs font-bold text-[#FFFFFF] leading-tight truncate">${escHtml(line2)}</p>
-          <span class="inline-block mt-1 px-1.5 py-0.5 rounded bg-secondary/20 text-secondary font-mono text-[8px] font-bold">🔍 Focal Proof</span>
+          <div class="flex items-center gap-1 pt-0.5">
+            ${proofA ? `<img src="${proofA}" class="w-5 h-5 rounded object-cover border border-emerald-400/70" />` : ''}
+            <span class="inline-block px-1.5 py-0.5 rounded bg-secondary/20 text-secondary font-mono text-[8px] font-bold">${proofA ? '🔍 Real Proof' : (isShock ? '⚡ Evidence Zone' : '🔍 Topic Proof')}</span>
+          </div>
         </div>
-        <div class="${isSplit ? 'col-span-6' : 'col-span-5'} h-full flex items-center justify-center">
-          <div class="w-14 h-14 rounded-2xl bg-tertiary/15 border border-tertiary/60 flex items-center justify-center text-[10px] font-mono text-tertiary font-bold text-center leading-tight">👤 Hero<br/>Subject</div>
+        <div class="col-span-5 h-full flex items-center justify-center">
+          ${renderSlotBox(heroA, isTribute ? '👑' : (isShock ? '😲' : '👤'), heroA ? 'Hero Photo' : (isTribute ? 'Hero Figure' : 'Hero Subject'), 'border-tertiary/70 bg-tertiary/15', 'w-16 h-14')}
         </div>
       </div>`;
     }
