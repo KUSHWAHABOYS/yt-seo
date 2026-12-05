@@ -156,12 +156,64 @@
                   linear-gradient(145deg, #0b0f19 0%, #05070c 100%);
     }
 
-    /* ==================== LIGHT MODE THEME OVERRIDES ==================== */
-    html.light-mode body { background-color: #f3f5f9 !important; color: #0f172a !important; }
+    /* ==================== LIGHT MODE THEME OVERRIDES (DAYLIGHT STUDIO) ==================== */
+    html.light-mode { color-scheme: light; }
+    html.light-mode body {
+      background-color: #f4f6fb !important;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(124, 58, 237, 0.08), transparent 65%),
+        radial-gradient(ellipse 65% 40% at 85% 10%, rgba(249, 115, 22, 0.07), transparent 60%) !important;
+      color: #0f172a !important;
+    }
+
+    /* Core Layout Chrome: Header, Sidebar, Cards, Inputs */
+    html.light-mode header,
+    html.light-mode .bg-\[\#0e0d1c\]\/95 {
+      background-color: rgba(255, 255, 255, 0.96) !important;
+      border-color: #dbe2f0 !important;
+      box-shadow: 0 2px 14px -4px rgba(15, 23, 42, 0.07) !important;
+    }
+    html.light-mode .bg-\[\#121122\]\/95,
+    html.light-mode aside.bg-\[\#121122\]\/95 {
+      background-color: #ffffff !important;
+      border-color: #dbe2f0 !important;
+      box-shadow: 0 6px 24px -8px rgba(15, 23, 42, 0.08) !important;
+    }
+    html.light-mode .bg-\[\#141324\] {
+      background-color: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.light-mode .bg-\[\#1b1930\] {
+      background-color: #eef2f7 !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    html.light-mode .bg-\[\#090b10\],
+    html.light-mode .bg-\[\#071020\],
+    html.light-mode .bg-\[\#0f0f0f\],
+    html.light-mode .bg-slate-800 {
+      background-color: #eef2f7 !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    html.light-mode .bg-white\/5,
+    html.light-mode .bg-white\/10 {
+      background-color: rgba(15, 23, 42, 0.05) !important;
+      border-color: rgba(15, 23, 42, 0.14) !important;
+    }
+    html.light-mode .border-white\/10,
+    html.light-mode .border-white\/15 {
+      border-color: #cbd5e1 !important;
+    }
+    html.light-mode .border-\[\#FFD700\] {
+      border-color: #d97706 !important;
+    }
+
+    /* Surface Utility Tokens */
     html.light-mode .bg-surface,
     html.light-mode .bg-surface\/95,
     html.light-mode .bg-surface\/90,
-    html.light-mode .bg-surface\/85 { background-color: #f3f5f9 !important; }
+    html.light-mode .bg-surface\/85 { background-color: #f4f6fb !important; }
     html.light-mode .bg-surface-container-lowest,
     html.light-mode .bg-surface-container-lowest\/95,
     html.light-mode .bg-surface-container-lowest\/90,
@@ -169,22 +221,54 @@
     html.light-mode #compactStyleSummaryText span { border-color: #cbd5e1 !important; }
     html.light-mode .bg-surface-container-low,
     html.light-mode .bg-surface-container-low\/92,
-    html.light-mode .bg-surface-container-low\/90 { background-color: #ffffff !important; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06) !important; border-color: #cbd5e1 !important; }
+    html.light-mode .bg-surface-container-low\/90 { background-color: #ffffff !important; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important; border-color: #cbd5e1 !important; }
     html.light-mode .bg-surface-container,
     html.light-mode .bg-surface-container\/60,
     html.light-mode .bg-surface-container\/40,
-    html.light-mode .bg-surface-container\/70 { background-color: #eef2f6 !important; }
+    html.light-mode .bg-surface-container\/70 { background-color: #eef2f7 !important; }
     html.light-mode .bg-surface-container-high,
     html.light-mode .bg-surface-container-highest,
     html.light-mode .bg-surface-container-highest\/60 { background-color: #e2e8f0 !important; }
     html.light-mode details.bg-gradient-to-br { background-image: none !important; background-color: #ffffff !important; border-color: #cbd5e1 !important; }
     html.light-mode nav { background-color: rgba(255, 255, 255, 0.96) !important; border-color: #cbd5e1 !important; }
+
+    /* 6-Page Hero Banners & Dashboard Quick Cards (Color-Graded Pastel Studio Gradients) */
+    html.light-mode .from-\[\#231b46\],
+    html.light-mode .from-\[\#1c1a36\],
+    html.light-mode .from-\[\#1b1c40\],
+    html.light-mode .from-\[\#261742\],
+    html.light-mode .from-\[\#231942\],
+    html.light-mode .from-\[\#1e1638\] {
+      background-image: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 55%, #e0e7ff 100%) !important;
+      border-color: #c4b5fd !important;
+    }
+    html.light-mode .from-\[\#182949\] {
+      background-image: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%) !important;
+      border-color: #93c5fd !important;
+    }
+    html.light-mode .from-\[\#133339\] {
+      background-image: linear-gradient(135deg, #ecfeff 0%, #ccfbf1 100%) !important;
+      border-color: #5eead4 !important;
+    }
+    html.light-mode .from-\[\#352218\] {
+      background-image: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%) !important;
+      border-color: #fdba74 !important;
+    }
+    html.light-mode .from-\[\#090d16\],
+    html.light-mode .from-\[\#0b0f19\] {
+      background-image: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%) !important;
+      border-color: #cbd5e1 !important;
+    }
+
+    /* High-Contrast Typography on Light Surfaces */
     html.light-mode .text-primary-fixed { color: #b91c1c !important; }
     html.light-mode .bg-primary-container { background-color: #ef4444 !important; }
     html.light-mode .text-on-primary-container { color: #ffffff !important; }
     html.light-mode .bg-tertiary-container { background-color: #059669 !important; }
     html.light-mode .text-on-tertiary-container { color: #ffffff !important; }
     html.light-mode .text-white,
+    html.light-mode .text-\[\#FFFFFF\],
+    html.light-mode .text-slate-100,
     html.light-mode .text-on-surface { color: #0f172a !important; }
     html.light-mode .text-on-surface-variant,
     html.light-mode .text-slate-200,
@@ -192,16 +276,35 @@
     html.light-mode pre,
     html.light-mode code { color: #1e293b !important; }
     html.light-mode .text-outline,
-    html.light-mode .text-slate-400 { color: #475569 !important; }
+    html.light-mode .text-slate-400,
+    html.light-mode .text-slate-500 { color: #475569 !important; }
     html.light-mode .text-primary { color: #4338ca !important; }
     html.light-mode .text-secondary { color: #047857 !important; }
-    html.light-mode .text-tertiary { color: #b45309 !important; }
+    html.light-mode .text-tertiary,
+    html.light-mode .text-\[\#FFD700\] { color: #b45309 !important; }
     html.light-mode .text-error,
+    html.light-mode .text-red-200,
     html.light-mode .text-red-300,
     html.light-mode .text-red-400 { color: #b91c1c !important; }
+    html.light-mode .text-emerald-200,
     html.light-mode .text-emerald-300,
     html.light-mode .text-emerald-400 { color: #047857 !important; }
-    html.light-mode .text-amber-300 { color: #b45309 !important; }
+    html.light-mode .text-teal-300 { color: #0f766e !important; }
+    html.light-mode .text-sky-300 { color: #0369a1 !important; }
+    html.light-mode .text-indigo-200,
+    html.light-mode .text-indigo-200\/80 { color: #3730a3 !important; }
+    html.light-mode .text-purple-200,
+    html.light-mode .text-purple-200\/80,
+    html.light-mode .text-purple-300 { color: #6d28d9 !important; }
+    html.light-mode .text-amber-200,
+    html.light-mode .text-amber-300,
+    html.light-mode .text-amber-300\/90 { color: #b45309 !important; }
+    html.light-mode .text-orange-200,
+    html.light-mode .text-orange-200\/80,
+    html.light-mode .text-orange-300,
+    html.light-mode .text-orange-400 { color: #c2410c !important; }
+
+    /* Accent Tints & Badges */
     html.light-mode .bg-primary\/15,
     html.light-mode .bg-primary\/20 { background-color: #e0e7ff !important; }
     html.light-mode .bg-secondary\/15,
@@ -214,6 +317,8 @@
     html.light-mode .border-outline-variant\/40,
     html.light-mode .border-outline-variant\/60,
     html.light-mode .border-outline-variant\/30 { border-color: #cbd5e1 !important; }
+
+    /* Form Controls */
     html.light-mode input,
     html.light-mode textarea,
     html.light-mode select {
@@ -221,16 +326,44 @@
       color: #0f172a !important;
       border-color: #cbd5e1 !important;
     }
-    html.light-mode header {
-      background-color: rgba(255, 255, 255, 0.96) !important;
-      border-color: #cbd5e1 !important;
+    html.light-mode input::placeholder,
+    html.light-mode textarea::placeholder {
+      color: #64748b !important;
+    }
+
+    /* Preserve Crisp White Ink on Vivid Solid/Gradient CTA Buttons & Dark Preview Cards */
+    html.light-mode .mockup-cta-grad,
+    html.light-mode .mockup-cta-grad *,
+    html.light-mode .mockup-nav-active,
+    html.light-mode .mockup-nav-active *,
+    html.light-mode button.bg-gradient-to-r,
+    html.light-mode button.bg-gradient-to-r *,
+    html.light-mode button.bg-orange-500,
+    html.light-mode button.bg-orange-500 *,
+    html.light-mode button.bg-amber-500,
+    html.light-mode button.bg-amber-500 *,
+    html.light-mode button.bg-emerald-600,
+    html.light-mode button.bg-emerald-600 *,
+    html.light-mode button.bg-red-600,
+    html.light-mode button.bg-red-600 *,
+    html.light-mode button.bg-indigo-600,
+    html.light-mode button.bg-indigo-600 *,
+    html.light-mode button.bg-purple-600,
+    html.light-mode button.bg-purple-600 *,
+    html.light-mode .bg-black\/75,
+    html.light-mode .bg-black\/75 *,
+    html.light-mode .dark-badge-keep,
+    html.light-mode .dark-badge-keep *,
+    html.light-mode .mini-thumb-card,
+    html.light-mode .mini-thumb-card .text-white {
+      color: #ffffff !important;
     }
     html.light-mode .dark-badge-keep {
       background-color: #090b10 !important;
-      color: #ffffff !important;
     }
-    html.light-mode .dark-badge-keep .text-white {
-      color: #ffffff !important;
+    html.light-mode .bg-\[\#FFD700\] {
+      background-color: #facc15 !important;
+      color: #0f172a !important;
     }
 
     /* ==================== PRO CREATOR STUDIO SHELL (SIDEBAR + SPLIT CANVAS) ==================== */
@@ -2464,11 +2597,17 @@
       showToast('Private PIN updated!');
     }
 
+    function syncThemeMeta(isLight) {
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', isLight ? '#f4f6fb' : '#090b10');
+      const icon = document.getElementById('themeToggleIcon');
+      if (icon) icon.textContent = isLight ? 'dark_mode' : 'light_mode';
+    }
+
     function toggleThemeMode() {
       const root = document.documentElement;
       const isLight = root.classList.toggle('light-mode');
-      const icon = document.getElementById('themeToggleIcon');
-      if (icon) icon.textContent = isLight ? 'dark_mode' : 'light_mode';
+      syncThemeMeta(isLight);
       try { localStorage.setItem('yt_seo_ssiro_theme', isLight ? 'light' : 'dark'); } catch (e) {}
       showToast(isLight ? 'Switched to Light Mode!' : 'Switched to Dark Mode!');
     }
@@ -2478,8 +2617,7 @@
         const saved = localStorage.getItem('yt_seo_ssiro_theme');
         if (saved === 'light') {
           document.documentElement.classList.add('light-mode');
-          const icon = document.getElementById('themeToggleIcon');
-          if (icon) icon.textContent = 'dark_mode';
+          syncThemeMeta(true);
         }
       } catch (e) {}
     }
