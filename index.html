@@ -907,7 +907,7 @@
               type="text"
               placeholder="Enter custom niche..."
               oninput="updateCustomNicheIntelligence()"
-              class="flex-1 bg-surface-container border border-outline-variant/60 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-tertiary"
+              class="min-w-0 flex-1 bg-surface-container border border-outline-variant/60 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-tertiary"
             />
             <button type="button" data-mic-for="customNicheInput" onclick="toggleVoiceDictation('customNicheInput', this)" title="Speak Custom Niche" class="w-10 h-10 rounded-xl bg-surface-container-high hover:bg-tertiary hover:text-on-tertiary text-tertiary border border-tertiary/40 flex items-center justify-center shrink-0 transition">
               <span class="material-symbols-outlined text-[20px]">mic</span>
@@ -1273,7 +1273,7 @@
         </div>
         <div id="aiHooksPreviewGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
         <div class="flex items-center gap-2 pt-1">
-          <input id="customLockedHookInput" type="text" placeholder="Or type custom Thumbnail Title (Line 1 | Line 2) to lock across all 3 designs..." class="flex-1 bg-surface-container border border-outline-variant/50 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-tertiary" />
+          <input id="customLockedHookInput" type="text" placeholder="Or type custom Thumbnail Title (Line 1 | Line 2) to lock across all 3 designs..." class="min-w-0 flex-1 bg-surface-container border border-outline-variant/50 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-tertiary" />
           <button type="button" onclick="applyCustomLockedHook()" class="px-3 py-2 rounded-xl bg-tertiary text-on-tertiary font-mono text-[11px] font-bold shrink-0 hover:opacity-90 transition">
             🔒 Lock
           </button>
@@ -1397,7 +1397,7 @@
       <div class="p-3.5 rounded-xl bg-surface-container-lowest border border-secondary/40 space-y-2">
         <label for="seoStandaloneTopicInput" class="font-display text-xs sm:text-sm font-bold text-white block">Enter Video Topic or Working Title (Independent Title &amp; Description SEO):</label>
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-          <input id="seoStandaloneTopicInput" type="text" oninput="syncTitleFromSeoTab(this.value)" placeholder="Enter video topic or keyword..." class="flex-1 bg-surface-container border border-outline-variant/60 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-secondary" />
+          <input id="seoStandaloneTopicInput" type="text" oninput="syncTitleFromSeoTab(this.value)" placeholder="Enter video topic or keyword..." class="min-w-0 flex-1 bg-surface-container border border-outline-variant/60 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-secondary" />
           <button type="button" data-mic-for="seoStandaloneTopicInput" onclick="toggleVoiceDictation('seoStandaloneTopicInput', this)" title="Speak Topic" class="px-3 py-2.5 rounded-xl bg-surface-container hover:bg-tertiary hover:text-on-tertiary text-tertiary border border-tertiary/40 font-mono text-xs font-bold flex items-center justify-center gap-1 shrink-0 transition">
             <span class="material-symbols-outlined text-[18px]">mic</span><span>Speak</span>
           </button>
@@ -1621,7 +1621,7 @@
       <div class="p-4 rounded-xl bg-surface-container-lowest border border-primary/40 space-y-3">
         <label for="auditYoutubeUrlInput" class="font-display text-xs sm:text-sm font-bold text-white block">YouTube Video / Channel Link:</label>
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-          <input id="auditYoutubeUrlInput" type="url" placeholder="Paste YouTube video or channel link..." class="flex-1 bg-surface-container border border-outline-variant/60 rounded-xl px-3.5 py-2.5 font-mono text-xs text-white focus:outline-none focus:border-primary" />
+          <input id="auditYoutubeUrlInput" type="url" placeholder="Paste YouTube video or channel link..." class="min-w-0 flex-1 bg-surface-container border border-outline-variant/60 rounded-xl px-3.5 py-2.5 font-mono text-xs text-white focus:outline-none focus:border-primary" />
           <button type="button" onclick="runYouTubeVideoLinkAudit()" class="py-2.5 px-4 rounded-xl mockup-cta-grad font-display text-xs font-extrabold flex items-center justify-center gap-1.5 transition shrink-0">
             <span class="material-symbols-outlined text-[17px]">troubleshoot</span>
             <span id="auditLinkBtnText">Run Audit</span>
@@ -1674,7 +1674,7 @@
       <div class="p-4 rounded-2xl bg-surface-container-lowest border border-emerald-500/35 space-y-3">
         <label for="myChannelHandleInput" class="font-display text-xs sm:text-sm font-bold text-white block">Your YouTube Channel Handle, URL, or Channel ID (Saved Permanently • 0 Password/OAuth):</label>
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-          <input id="myChannelHandleInput" type="text" placeholder="Enter YouTube channel link or @handle..." class="flex-1 bg-surface-container border border-outline-variant/60 rounded-xl px-3.5 py-2.5 font-mono text-xs text-white focus:outline-none focus:border-emerald-400" />
+          <input id="myChannelHandleInput" type="text" placeholder="Enter YouTube channel link or @handle..." class="min-w-0 flex-1 bg-surface-container border border-outline-variant/60 rounded-xl px-3.5 py-2.5 font-mono text-xs text-white focus:outline-none focus:border-emerald-400" />
           <button type="button" onclick="scanMyYouTubeChannel(false)" class="py-2.5 px-5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 text-slate-950 font-display text-xs font-extrabold flex items-center justify-center gap-1.5 shadow hover:brightness-105 transition shrink-0">
             <span class="material-symbols-outlined text-[17px]">radar</span>
             <span id="channelScanBtnText">Scan My Channel</span>
@@ -1750,7 +1750,7 @@
           <div>
             <label for="posterOccasionInput" class="block font-mono text-[11px] font-bold text-slate-300 mb-1">Occasion / Festival / Daily Topic:</label>
             <div class="flex items-center gap-1.5">
-              <input id="posterOccasionInput" type="text" placeholder="Auto-filled for today or enter custom occasion..." class="flex-1 bg-surface-container border border-outline-variant/60 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+              <input id="posterOccasionInput" type="text" placeholder="Auto-filled for today or enter custom occasion..." class="min-w-0 flex-1 bg-surface-container border border-outline-variant/60 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
               <button type="button" data-mic-for="posterOccasionInput" onclick="toggleVoiceDictation('posterOccasionInput', this)" title="Speak Occasion" class="px-2.5 py-2.5 rounded-xl bg-surface-container hover:bg-tertiary hover:text-on-tertiary text-tertiary border border-tertiary/40 font-mono text-xs font-bold flex items-center justify-center shrink-0 transition">
                 <span class="material-symbols-outlined text-[18px]">mic</span>
               </button>
@@ -1759,7 +1759,7 @@
           <div>
             <label for="posterWishTextInput" class="block font-mono text-[11px] font-bold text-slate-300 mb-1">Main Poster Text / Wish (Optional — AI writes if blank):</label>
             <div class="flex items-center gap-1.5">
-              <input id="posterWishTextInput" type="text" placeholder="Optional headline or greeting text for the poster..." class="flex-1 bg-surface-container border border-outline-variant/60 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+              <input id="posterWishTextInput" type="text" placeholder="Optional headline or greeting text for the poster..." class="min-w-0 flex-1 bg-surface-container border border-outline-variant/60 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
               <button type="button" data-mic-for="posterWishTextInput" onclick="toggleVoiceDictation('posterWishTextInput', this)" title="Speak Headline" class="px-2.5 py-2.5 rounded-xl bg-surface-container hover:bg-tertiary hover:text-on-tertiary text-tertiary border border-tertiary/40 font-mono text-xs font-bold flex items-center justify-center shrink-0 transition">
                 <span class="material-symbols-outlined text-[18px]">mic</span>
               </button>
@@ -1961,9 +1961,9 @@
           <span class="material-symbols-outlined text-[18px]">close</span>
         </button>
       </div>
-      <div class="flex items-center gap-2">
-        <input id="newPresetNameInput" type="text" placeholder="Enter Channel / Preset Name..." class="flex-1 bg-surface-container-lowest border border-outline-variant/60 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-secondary" />
-        <button type="button" onclick="saveCurrentAsPreset()" class="px-3.5 py-2 rounded-xl bg-secondary text-slate-950 font-mono text-xs font-extrabold whitespace-nowrap">Save Current</button>
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+        <input id="newPresetNameInput" type="text" placeholder="Enter Channel / Preset Name..." class="min-w-0 w-full flex-1 bg-surface-container-lowest border border-outline-variant/60 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-secondary" />
+        <button type="button" onclick="saveCurrentAsPreset()" class="px-3.5 py-2 rounded-xl bg-secondary text-slate-950 font-mono text-xs font-extrabold whitespace-nowrap shrink-0">Save Current</button>
       </div>
       <div id="presetsListContainer" class="flex-1 overflow-y-auto custom-scroll space-y-2 pr-1"></div>
     </div>
