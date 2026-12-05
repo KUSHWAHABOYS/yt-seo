@@ -934,7 +934,7 @@
           id="startResearchBtn"
           type="button"
           onclick="runThumbnailResearchAndConcepts()"
-          class="flex-1 py-3 px-4 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container font-display text-sm font-bold flex items-center justify-center gap-2 shadow-sm active:scale-[0.99] transition"
+          class="flex-1 py-3 px-4 rounded-xl mockup-cta-grad font-display text-sm font-extrabold flex items-center justify-center gap-2 active:scale-[0.99] transition"
         >
           <span class="material-symbols-outlined text-[20px]">travel_explore</span>
           <span id="startResearchBtnText">⚡ Generate Thumbnail</span>
@@ -1210,14 +1210,32 @@
       <div class="p-3.5 rounded-xl bg-surface-container-lowest border border-secondary/40 space-y-2">
         <label for="seoStandaloneTopicInput" class="font-display text-xs sm:text-sm font-bold text-white block">Enter Video Topic or Working Title (Independent Title &amp; Description SEO):</label>
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-          <input id="seoStandaloneTopicInput" type="text" oninput="syncTitleFromSeoTab(this.value)" placeholder="Write or speak topic (e.g. मुंडेश्वरी मंदिर का इतिहास)..." class="flex-1 bg-surface-container border border-outline-variant/60 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-secondary" />
+          <input id="seoStandaloneTopicInput" type="text" oninput="syncTitleFromSeoTab(this.value)" placeholder="e.g. वाकाटक साम्राज्य का इतिहास..." class="flex-1 bg-surface-container border border-outline-variant/60 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-secondary" />
           <button type="button" data-mic-for="seoStandaloneTopicInput" onclick="toggleVoiceDictation('seoStandaloneTopicInput', this)" title="Speak Topic" class="px-3 py-2.5 rounded-xl bg-surface-container hover:bg-tertiary hover:text-on-tertiary text-tertiary border border-tertiary/40 font-mono text-xs font-bold flex items-center justify-center gap-1 shrink-0 transition">
             <span class="material-symbols-outlined text-[18px]">mic</span><span>Speak</span>
           </button>
           <button type="button" onclick="sendTitleToThumbnailStudio()" class="px-3.5 py-2.5 rounded-xl bg-tertiary/20 hover:bg-tertiary hover:text-on-tertiary text-tertiary border border-tertiary/40 font-display text-xs font-bold whitespace-nowrap transition">
-            🎨 Next: Thumbnail →
+            🎨 Thumbnail →
           </button>
         </div>
+        <div class="grid grid-cols-3 gap-2 pt-1 font-mono text-[10px]">
+          <div>
+            <span class="text-outline block mb-1">Language</span>
+            <select id="seoLangSelect" class="w-full bg-surface-container border border-outline-variant/50 rounded-lg px-2 py-1.5 text-white text-xs"><option value="Hindi">Hindi</option><option value="Hinglish">Hinglish</option><option value="English">English</option></select>
+          </div>
+          <div>
+            <span class="text-outline block mb-1">Tone / Style</span>
+            <select id="seoToneSelect" class="w-full bg-surface-container border border-outline-variant/50 rounded-lg px-2 py-1.5 text-white text-xs"><option value="Documentary">Documentary</option><option value="Exposing">Exposing</option><option value="Debate">Debate</option><option value="Mystery">Mystery</option></select>
+          </div>
+          <div>
+            <span class="text-outline block mb-1">Output</span>
+            <select id="seoOutputModeSelect" class="w-full bg-surface-container border border-outline-variant/50 rounded-lg px-2 py-1.5 text-white text-xs"><option value="Complete SEO">Complete SEO</option><option value="Titles Only">Titles Only</option></select>
+          </div>
+        </div>
+        <button type="button" onclick="runSuggestedVideoSeoPack()" class="w-full py-2.5 px-4 rounded-xl mockup-cta-grad font-display text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition">
+          <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+          <span>Generate SEO</span>
+        </button>
       </div>
       <!-- SAVED CHANNEL LINKS & PLAYLISTS (NEXT-LEVEL PREMIUM AUTO-FILL VAULT) -->
       <details class="group rounded-2xl bg-gradient-to-br from-surface-container-lowest via-surface-container-low to-surface-container-lowest border border-secondary/30 shadow-lg overflow-hidden transition-all">
@@ -1407,13 +1425,19 @@
         </div>
       </div>
 
+      <div class="grid grid-cols-4 gap-1.5 font-mono text-[10px]">
+        <button type="button" onclick="switchAuditSubPill('check')" class="apill-btn py-2 px-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 font-extrabold">Check Link</button>
+        <button type="button" onclick="switchAuditSubPill('report')" class="apill-btn py-2 px-2 rounded-xl bg-surface-container text-on-surface-variant border border-outline-variant/40 font-bold">Audit Report</button>
+        <button type="button" onclick="switchAuditSubPill('score')" class="apill-btn py-2 px-2 rounded-xl bg-surface-container text-on-surface-variant border border-outline-variant/40 font-bold">SEO Score</button>
+        <button type="button" onclick="switchAuditSubPill('suggest')" class="apill-btn py-2 px-2 rounded-xl bg-surface-container text-on-surface-variant border border-outline-variant/40 font-bold">Suggestions</button>
+      </div>
       <div class="p-4 rounded-xl bg-surface-container-lowest border border-primary/40 space-y-3">
-        <label for="auditYoutubeUrlInput" class="font-display text-xs sm:text-sm font-bold text-white block">Paste Any YouTube Video Link (or Shorts URL) to Audit:</label>
+        <label for="auditYoutubeUrlInput" class="font-display text-xs sm:text-sm font-bold text-white block">YouTube Video / Channel Link:</label>
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
           <input id="auditYoutubeUrlInput" type="url" placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/..." class="flex-1 bg-surface-container border border-outline-variant/60 rounded-xl px-3.5 py-2.5 font-mono text-xs text-white focus:outline-none focus:border-primary" />
-          <button type="button" onclick="runYouTubeVideoLinkAudit()" class="py-2.5 px-4 rounded-xl bg-primary text-slate-950 font-display text-xs font-extrabold flex items-center justify-center gap-1.5 shadow hover:brightness-110 transition shrink-0">
+          <button type="button" onclick="runYouTubeVideoLinkAudit()" class="py-2.5 px-4 rounded-xl mockup-cta-grad font-display text-xs font-extrabold flex items-center justify-center gap-1.5 transition shrink-0">
             <span class="material-symbols-outlined text-[17px]">troubleshoot</span>
-            <span id="auditLinkBtnText">Audit Video</span>
+            <span id="auditLinkBtnText">Run Audit</span>
           </button>
           <button type="button" onclick="runViralClipAndMuteScanner()" class="py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-300 to-orange-300 text-slate-950 font-display text-xs font-extrabold flex items-center justify-center gap-1.5 shadow hover:brightness-105 transition shrink-0">
             <span class="material-symbols-outlined text-[17px]">content_cut</span>
@@ -1430,6 +1454,13 @@
         <p class="font-mono text-[10px] text-outline">Gemini AI directly analyzes the YouTube video URL for real timestamps, audit &amp; ONLY the boxes you ticked above.</p>
       </div>
 
+      <div id="auditScoreSummaryCards" class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+        <div class="p-3 rounded-xl bg-[#141324] border border-emerald-500/35 text-center"><span class="font-mono text-[10px] text-outline block">SEO</span><span id="auditRingScoreVal" class="font-display text-lg font-extrabold text-emerald-300">--/100</span></div>
+        <div class="p-3 rounded-xl bg-[#141324] border border-white/10 text-center"><span class="font-mono text-[10px] text-outline block">Title</span><span id="auditCardTitleState" class="font-display text-xs font-bold text-emerald-300">Ready</span></div>
+        <div class="p-3 rounded-xl bg-[#141324] border border-white/10 text-center"><span class="font-mono text-[10px] text-outline block">Tags</span><span id="auditCardTagsState" class="font-display text-xs font-bold text-emerald-300">Ready</span></div>
+        <div class="p-3 rounded-xl bg-[#141324] border border-white/10 text-center"><span class="font-mono text-[10px] text-outline block">Description</span><span id="auditCardDescState" class="font-display text-xs font-bold text-amber-300">Check</span></div>
+        <div class="col-span-2 sm:col-span-1 p-3 rounded-xl bg-[#141324] border border-white/10 text-center"><span class="font-mono text-[10px] text-outline block">Overall</span><span id="auditCardOverallState" class="font-display text-xs font-bold text-white">Pending</span></div>
+      </div>
       <div id="clipScannerResultBox" class="hidden space-y-3"></div>
       <div id="videoAuditResultBox" class="hidden space-y-4"></div>
     </section>
@@ -1513,9 +1544,21 @@
       </div>
 
       <div id="settingsPane_general" class="p-4 rounded-2xl bg-[#141324] border border-white/10 space-y-3">
-        <div class="flex items-center justify-between gap-3"><span class="text-xs font-bold text-white">Default Mic Language</span><button type="button" onclick="toggleVoiceMicLanguage()" class="px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/40 font-mono text-[11px] text-amber-300 font-bold">Switch HI / EN</button></div>
-        <div class="flex items-center justify-between gap-3"><span class="text-xs font-bold text-white">Theme Mode (Dark / Light)</span><button type="button" onclick="toggleThemeMode()" class="px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/40 font-mono text-[11px] text-white font-bold">Toggle Theme</button></div>
-        <div class="flex items-center justify-between gap-3"><span class="text-xs font-bold text-white">Private PIN Lock</span><button type="button" onclick="lockAppNow()" class="px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/40 font-mono text-[11px] text-emerald-300 font-bold">Lock App</button></div>
+        <div class="font-display text-xs font-extrabold text-white border-b border-white/10 pb-2">General Settings</div>
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-xs text-slate-200">Default Language</span>
+          <select id="settingsDefaultLangSel" onchange="toggleVoiceMicLanguage()" class="bg-[#1b1930] border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white"><option value="hi-IN">Hindi (hi-IN)</option><option value="en-US">English (en-US)</option></select>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-xs text-slate-200">Default Aspect Ratio</span>
+          <select id="settingsDefaultRatioSel" onchange="selectThumbnailSize(this.value)" class="bg-[#1b1930] border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white"><option value="yt_16_9">16:9 (YouTube)</option><option value="yt_9_16">9:16 (Shorts)</option><option value="ig_1_1">1:1 (Square)</option></select>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-xs text-slate-200">Font Style (Title)</span>
+          <select id="settingsDefaultFontSel" onchange="setStudioFontFamily(this.value)" class="bg-[#1b1930] border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white"><option value="auto">Auto (AI)</option><option value="Khand">Khand Bold</option><option value="Teko">Teko Bold</option><option value="Poppins">Poppins</option><option value="Rozha One">Rozha One</option><option value="Anton">Anton</option><option value="Bebas Neue">Bebas Neue</option><option value="Montserrat">Montserrat</option></select>
+        </div>
+        <div class="flex items-center justify-between gap-3"><span class="text-xs text-slate-200">Theme Mode (Dark / Light)</span><button type="button" onclick="toggleThemeMode()" class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-mono text-[11px] font-bold">Switch Theme</button></div>
+        <div class="flex items-center justify-between gap-3"><span class="text-xs text-slate-200">Private PIN Lock</span><button type="button" onclick="lockAppNow()" class="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono text-[11px] font-bold">Lock App</button></div>
       </div>
       <div id="settingsPane_presets" class="hidden p-4 rounded-2xl bg-[#141324] border border-white/10 space-y-3">
         <p class="text-xs text-on-surface-variant">Manage your Channel Brand Presets, Style &amp; Aspect Ratio.</p>
@@ -2555,6 +2598,61 @@
       return JSON.parse(new TextDecoder().decode(plain));
     }
 
+    function openPermanentVaultDb() {
+      return new Promise((resolve) => {
+        try {
+          if (!window.indexedDB) { resolve(null); return; }
+          const req = window.indexedDB.open('SSIRO_PERM_VAULT_DB', 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains('vault')) db.createObjectStore('vault');
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+    }
+
+    async function backupVaultToIndexedDB(token) {
+      try {
+        const db = await openPermanentVaultDb();
+        if (!db || !token) return;
+        const tx = db.transaction('vault', 'readwrite');
+        tx.objectStore('vault').put(token, 'primary_vault_v1');
+      } catch (e) {}
+    }
+
+    async function restoreVaultFromIndexedDB() {
+      try {
+        const db = await openPermanentVaultDb();
+        if (!db) return false;
+        const tok = await new Promise((res) => {
+          const tx = db.transaction('vault', 'readonly');
+          const g = tx.objectStore('vault').get('primary_vault_v1');
+          g.onsuccess = () => res(g.result || '');
+          g.onerror = () => res('');
+        });
+        if (!tok) return false;
+        const cur = localStorage.getItem(ENCRYPTED_VAULT_KEY) || '';
+        if (!cur) {
+          localStorage.setItem(ENCRYPTED_VAULT_KEY, tok);
+          const v = decryptVaultPayload(tok);
+          if (v && typeof v === 'object') {
+            if (v.g1) { appState.geminiApiKey = v.g1; localStorage.setItem('yt_seo_ssrio_gemini_key', v.g1); }
+            if (v.g2) { appState.geminiApiKey2 = v.g2; localStorage.setItem('yt_seo_ssiro_gemini_key_2', v.g2); }
+            if (v.g3) { appState.geminiApiKey3 = v.g3; localStorage.setItem('yt_seo_ssiro_gemini_key_3', v.g3); }
+            if (v.groq) { appState.groqApiKey = v.groq; localStorage.setItem('yt_seo_ssiro_groq_key', v.groq); }
+            if (v.mistral) { appState.mistralApiKey = v.mistral; localStorage.setItem('yt_seo_ssiro_mistral_key', v.mistral); }
+            if (v.or) { appState.openrouterApiKey = v.or; localStorage.setItem('yt_seo_ssiro_openrouter_key', v.or); }
+            if (v.yt) { appState.youtubeApiKey = v.yt; localStorage.setItem('yt_seo_ssiro_yt_key', v.yt); }
+            if (v.myChannel) localStorage.setItem('yt_seo_ssiro_my_channel_v1', v.myChannel);
+            return true;
+          }
+        }
+      } catch (e) {}
+      return false;
+    }
+
     function saveEncryptedApiVault() {
       try {
         let links = { ebook: '', playlist: '', social: '' };
@@ -2575,7 +2673,9 @@
           myChannel: localStorage.getItem('yt_seo_ssiro_my_channel_v1') || '',
           winningStyles: (() => { try { return JSON.parse(localStorage.getItem('yt_seo_ssiro_winning_styles_v1') || 'null'); } catch (e) { return null; } })()
         };
-        localStorage.setItem(ENCRYPTED_VAULT_KEY, encryptVaultPayload(payload));
+        const vaultTok = encryptVaultPayload(payload);
+        localStorage.setItem(ENCRYPTED_VAULT_KEY, vaultTok);
+        backupVaultToIndexedDB(vaultTok);
         if (window.crypto && window.crypto.subtle) {
           encryptVaultPayloadAesGcm(payload).then(tok => {
             if (tok) try { localStorage.setItem('yt_seo_ssiro_vault_aes256_v1', tok); } catch (e) {}
@@ -8830,6 +8930,18 @@ Return strict JSON: {"winnerIndex": 0, "summary": "...", "audits": [{"index": 0,
         </div>`).join('');
     }
 
+    function switchAuditSubPill(pill) {
+      document.querySelectorAll('.apill-btn').forEach((b, idx) => {
+        const keys = ['check', 'report', 'score', 'suggest'];
+        const act = keys[idx] === pill;
+        b.className = act
+          ? 'apill-btn py-2 px-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 font-extrabold'
+          : 'apill-btn py-2 px-2 rounded-xl bg-surface-container text-on-surface-variant border border-outline-variant/40 font-bold';
+      });
+      if (pill === 'score') document.getElementById('auditScoreSummaryCards')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      else if (pill === 'report' || pill === 'suggest') document.getElementById('videoAuditResultBox')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     function switchSettingsSubTab(sub) {
       ['general', 'presets', 'ai', 'export', 'about'].forEach(k => {
         const pane = document.getElementById('settingsPane_' + k);
@@ -9630,6 +9742,16 @@ Return strict JSON: {"videoSummary": "2-sentence summary of what is actually spo
 
       try {
         loadEncryptedApiVault();
+        restoreVaultFromIndexedDB().then(restoredFromIdb => {
+          if (restoredFromIdb) {
+            if (document.getElementById('geminiApiKeyInput')) document.getElementById('geminiApiKeyInput').value = appState.geminiApiKey || '';
+            if (document.getElementById('openrouterApiKeyInput')) document.getElementById('openrouterApiKeyInput').value = appState.openrouterApiKey || '';
+            if (document.getElementById('groqApiKeyInput')) document.getElementById('groqApiKeyInput').value = appState.groqApiKey || '';
+            if (document.getElementById('youtubeApiKeyInput')) document.getElementById('youtubeApiKeyInput').value = appState.youtubeApiKey || '';
+            syncAiHealthConfiguredFlags();
+            updateEngineBadgeUI(hasAnyTextAiKey());
+          }
+        });
         const savedKey = appState.geminiApiKey || localStorage.getItem('yt_seo_ssrio_gemini_key');
         const savedKey2 = localStorage.getItem('yt_seo_ssiro_gemini_key_2') || '';
         const savedKey3 = localStorage.getItem('yt_seo_ssiro_gemini_key_3') || '';
