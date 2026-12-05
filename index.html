@@ -9088,7 +9088,7 @@ Return strict JSON: {"winnerIndex": 0, "summary": "...", "audits": [{"index": 0,
       const seoVal = (document.getElementById('seoStandaloneTopicInput')?.value || '').trim();
       const vt = document.getElementById('videoTitleInput');
       if (seoVal && vt) vt.value = seoVal;
-      switchWorkspaceTab('dashboard');
+      switchWorkspaceTab('thumb');
       window.scrollTo(0, 0);
       showToast('🎨 Title loaded into Thumbnail Studio!');
     }
@@ -9993,7 +9993,15 @@ Return strict JSON: {"videoSummary": "2-sentence summary of what is actually spo
       renderThumbnailSizeGrid();
       const restored = restoreStudioState();
       loadSavedChannelLinks();
-      switchWorkspaceTab('thumb');
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      switchWorkspaceTab('dashboard');
+      window.scrollTo(0, 0);
+      window.addEventListener('pageshow', (ev) => {
+        if (ev && ev.persisted) {
+          switchWorkspaceTab('dashboard');
+          window.scrollTo(0, 0);
+        }
+      });
       if (restored) {
         setTimeout(() => showToast('💾 आपका पिछला काम सुरक्षित रीस्टोर कर दिया गया है!'), 700);
       }
