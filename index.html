@@ -732,6 +732,9 @@
         <button type="button" id="sideTabBtn_seo" onclick="switchWorkspaceTab('seo')" class="w-full px-3.5 py-2.5 rounded-xl text-left font-display text-xs font-semibold text-on-surface-variant hover:bg-white/5 flex items-center gap-2.5 transition">
           <span class="material-symbols-outlined text-[18px]">sell</span><span>Title SEO</span>
         </button>
+        <button type="button" id="sideTabBtn_poster" onclick="switchWorkspaceTab('poster')" class="w-full px-3.5 py-2.5 rounded-xl text-left font-display text-xs font-semibold text-on-surface-variant hover:bg-white/5 flex items-center gap-2.5 transition">
+          <span class="material-symbols-outlined text-[18px]">celebration</span><span>Parv &amp; Daily 1:1</span>
+        </button>
         <button type="button" id="sideTabBtn_audit" onclick="switchWorkspaceTab('audit')" class="w-full px-3.5 py-2.5 rounded-xl text-left font-display text-xs font-semibold text-on-surface-variant hover:bg-white/5 flex items-center gap-2.5 transition">
           <span class="material-symbols-outlined text-[18px]">link</span><span>Link &amp; Audit</span>
         </button>
@@ -784,6 +787,27 @@
         <button type="button" onclick="switchWorkspaceTab('channel')" class="p-4 rounded-2xl bg-gradient-to-br from-[#352218] to-[#1b1523] border border-orange-400/25 hover:border-orange-400/60 text-center space-y-2 transition shadow-md">
           <div class="w-11 h-11 mx-auto rounded-xl bg-orange-500/20 text-orange-300 flex items-center justify-center"><span class="material-symbols-outlined text-[24px]">bar_chart</span></div>
           <div><div class="font-display text-xs sm:text-sm font-extrabold text-white">Channel</div><div class="font-mono text-[9px] text-slate-400">(Analysis &amp; Growth)</div></div>
+        </button>
+      </div>
+
+      <!-- Today's Auto-Sensed Parv / Daily 1:1 Poster Banner -->
+      <div id="dashTodayParvCard" class="rounded-2xl p-4 bg-gradient-to-r from-[#2b1742] via-[#1c1a36] to-[#352218] border border-amber-400/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]">celebration</span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="dashParvBadge" class="font-mono text-[9px] px-2 py-0.5 rounded-full bg-amber-500/25 text-amber-200 border border-amber-400/40 font-bold uppercase">TODAY'S PARV / DAILY</span>
+              <span id="dashParvDateLabel" class="font-mono text-[10px] text-slate-300">Detecting date...</span>
+            </div>
+            <h3 id="dashParvTitle" class="font-display text-sm sm:text-base font-extrabold text-white truncate mt-0.5">Loading Today's Special...</h3>
+            <p id="dashParvSub" class="text-[11px] text-slate-300 truncate">1:1 Square Social Media Poster (Instagram / WhatsApp / Community)</p>
+          </div>
+        </div>
+        <button type="button" onclick="switchWorkspaceTab('poster')" class="px-4 py-2.5 rounded-xl mockup-cta-grad font-display text-xs font-extrabold flex items-center justify-center gap-1.5 shrink-0 hover:brightness-110 transition">
+          <span class="material-symbols-outlined text-[16px]">auto_awesome</span>
+          <span>Create 1:1 Poster</span>
         </button>
       </div>
 
@@ -1685,6 +1709,113 @@
       </div>
     </section>
 
+    <!-- ==================== PAGE 7: PARV, FESTIVAL & DAILY 1:1 SOCIAL POSTER STUDIO ==================== -->
+    <section id="section-tab-poster" class="hidden space-y-4 fade-slide-up">
+      <div class="rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-[#2b1742] via-[#231b46] to-[#352218] border border-amber-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]">celebration</span>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="font-display text-base sm:text-lg font-extrabold text-white leading-tight">Parv, Festival &amp; Daily 1:1 Poster Studio</h2>
+              <span class="font-mono text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-bold">1:1 (1080×1080)</span>
+            </div>
+            <span class="font-mono text-[10px] text-amber-200/90 block mt-0.5">Auto-senses Today's Parv, Tithi &amp; Daily Theme • Ready Prompts for ChatGPT / Gemini / In-App</span>
+          </div>
+        </div>
+        <button type="button" onclick="autoDetectTodayParvWithAi(true)" class="px-3.5 py-2 rounded-xl bg-[#1b1930] hover:bg-amber-500/20 text-amber-300 border border-amber-400/40 font-mono text-[11px] font-bold flex items-center justify-center gap-1.5 shrink-0 transition">
+          <span class="material-symbols-outlined text-[15px]">refresh</span>
+          <span>Live AI Panchang Check</span>
+        </button>
+      </div>
+
+      <!-- Auto-Detected Occasion Card + Controls -->
+      <div class="bg-[#121122]/95 border border-white/10 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl">
+        <div class="p-3.5 rounded-xl bg-[#141324] border border-amber-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span id="posterTodayDateBadge" class="font-mono text-[10px] font-bold text-amber-300 uppercase">TODAY</span>
+            <p id="posterDetectedSummary" class="font-display text-sm font-extrabold text-white mt-0.5">Detecting today's Parv &amp; Daily Theme...</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="applyDailyPosterQuickMode('parv')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/40 font-mono text-[10px] font-bold">🎉 Today's Parv</button>
+            <button type="button" onclick="applyDailyPosterQuickMode('suvichar')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-mono text-[10px] font-bold">🙏 Suvichar</button>
+            <button type="button" onclick="applyDailyPosterQuickMode('itihas')" class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-400/40 font-mono text-[10px] font-bold">📜 Aaj Ka Itihas</button>
+            <button type="button" onclick="applyDailyPosterQuickMode('motivation')" class="px-2.5 py-1 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-400/40 font-mono text-[10px] font-bold">🔥 Motivation</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label for="posterOccasionInput" class="block font-mono text-[11px] font-bold text-slate-300 mb-1">Occasion / Festival / Daily Topic:</label>
+            <input id="posterOccasionInput" type="text" placeholder="Auto-filled for today or enter custom occasion..." class="w-full bg-surface-container border border-outline-variant/60 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label for="posterWishTextInput" class="block font-mono text-[11px] font-bold text-slate-300 mb-1">Main Poster Text / Wish (Optional — AI writes if blank):</label>
+            <input id="posterWishTextInput" type="text" placeholder="Optional headline or greeting text for the poster..." class="w-full bg-surface-container border border-outline-variant/60 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="posterLangSel" class="block font-mono text-[10px] font-bold text-slate-400 mb-1">Poster Language</label>
+            <select id="posterLangSel" class="w-full bg-[#1b1930] border border-white/15 rounded-xl px-3 py-2 text-xs text-white">
+              <option value="hindi">Hindi (Devanagari)</option>
+              <option value="hinglish">Hinglish (Mix)</option>
+              <option value="english">English</option>
+            </select>
+          </div>
+          <div>
+            <label for="posterStyleSel" class="block font-mono text-[10px] font-bold text-slate-400 mb-1">Design Style (1:1 Square)</label>
+            <select id="posterStyleSel" class="w-full bg-[#1b1930] border border-white/15 rounded-xl px-3 py-2 text-xs text-white">
+              <option value="royal_festive">Royal Traditional &amp; Festive</option>
+              <option value="devotional">Devotional / Spiritual Glow</option>
+              <option value="modern_minimal">Modern Clean Typography</option>
+              <option value="heritage_itihas">Heritage &amp; Historical Editorial</option>
+              <option value="bold_motivation">Bold Creator Motivation</option>
+            </select>
+          </div>
+          <div>
+            <label for="posterBrandFooterInput" class="block font-mono text-[10px] font-bold text-slate-400 mb-1">Channel / Brand Signature (Optional)</label>
+            <input id="posterBrandFooterInput" type="text" placeholder="@YourChannel or Name..." class="w-full bg-surface-container border border-outline-variant/60 rounded-xl px-3 py-2 text-xs text-white" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="inline-flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+              <input id="posterIncludeCreatorChk" type="checkbox" checked class="accent-amber-500 w-4 h-4" />
+              <span>Include Saved Creator Face (if uploaded)</span>
+            </label>
+            <label class="px-3 py-1.5 rounded-lg bg-[#1b1930] hover:bg-white/10 border border-white/15 text-xs font-mono font-bold text-amber-300 cursor-pointer flex items-center gap-1.5 transition">
+              <span class="material-symbols-outlined text-[15px]">add_photo_alternate</span>
+              <span>Attach Poster Photo</span>
+              <input id="posterExtraPhotoInput" type="file" accept="image/*" onchange="handlePosterExtraPhotoUpload(this)" class="hidden" />
+            </label>
+            <span id="posterExtraPhotoBadge" class="hidden font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">Photo Attached</span>
+          </div>
+
+          <button type="button" id="generatePosterBtn" onclick="generateDailyParvPosters(this)" class="px-5 py-3 rounded-xl mockup-cta-grad font-display text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 shadow-lg hover:brightness-110 transition">
+            <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+            <span>Generate 1:1 Poster Prompts &amp; Caption</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Generated 1:1 Poster Prompts + Social Caption -->
+      <div id="posterResultsContainer" class="hidden space-y-4">
+        <div class="p-4 rounded-2xl bg-[#121122]/95 border border-emerald-400/30 space-y-2 shadow-lg">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-xs font-bold text-emerald-300">📱 Ready Social Media Caption &amp; Hashtags (Instagram / WhatsApp / Community)</span>
+            <button type="button" onclick="copyTextSafe(document.getElementById('posterCaptionPre')?.textContent || '', 'Caption & Hashtags copied!')" class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-mono text-[10px] font-bold">Copy Caption</button>
+          </div>
+          <pre id="posterCaptionPre" class="whitespace-pre-wrap text-xs text-slate-200 font-sans bg-[#141324] p-3 rounded-xl border border-white/10"></pre>
+        </div>
+
+        <div id="posterVariantsGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
     <!-- ==================== PAGE 6: SETTINGS & PRESETS (EXACT MOCKUP ⑥) ==================== -->
     <section id="section-tab-settings" class="hidden bg-surface-container-low rounded-xl p-4 sm:p-5 space-y-4 shadow-md border border-outline-variant/25 fade-slide-up">
       <div class="rounded-2xl p-4 bg-gradient-to-r from-[#1c1a36] via-[#281e3b] to-[#362018] border border-orange-400/25 flex items-center justify-between gap-3">
@@ -2074,7 +2205,7 @@
 
   <!-- ==================== MOBILE BOTTOM 6-TAB BAR (MD:HIDDEN — PC USES LEFT SIDEBAR) ==================== -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#121122]/95 backdrop-blur-xl border-t border-white/10 shadow-[0_-4px_20px_rgba(0,0,0,0.6)]">
-    <div class="grid grid-cols-6 items-center h-16 px-1 gap-0.5">
+    <div class="grid grid-cols-7 items-center h-16 px-0.5 gap-0.5">
       <button type="button" id="mainTabBtn_dashboard" onclick="switchWorkspaceTab('dashboard')" class="flex flex-col items-center justify-center gap-0.5 h-13 py-1 rounded-xl transition-all mockup-nav-active">
         <span class="material-symbols-outlined text-[19px]">home</span>
         <span class="font-sans text-[9px] font-bold leading-none">Home</span>
@@ -2094,6 +2225,10 @@
       <button type="button" id="mainTabBtn_channel" onclick="switchWorkspaceTab('channel')" class="flex flex-col items-center justify-center gap-0.5 h-13 py-1 rounded-xl transition-all text-on-surface-variant">
         <span class="material-symbols-outlined text-[19px]">bar_chart</span>
         <span class="font-sans text-[9px] font-semibold leading-none">Channel</span>
+      </button>
+      <button type="button" id="mainTabBtn_poster" onclick="switchWorkspaceTab('poster')" class="flex flex-col items-center justify-center gap-0.5 h-13 py-1 rounded-xl transition-all text-on-surface-variant">
+        <span class="material-symbols-outlined text-[18px]">celebration</span>
+        <span class="font-sans text-[9px] font-semibold leading-none">Parv</span>
       </button>
       <button type="button" id="mainTabBtn_settings" onclick="switchWorkspaceTab('settings')" class="flex flex-col items-center justify-center gap-0.5 h-13 py-1 rounded-xl transition-all text-on-surface-variant">
         <span class="material-symbols-outlined text-[19px]">settings</span>
@@ -5747,6 +5882,7 @@ Return strict JSON: {"details": "..."}`;
       appState.selectedSizeId = sizeId;
       renderThumbnailSizeGrid();
       loadSavedChannelLinks();
+      initDailyParvAutoSense();
       updateSidebarActiveState();
       switchWorkspaceTab('seo');
       const sz = getSelectedThumbnailSize();
@@ -9304,6 +9440,7 @@ Return strict JSON: {"winnerIndex": 0, "summary": "...", "audits": [{"index": 0,
       const channelIds = ['section-tab-channel'];
       const dashIds = ['section-tab-dashboard'];
       const settingsIds = ['section-tab-settings'];
+      const posterIds = ['section-tab-poster'];
 
       const setVis = (ids, show) => ids.forEach(id => {
         const el = document.getElementById(id);
@@ -9324,12 +9461,13 @@ Return strict JSON: {"winnerIndex": 0, "summary": "...", "audits": [{"index": 0,
       setVis(auditIds, tab === 'audit');
       setVis(channelIds, tab === 'channel');
       setVis(settingsIds, tab === 'settings');
+      setVis(posterIds, tab === 'poster');
 
-      const labels = { dashboard: 'Dashboard', thumb: 'Thumbnail Studio', seo: 'Title SEO', audit: 'Link & Audit', channel: 'Channel X-Ray', settings: 'Settings & Presets' };
+      const labels = { dashboard: 'Dashboard', thumb: 'Thumbnail Studio', seo: 'Title SEO', audit: 'Link & Audit', channel: 'Channel X-Ray', poster: 'Parv & Daily 1:1', settings: 'Settings & Presets' };
       const hLbl = document.getElementById('headerActiveTabLabel');
       if (hLbl) hLbl.textContent = labels[tab] || 'Thumbnail Studio';
 
-      ['dashboard', 'thumb', 'seo', 'audit', 'channel', 'settings'].forEach(k => {
+      ['dashboard', 'thumb', 'seo', 'audit', 'channel', 'poster', 'settings'].forEach(k => {
         const mb = document.getElementById('mainTabBtn_' + k);
         if (mb) {
           mb.className = (k === tab)
@@ -10060,6 +10198,434 @@ Return strict JSON: {"videoSummary": "2-sentence summary of what is actually spo
         window.postMessage({ type: 'SSIRO_CHATGPT_SEND', prompt, images: bridgeImgs, ts: Date.now() }, getSafePostMessageOrigin());
       } catch (e) {}
       setTimeout(() => { window.open('https://chatgpt.com/', '_blank', 'noopener'); }, 200);
+    }
+
+    // ==================== 19. PARV, FESTIVAL & DAILY 1:1 SOCIAL POSTER STUDIO ====================
+    const PARV_AI_CACHE_KEY = 'yt_seo_ssiro_daily_parv_cache_v1';
+    let posterExtraPhotoB64 = null;
+    let posterGeneratedVariants = [];
+    let currentParvSenseInfo = null;
+
+    function getLocalCalendarAndParvSense() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const isoDate = `${yyyy}-${mm}-${dd}`;
+      const mmdd = `${mm}-${dd}`;
+
+      const hiDate = new Intl.DateTimeFormat('hi-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+      let indianCal = '';
+      try {
+        indianCal = new Intl.DateTimeFormat('en-IN-u-ca-indian', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+      } catch (e) {}
+
+      // Comprehensive Fixed & 2025-2027 Major Indian Festivals / Jayantis / National Days
+      const exactDateEvents = {
+        '2026-01-14': 'मकर संक्रांति / लोहड़ी (Makar Sankranti)',
+        '2026-01-23': 'बसंत पंचमी / नेताजी सुभाष चंद्र बोस जयंती',
+        '2026-01-26': 'गणतंत्र दिवस (Republic Day)',
+        '2026-02-15': 'महाशिवरात्रि (Mahashivratri)',
+        '2026-03-03': 'होलिका दहन',
+        '2026-03-04': 'होली / धुलंडी (Holi)',
+        '2026-03-19': 'चैत्र नवरात्रि प्रारंभ / गुड़ी पड़वा / हिंदू नववर्ष',
+        '2026-03-26': 'रामनवमी (Ram Navami)',
+        '2026-04-02': 'हनुमान जयंती (Hanuman Jayanti)',
+        '2026-04-14': 'डॉ. भीमराव अंबेडकर जयंती / बैसाखी',
+        '2026-05-01': 'बुद्ध पूर्णिमा (Buddha Purnima)',
+        '2026-07-29': 'गुरु पूर्णिमा (Guru Purnima)',
+        '2026-08-15': 'स्वतंत्रता दिवस (Independence Day)',
+        '2026-08-28': 'रक्षाबंधन (Raksha Bandhan)',
+        '2026-09-04': 'श्री कृष्ण जन्माष्टमी (Janmashtami)',
+        '2026-09-14': 'गणेश चतुर्थी / हिंदी दिवस',
+        '2026-10-02': 'गांधी जयंती एवं लाल बहादुर शास्त्री जयंती',
+        '2026-10-11': 'शारदीय नवरात्रि प्रारंभ',
+        '2026-10-20': 'विजयादशमी / दशहरा (Dussehra)',
+        '2026-10-29': 'करवा चौथ',
+        '2026-11-06': 'धनतेरस (Dhanteras)',
+        '2026-11-08': 'दीपावली / महावीर निर्वाण दिवस (Diwali)',
+        '2026-11-11': 'भाई दूज',
+        '2026-11-15': 'छठ पूजा (Chhath Puja)',
+        '2026-11-24': 'देव दीपावली / कार्तिक पूर्णिमा / गुरु नानक जयंती',
+        '2026-12-04': 'भारतीय नौसेना दिवस (Indian Navy Day)',
+        '2026-12-05': 'विश्व मृदा दिवस & शनिवार विशेष (कर्मफल एवं सनातन ज्ञान)',
+        '2026-12-06': 'डॉ. भीमराव अंबेडकर महापरिनिर्वाण दिवस',
+        '2026-12-20': 'गीता जयंती / मोक्षदा एकादशी',
+        '2026-12-25': 'तुलसी पूजन दिवस / सुशासन दिवस / क्रिसमस',
+        '2027-01-14': 'मकर संक्रांति',
+        '2027-01-26': 'गणतंत्र दिवस',
+        '2027-03-06': 'महाशिवरात्रि',
+        '2027-03-22': 'होली'
+      };
+      const fixedMonthDayEvents = {
+        '01-01': 'नववर्ष शुभकामनाएँ (New Year)',
+        '01-12': 'स्वामी विवेकानंद जयंती / राष्ट्रीय युवा दिवस',
+        '01-14': 'मकर संक्रांति',
+        '01-15': 'भारतीय थल सेना दिवस (Army Day)',
+        '01-23': 'नेताजी सुभाष चंद्र बोस जयंती (पराक्रम दिवस)',
+        '01-26': 'गणतंत्र दिवस (Republic Day)',
+        '02-28': 'राष्ट्रीय विज्ञान दिवस (National Science Day)',
+        '03-08': 'अंतर्राष्ट्रीय महिला दिवस',
+        '03-23': 'शहीद दिवस (भगत सिंह, राजगुरु, सुखदेव)',
+        '04-14': 'अंबेडकर जयंती',
+        '05-09': 'महाराणा प्रताप जयंती',
+        '06-21': 'अंतर्राष्ट्रीय योग दिवस',
+        '07-26': 'कारगिल विजय दिवस',
+        '08-15': 'स्वतंत्रता दिवस (Independence Day)',
+        '09-05': 'शिक्षक दिवस (Teachers Day)',
+        '09-14': 'हिंदी दिवस',
+        '10-02': 'गांधी एवं शास्त्री जयंती',
+        '10-08': 'भारतीय वायुसेना दिवस',
+        '10-31': 'सरदार वल्लभभाई पटेल जयंती (राष्ट्रीय एकता दिवस)',
+        '11-14': 'बाल दिवस',
+        '11-26': 'संविधान दिवस (Constitution Day)',
+        '12-04': 'भारतीय नौसेना दिवस',
+        '12-22': 'राष्ट्रीय गणित दिवस (रामानुजन जयंती)',
+        '12-25': 'तुलसी पूजन दिवस & सुशासन दिवस'
+      };
+
+      const weekdayThemes = [
+        { day: 'रविवार', title: 'सूर्य देव तेज & साप्ताहिक ज्ञान विशेष', badge: 'SUNDAY SPECIAL' },
+        { day: 'सोमवार', title: 'महादेव भक्ति & शांत मन सुविचार', badge: 'MONDAY BHAKTI' },
+        { day: 'मंगलवार', title: 'हनुमान जी शक्ति & साहस प्रेरणा', badge: 'TUESDAY SHAKTI' },
+        { day: 'बुधवार', title: 'श्री गणेश बुद्धि & करियर ग्रोथ विशेष', badge: 'WEDNESDAY WISDOM' },
+        { day: 'गुरुवार', title: 'गुरु ज्ञान, गीता श्लोक & जीवन सूत्र', badge: 'THURSDAY GYAN' },
+        { day: 'शुक्रवार', title: 'सकारात्मक ऊर्जा & समृद्धि सुविचार', badge: 'FRIDAY POSITIVITY' },
+        { day: 'शनिवार', title: 'शनि देव कर्मफल, अनुशासन & इतिहास प्रेरणा', badge: 'SATURDAY KARMA' }
+      ];
+      const wd = weekdayThemes[now.getDay()];
+      const fest = exactDateEvents[isoDate] || fixedMonthDayEvents[mmdd] || '';
+
+      return {
+        isoDate,
+        hiDate,
+        indianCal,
+        isFestival: !!fest,
+        occasionTitle: fest || wd.title,
+        badge: fest ? '🎉 आज का विशेष पर्व / दिवस' : ('✨ ' + wd.badge),
+        weekdayTheme: wd.title
+      };
+    }
+
+    function applyParvInfoToUI(info) {
+      currentParvSenseInfo = info;
+      const badgeEl = document.getElementById('dashParvBadge');
+      const dateEl = document.getElementById('dashParvDateLabel');
+      const titleEl = document.getElementById('dashParvTitle');
+      const subEl = document.getElementById('dashParvSub');
+      const pBadge = document.getElementById('posterTodayDateBadge');
+      const pSum = document.getElementById('posterDetectedSummary');
+      const occInp = document.getElementById('posterOccasionInput');
+      const brandInp = document.getElementById('posterBrandFooterInput');
+
+      if (badgeEl) badgeEl.textContent = info.badge;
+      if (dateEl) dateEl.textContent = info.hiDate + (info.indianCal ? ' • ' + info.indianCal : '');
+      if (titleEl) titleEl.textContent = info.occasionTitle;
+      if (subEl) subEl.textContent = info.isFestival
+        ? 'आज का पर्व ऑटो-सेंस हुआ! 1:1 (1080×1080) सोशल मीडिया पोस्टर बनाएं।'
+        : 'आज का डेली पोस्टर थीम तैयार है — 1:1 (1080×1080) में शेयर करें।';
+
+      if (pBadge) pBadge.textContent = `${info.badge} • ${info.hiDate}`;
+      if (pSum) pSum.textContent = info.occasionTitle;
+      if (occInp && !occInp.value.trim()) occInp.value = info.occasionTitle;
+      if (brandInp && !brandInp.value.trim()) {
+        try {
+          const ch = localStorage.getItem('yt_seo_ssiro_my_channel_v1') || '';
+          if (ch) brandInp.value = ch.replace(/^https?:\/\/(?:www\.)?youtube\.com\//i, '');
+        } catch (e) {}
+      }
+    }
+
+    async function autoDetectTodayParvWithAi(manualClick = false) {
+      const baseInfo = getLocalCalendarAndParvSense();
+      applyParvInfoToUI(baseInfo);
+      try {
+        const cached = JSON.parse(localStorage.getItem(PARV_AI_CACHE_KEY) || 'null');
+        if (!manualClick && cached && cached.isoDate === baseInfo.isoDate && cached.occasionTitle) {
+          applyParvInfoToUI(cached);
+          return;
+        }
+      } catch (e) {}
+
+      const hasKey = !!(getActiveGeminiKey() || getActiveGroqKey() || getActiveOpenRouterKey());
+      if (!hasKey) {
+        if (manualClick) showToast('📅 Local Calendar updated! Connect Gemini/Groq Key for live Hindu Panchang Tithi check.');
+        return;
+      }
+
+      if (manualClick) showToast('🔍 Checking live Indian Panchang & Festivals for today...');
+      const prompt = `Today's Gregorian date in India is ${baseInfo.isoDate} (${baseInfo.hiDate}, Indian National Calendar: ${baseInfo.indianCal}).
+Check if today is any Hindu Vrat/Parv/Ekadashi/Purnima/Amavasya/Festival, Indian National Day, or Mahapurush Jayanti.
+Return ONLY valid JSON:
+{"isFestival": true/false, "occasionTitle": "Crisp Hindi + English name of today's main Parv/Tithi or Daily Inspiration", "tithiNote": "Short Tithi/Special note"}`;
+      try {
+        const txt = await callBestAiWithFailover(prompt, 0.3, false, 'poster_sense');
+        const parsed = safeParseAiJson(txt);
+        if (parsed && parsed.occasionTitle) {
+          const merged = {
+            ...baseInfo,
+            isFestival: !!parsed.isFestival || baseInfo.isFestival,
+            occasionTitle: parsed.occasionTitle.trim(),
+            badge: (parsed.isFestival || baseInfo.isFestival) ? '🎉 आज का पर्व / तिथि (AI Verified)' : baseInfo.badge
+          };
+          localStorage.setItem(PARV_AI_CACHE_KEY, JSON.stringify(merged));
+          applyParvInfoToUI(merged);
+          if (manualClick) {
+            const occInp = document.getElementById('posterOccasionInput');
+            if (occInp) occInp.value = merged.occasionTitle;
+            showToast('✅ Live Panchang/Parv updated: ' + merged.occasionTitle);
+          }
+        }
+      } catch (e) {
+        if (manualClick) showToast('📅 Using built-in Indian Calendar for today.');
+      }
+    }
+
+    function initDailyParvAutoSense() {
+      const info = getLocalCalendarAndParvSense();
+      applyParvInfoToUI(info);
+      setTimeout(() => { autoDetectTodayParvWithAi(false).catch(() => {}); }, 1200);
+    }
+
+    function applyDailyPosterQuickMode(mode) {
+      const info = currentParvSenseInfo || getLocalCalendarAndParvSense();
+      const occ = document.getElementById('posterOccasionInput');
+      const styleSel = document.getElementById('posterStyleSel');
+      if (!occ) return;
+      if (mode === 'parv') {
+        occ.value = info.occasionTitle;
+        if (styleSel) styleSel.value = 'royal_festive';
+      } else if (mode === 'suvichar') {
+        occ.value = `आज का अनमोल सुविचार (${info.hiDate})`;
+        if (styleSel) styleSel.value = 'devotional';
+      } else if (mode === 'itihas') {
+        occ.value = `आज का इतिहास — ${info.hiDate} की ऐतिहासिक घटना`;
+        if (styleSel) styleSel.value = 'heritage_itihas';
+      } else if (mode === 'motivation') {
+        occ.value = `Daily Success & Discipline Poster (${info.weekdayTheme})`;
+        if (styleSel) styleSel.value = 'bold_motivation';
+      }
+      showToast('✨ Poster theme updated!');
+    }
+
+    function handlePosterExtraPhotoUpload(inp) {
+      const file = inp?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        posterExtraPhotoB64 = reader.result;
+        document.getElementById('posterExtraPhotoBadge')?.classList.remove('hidden');
+        showToast('🖼️ Poster reference photo attached!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function getPosterBridgeImages() {
+      const useCreator = document.getElementById('posterIncludeCreatorChk')?.checked !== false;
+      const imgs = [];
+      if (useCreator && typeof studioCreatorPhotoB64 !== 'undefined' && studioCreatorPhotoB64) imgs.push(studioCreatorPhotoB64);
+      if (posterExtraPhotoB64) imgs.push(posterExtraPhotoB64);
+      return imgs.slice(0, 4);
+    }
+
+    async function generateDailyParvPosters(btnEl) {
+      const info = currentParvSenseInfo || getLocalCalendarAndParvSense();
+      const occasion = (document.getElementById('posterOccasionInput')?.value || info.occasionTitle).trim();
+      const wishText = (document.getElementById('posterWishTextInput')?.value || '').trim();
+      const lang = document.getElementById('posterLangSel')?.value || 'hindi';
+      const style = document.getElementById('posterStyleSel')?.value || 'royal_festive';
+      const brand = (document.getElementById('posterBrandFooterInput')?.value || '').trim();
+      const useCreator = document.getElementById('posterIncludeCreatorChk')?.checked !== false && typeof studioCreatorPhotoB64 !== 'undefined' && !!studioCreatorPhotoB64;
+
+      const orig = btnEl ? btnEl.innerHTML : '';
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">progress_activity</span><span>Designing 1:1 Prompts...</span>';
+      }
+
+      const langInst = lang === 'hindi'
+        ? 'All poster headline/wish text MUST be in pure crisp Devanagari Hindi.'
+        : (lang === 'hinglish' ? 'Headline text in natural Hinglish.' : 'Headline text in crisp English.');
+      const faceInst = useCreator
+        ? 'Include the attached Creator Photo (IMAGE #1) respectfully in the lower corner or side with warm rim lighting and 99% exact facial likeness.'
+        : 'No random human face unless thematically needed for the festival/deity/historical figure.';
+
+      const aiPrompt = `You are a Top Social Media Graphic Designer.
+Create 3 DISTINCT 1:1 SQUARE (1080x1080) Social Media Poster prompts for:
+- Occasion/Topic: "${occasion}"
+- Today's Date: ${info.hiDate}
+- Preferred Wish/Text: "${wishText || 'Auto-write ultra-short powerful 3-6 word headline'}"
+- Style: ${style}
+- Brand Footer: "${brand || 'Optional subtle bottom watermark space'}"
+- ${langInst}
+- ${faceInst}
+
+STRICT RULES:
+1. EVERY prompt MUST explicitly specify **1:1 SQUARE ASPECT RATIO (1080x1080)** for Instagram / WhatsApp Status / YouTube Community Post.
+2. Specify exact Headline text in quotes, typography style (Khand Bold / Rozha One / Bebas Neue), color palette, lighting, decorative cultural motifs, and clean balanced composition.
+3. Also write 1 engaging social media Caption with relevant Hindi/English hashtags.
+
+Return ONLY valid JSON:
+{
+  "caption": "Ready-to-paste Hindi/English caption + 6 hashtags",
+  "posters": [
+    {"code": "A", "name": "Royal Festive / Heritage", "headline": "Short headline", "prompt": "Full detailed 1:1 1080x1080 image generation prompt..."},
+    {"code": "B", "name": "Modern Minimal Glow", "headline": "Short headline", "prompt": "Full detailed 1:1 1080x1080 image generation prompt..."},
+    {"code": "C", "name": "Spiritual / Editorial Card", "headline": "Short headline", "prompt": "Full detailed 1:1 1080x1080 image generation prompt..."}
+  ]
+}`;
+
+      let parsed = null;
+      try {
+        if (getActiveGeminiKey() || getActiveGroqKey() || getActiveOpenRouterKey()) {
+          const raw = await callBestAiWithFailover(aiPrompt, 0.75, false, 'poster_gen');
+          parsed = safeParseAiJson(raw);
+        }
+      } catch (e) {}
+
+      if (!parsed || !Array.isArray(parsed.posters) || !parsed.posters.length) {
+        const hl = wishText || occasion;
+        parsed = {
+          caption: `✨ ${occasion} की हार्दिक शुभकामनाएँ! 🙏\n\nआप सभी के जीवन में सुख, शांति, और समृद्धि आए।\n${brand ? '\n📲 Follow: ' + brand : ''}\n#Suvichar #IndianCulture #DailyPost #FestivalVibes #Motivation #SSIRO`,
+          posters: [
+            {
+              code: 'A',
+              name: 'Royal Traditional 1:1 Poster',
+              headline: hl,
+              prompt: `ASPECT RATIO: STRICT 1:1 SQUARE (1080x1080) Social Media Poster. Theme: "${occasion}". Rich royal maroon, saffron gold (#FFD700), and deep temple-lamp bokeh lighting with marigold garlands and glowing diyas framing the edges. Centerpiece crisp cultural/devotional artwork. Top/Center bold Devanagari/Display typography reading "${hl}" in #FFD700 gold and #FFFFFF white with subtle drop shadow. ${faceInst} ${brand ? 'Small clean footer badge reading "' + brand + '".' : ''} Ultra-sharp 8K graphic design, zero spelling errors.`
+            },
+            {
+              code: 'B',
+              name: 'Modern Minimalist Glow 1:1',
+              headline: hl,
+              prompt: `ASPECT RATIO: STRICT 1:1 SQUARE (1080x1080) Instagram & WhatsApp Status Graphic. Theme: "${occasion}". Deep midnight-indigo and warm amber gradient backdrop, clean geometric sacred mandala watermark, high-contrast modern editorial layout. Bold centered typography reading "${hl}". ${faceInst} ${brand ? 'Clean minimal bottom handle "' + brand + '".' : ''} Crisp commercial graphic design.`
+            },
+            {
+              code: 'C',
+              name: 'Spiritual / Story Card 1:1',
+              headline: hl,
+              prompt: `ASPECT RATIO: STRICT 1:1 SQUARE (1080x1080) Devotional & Inspirational Shareable Card. Theme: "${occasion}". Golden sunrise rays breaking through soft clouds, serene heritage architecture silhouette, glowing rim-light. Clear readable headline "${hl}" in bold classic typography. ${faceInst} ${brand ? 'Bottom corner credit "' + brand + '".' : ''} High-contrast mobile-first 1:1 poster.`
+            }
+          ]
+        };
+      }
+
+      posterGeneratedVariants = parsed.posters;
+      const resWrap = document.getElementById('posterResultsContainer');
+      const capPre = document.getElementById('posterCaptionPre');
+      const grid = document.getElementById('posterVariantsGrid');
+      if (capPre) capPre.textContent = parsed.caption || '';
+      if (grid) {
+        grid.innerHTML = posterGeneratedVariants.map((pt, i) => `
+          <div class="p-4 rounded-2xl bg-[#121122]/95 border border-white/10 space-y-3 flex flex-col justify-between shadow-lg">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 font-bold">POSTER ${pt.code || (i + 1)} • 1:1</span>
+                <span class="font-mono text-[10px] text-emerald-300 font-bold">1080×1080</span>
+              </div>
+              <h4 class="font-display text-sm font-extrabold text-white">${escHtml(pt.name || '1:1 Poster')}</h4>
+              <p class="text-xs font-bold text-amber-300 bg-[#141324] px-2.5 py-1.5 rounded-lg border border-white/10">"${escHtml(pt.headline || occasion)}"</p>
+              <pre class="whitespace-pre-wrap text-[11px] text-slate-300 bg-[#141324] p-2.5 rounded-xl border border-white/10 max-h-40 overflow-y-auto custom-scroll">${escHtml(pt.prompt || '')}</pre>
+            </div>
+            <div class="space-y-2 pt-1">
+              <div id="posterInAppImgBox_${i}" class="hidden rounded-xl overflow-hidden border border-amber-400/40 bg-black/40 p-2 space-y-2"></div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="dispatchPosterToChatGPT(${i})" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-[10px] font-bold flex items-center justify-center gap-1 transition">🤖 ChatGPT</button>
+                <button type="button" onclick="dispatchPosterToGemini(${i})" class="py-2 px-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-mono text-[10px] font-bold flex items-center justify-center gap-1 transition">✨ Gemini</button>
+                <button type="button" onclick="generatePosterViaGeminiInApp(${i}, this)" class="py-2 px-2 rounded-lg mockup-cta-grad text-white font-mono text-[10px] font-extrabold flex items-center justify-center gap-1 transition">🎨 In-App 1:1</button>
+                <button type="button" onclick="shareOrCopyPoster(${i})" class="py-2 px-2 rounded-lg bg-[#1b1930] hover:bg-white/10 text-white border border-white/15 font-mono text-[10px] font-bold flex items-center justify-center gap-1 transition">📤 Share / Copy</button>
+              </div>
+            </div>
+          </div>`).join('');
+      }
+      if (resWrap) resWrap.classList.remove('hidden');
+      if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = orig; }
+      showToast('🎉 3 Ready-to-Send 1:1 Poster Prompts generated!');
+    }
+
+    function dispatchPosterToChatGPT(idx) {
+      const pt = posterGeneratedVariants[idx];
+      if (!pt) return;
+      const imgs = getPosterBridgeImages();
+      copyTextSafe(pt.prompt, '1:1 Poster Prompt copied! Sending to ChatGPT...');
+      try { window.postMessage({ type: 'SSIRO_CHATGPT_SEND', prompt: pt.prompt, images: imgs, ts: Date.now() }, getSafePostMessageOrigin()); } catch (e) {}
+      const qParam = (!imgs.length && pt.prompt.length <= 2800) ? '?q=' + encodeURIComponent(pt.prompt) : '';
+      window.open('https://chatgpt.com/' + qParam, '_blank');
+    }
+
+    function dispatchPosterToGemini(idx) {
+      const pt = posterGeneratedVariants[idx];
+      if (!pt) return;
+      const imgs = getPosterBridgeImages();
+      copyTextSafe(pt.prompt, '1:1 Poster Prompt copied! Sending to Gemini...');
+      try { window.postMessage({ type: 'SSIRO_GEMINI_SEND', prompt: pt.prompt, images: imgs, ts: Date.now() }, getSafePostMessageOrigin()); } catch (e) {}
+      window.open('https://gemini.google.com/app', '_blank');
+    }
+
+    async function shareOrCopyPoster(idx) {
+      const pt = posterGeneratedVariants[idx];
+      if (!pt) return;
+      await copyTextSafe(pt.prompt, '1:1 Poster Prompt copied!');
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+      if (isMobile && navigator.share) {
+        try { await navigator.share({ text: pt.prompt, title: pt.name || '1:1 Social Poster Prompt' }); } catch (e) {}
+      }
+    }
+
+    async function generatePosterViaGeminiInApp(idx, btnEl) {
+      const pt = posterGeneratedVariants[idx];
+      if (!pt) return;
+      const key = getActiveGeminiKey();
+      if (!key) {
+        showToast('⚠️ Add Gemini API Key in Settings for In-App 1:1 generation (or click ChatGPT/Gemini).', true);
+        return;
+      }
+      const orig = btnEl ? btnEl.innerHTML : '';
+      if (btnEl) { btnEl.disabled = true; btnEl.innerHTML = '⏳ Generating...'; }
+      try {
+        const parts = [{ text: pt.prompt }];
+        getPosterBridgeImages().forEach(dUrl => {
+          const [meta, b64] = dUrl.split(',');
+          const mime = (meta.match(/data:(.*?);/) || [])[1] || 'image/jpeg';
+          if (b64) parts.push({ inline_data: { mime_type: mime, data: b64 } });
+        });
+        const models = ['gemini-2.0-flash-exp-image-generation', 'gemini-2.5-flash-image-preview', 'gemini-2.0-flash-preview-image-generation'];
+        let imgB64 = null;
+        let imgMime = 'image/png';
+        for (const m of models) {
+          try {
+            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${key}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseModalities: ['IMAGE', 'TEXT'] } })
+            });
+            if (!resp.ok) continue;
+            const data = await resp.json();
+            const cParts = data?.candidates?.[0]?.content?.parts || [];
+            const imgPart = cParts.find(x => x.inlineData?.data || x.inline_data?.data);
+            if (imgPart) {
+              const idata = imgPart.inlineData || imgPart.inline_data;
+              imgB64 = idata.data;
+              imgMime = idata.mimeType || idata.mime_type || 'image/png';
+              break;
+            }
+          } catch (e) {}
+        }
+        if (imgB64) {
+          const url = `data:${imgMime};base64,${imgB64}`;
+          const box = document.getElementById(`posterInAppImgBox_${idx}`);
+          if (box) {
+            box.classList.remove('hidden');
+            box.innerHTML = `<img src="${url}" class="w-full aspect-square object-cover rounded-lg" />
+              <a href="${url}" download="social_poster_1x1_${idx + 1}.png" class="block w-full py-1.5 rounded-lg bg-emerald-600 text-white text-center font-mono text-[10px] font-bold">⬇️ Download 1:1 Poster PNG</a>`;
+          }
+          showToast('🎨 1:1 Poster generated in-app!');
+        } else {
+          showToast('⚠️ In-App Gemini Image quota unavailable — use ChatGPT or Gemini button above!', true);
+        }
+      } finally {
+        if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = orig; }
+      }
     }
 
     // ==================== 13. INITIALIZATION ====================
