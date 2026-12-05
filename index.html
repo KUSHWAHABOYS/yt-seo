@@ -98,10 +98,25 @@
     .break-anywhere { overflow-wrap: anywhere; word-break: break-word; }
     .khand-thumb-shadow { text-shadow: 0 4px 14px rgba(0, 0, 0, 0.95), 0 2px 4px rgba(0, 0, 0, 1); }
 
-    /* ==================== MODERN CREATOR STUDIO UI ==================== */
+    /* ==================== MOCKUP MIDNIGHT-VIOLET CREATOR STUDIO UI ==================== */
     body {
-      background-image: radial-gradient(ellipse 80% 40% at 50% -10%, rgba(250, 204, 21, 0.06), transparent 65%),
-                        radial-gradient(ellipse 60% 35% at 85% 15%, rgba(52, 211, 153, 0.04), transparent 60%);
+      background-color: #0b0a14 !important;
+      background-image: radial-gradient(ellipse 75% 45% at 20% -5%, rgba(139, 92, 246, 0.14), transparent 60%),
+                        radial-gradient(ellipse 65% 40% at 85% 10%, rgba(249, 115, 22, 0.10), transparent 60%);
+    }
+    .mockup-nav-active {
+      background: linear-gradient(90deg, #f97316 0%, #fb923c 100%) !important;
+      color: #0f172a !important;
+      font-weight: 800 !important;
+      box-shadow: 0 6px 20px -4px rgba(249, 115, 22, 0.45);
+    }
+    .mockup-cta-grad {
+      background: linear-gradient(90deg, #f59e0b 0%, #f97316 50%, #ec4899 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 8px 24px -6px rgba(249, 115, 22, 0.45);
+    }
+    html.light-mode .mockup-nav-active {
+      color: #ffffff !important;
     }
     html.light-mode body {
       background-image: radial-gradient(ellipse 80% 40% at 50% -10%, rgba(99, 102, 241, 0.05), transparent 65%) !important;
@@ -461,9 +476,12 @@
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" onclick="openAiHealthModal()" title="Graphical AI Activity &amp; Status" class="flex items-center gap-1.5 h-8 px-2.5 rounded-full bg-surface-container-high hover:bg-surface-bright border border-tertiary/30 transition">
-          <span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
-          <span class="font-mono text-[10px] text-tertiary font-bold">LIVE</span>
+        <button type="button" onclick="openAiHealthModal()" title="Graphical AI Activity &amp; Status" class="flex items-center gap-1.5 h-8 px-2.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 transition">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="font-mono text-[10px] text-emerald-300 font-bold">LIVE</span>
+        </button>
+        <button type="button" onclick="toggleHistoryModal()" title="Saved Project History" class="w-9 h-9 rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface border border-outline-variant/35 flex items-center justify-center transition">
+          <span class="material-symbols-outlined text-[19px]">notifications</span>
         </button>
 
         <button type="button" id="studioMenuBtn" onclick="toggleStudioMenuDrawer()" title="Studio Menu" class="w-9 h-9 rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface border border-outline-variant/35 flex items-center justify-center transition">
@@ -544,8 +562,78 @@
     </div>
   </div>
 
-  <!-- ==================== MAIN SINGLE-COLUMN RESPONSIVE STUDIO ==================== -->
-  <main class="flex flex-col w-full max-w-4xl lg:max-w-6xl xl:max-w-7xl mx-auto pt-20 pb-24 px-3 sm:px-4 lg:px-6 space-y-4 min-h-screen">
+  <!-- ==================== MOCKUP 2-COLUMN STUDIO SHELL (LEFT SIDEBAR + MAIN CANVAS) ==================== -->
+  <div class="flex w-full max-w-7xl mx-auto pt-20 pb-24 md:pb-10 px-2.5 sm:px-4 lg:px-6 gap-4 min-h-screen">
+    <!-- DESKTOP LEFT SIDEBAR (EXACT 6 PAGES FROM MOCKUP) -->
+    <aside class="hidden md:flex flex-col w-52 lg:w-56 shrink-0 bg-[#121122]/90 border border-white/10 rounded-2xl p-3 space-y-1.5 h-fit sticky top-20 shadow-xl">
+      <button type="button" id="sideTabBtn_dashboard" onclick="switchWorkspaceTab('dashboard')" class="w-full px-3.5 py-2.5 rounded-xl text-left font-display text-xs font-bold flex items-center gap-2.5 transition mockup-nav-active">
+        <span class="material-symbols-outlined text-[18px]">home</span><span>Dashboard</span>
+      </button>
+      <button type="button" id="sideTabBtn_thumb" onclick="switchWorkspaceTab('thumb')" class="w-full px-3.5 py-2.5 rounded-xl text-left font-display text-xs font-semibold text-on-surface-variant hover:bg-white/5 flex items-center gap-2.5 transition">
+        <span class="material-symbols-outlined text-[18px]">photo_library</span><span>Thumbnail</span>
+      </button>
+      <button type="button" id="sideTabBtn_seo" onclick="switchWorkspaceTab('seo')" class="w-full px-3.5 py-2.5 rounded-xl text-left font-display text-xs font-semibold text-on-surface-variant hover:bg-white/5 flex items-center gap-2.5 transition">
+        <span class="material-symbols-outlined text-[18px]">sell</span><span>Title SEO</span>
+      </button>
+      <button type="button" id="sideTabBtn_audit" onclick="switchWorkspaceTab('audit')" class="w-full px-3.5 py-2.5 rounded-xl text-left font-display text-xs font-semibold text-on-surface-variant hover:bg-white/5 flex items-center gap-2.5 transition">
+        <span class="material-symbols-outlined text-[18px]">link</span><span>Link &amp; Audit</span>
+      </button>
+      <button type="button" id="sideTabBtn_channel" onclick="switchWorkspaceTab('channel')" class="w-full px-3.5 py-2.5 rounded-xl text-left font-display text-xs font-semibold text-on-surface-variant hover:bg-white/5 flex items-center gap-2.5 transition">
+        <span class="material-symbols-outlined text-[18px]">bar_chart</span><span>Channel</span>
+      </button>
+      <button type="button" id="sideTabBtn_settings" onclick="switchWorkspaceTab('settings')" class="w-full px-3.5 py-2.5 rounded-xl text-left font-display text-xs font-semibold text-on-surface-variant hover:bg-white/5 flex items-center gap-2.5 transition">
+        <span class="material-symbols-outlined text-[18px]">settings</span><span>Settings</span>
+      </button>
+    </aside>
+
+    <main class="flex-1 min-w-0 flex flex-col space-y-4">
+
+    <!-- ==================== PAGE 1: DASHBOARD (FRONT PAGE — MAIN HUB) ==================== -->
+    <section id="section-tab-dashboard" class="space-y-4 fade-slide-up">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-2xl p-5 sm:p-7 bg-gradient-to-r from-[#1e1638] via-[#2b1742] to-[#3a1c2e] border border-white/10 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="space-y-1.5 text-center sm:text-left">
+          <div class="inline-flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center text-white shadow"><span class="material-symbols-outlined text-[17px]">play_arrow</span></span>
+            <span class="font-display text-xl sm:text-2xl font-extrabold text-white tracking-tight">YT SEO</span>
+          </div>
+          <p class="font-display text-sm sm:text-base font-bold text-slate-200">Powered by <span class="text-amber-300">SSIRO</span></p>
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 font-mono text-[10px] font-bold text-amber-300">YouTube Growth Toolkit</span>
+        </div>
+        <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-red-500/25 via-orange-500/20 to-purple-500/25 border border-white/15 flex items-center justify-center shadow-lg shrink-0">
+          <span class="material-symbols-outlined text-[48px] text-orange-400">trending_up</span>
+        </div>
+      </div>
+
+      <!-- 4 Quick Action Cards (Exact Mockup Grid) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <button type="button" onclick="switchWorkspaceTab('thumb')" class="p-4 rounded-2xl bg-gradient-to-br from-[#231b46] to-[#17142b] border border-purple-400/25 hover:border-purple-400/60 text-center space-y-2 transition shadow-md">
+          <div class="w-11 h-11 mx-auto rounded-xl bg-purple-500/20 text-purple-300 flex items-center justify-center"><span class="material-symbols-outlined text-[24px]">photo_library</span></div>
+          <div><div class="font-display text-xs sm:text-sm font-extrabold text-white">Thumbnail Generator</div><div class="font-mono text-[9px] text-slate-400">Input • Style • AI</div></div>
+        </button>
+        <button type="button" onclick="switchWorkspaceTab('seo')" class="p-4 rounded-2xl bg-gradient-to-br from-[#182949] to-[#13182b] border border-sky-400/25 hover:border-sky-400/60 text-center space-y-2 transition shadow-md">
+          <div class="w-11 h-11 mx-auto rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center"><span class="material-symbols-outlined text-[24px]">sell</span></div>
+          <div><div class="font-display text-xs sm:text-sm font-extrabold text-white">Title SEO</div><div class="font-mono text-[9px] text-slate-400">(Title, Tags, SEO)</div></div>
+        </button>
+        <button type="button" onclick="switchWorkspaceTab('audit')" class="p-4 rounded-2xl bg-gradient-to-br from-[#133339] to-[#121a28] border border-teal-400/25 hover:border-teal-400/60 text-center space-y-2 transition shadow-md">
+          <div class="w-11 h-11 mx-auto rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center"><span class="material-symbols-outlined text-[24px]">link</span></div>
+          <div><div class="font-display text-xs sm:text-sm font-extrabold text-white">Link &amp; Audit</div><div class="font-mono text-[9px] text-slate-400">(Link Check, Audit)</div></div>
+        </button>
+        <button type="button" onclick="switchWorkspaceTab('channel')" class="p-4 rounded-2xl bg-gradient-to-br from-[#352218] to-[#1b1523] border border-orange-400/25 hover:border-orange-400/60 text-center space-y-2 transition shadow-md">
+          <div class="w-11 h-11 mx-auto rounded-xl bg-orange-500/20 text-orange-300 flex items-center justify-center"><span class="material-symbols-outlined text-[24px]">bar_chart</span></div>
+          <div><div class="font-display text-xs sm:text-sm font-extrabold text-white">Channel</div><div class="font-mono text-[9px] text-slate-400">(Analysis &amp; Growth)</div></div>
+        </button>
+      </div>
+
+      <!-- Recent Projects Card (Live from History) -->
+      <div class="p-4 rounded-2xl bg-[#141324] border border-white/10 space-y-3 shadow-md">
+        <div class="flex items-center justify-between">
+          <span class="font-display text-sm font-extrabold text-white">Recent Projects</span>
+          <button type="button" onclick="toggleHistoryModal()" class="font-mono text-[10px] text-amber-300 hover:underline font-bold">View All</button>
+        </div>
+        <div id="dashboardRecentProjectsList" class="space-y-2"></div>
+      </div>
+    </section>
 
     <!-- ==================== SETUP-ONLY KEY BAR (AUTO-HIDES WHEN CONNECTED) ==================== -->
     <section id="topApiQuickSection" class="bg-surface-container-low rounded-xl p-3 shadow-sm border border-outline-variant/25">
@@ -571,10 +659,13 @@
       <div class="space-y-4">
     <!-- ==================== STEPS 1 TO 5: NICHE, FORMAT, TOPIC INPUT & RESEARCH TRIGGER ==================== -->
     <section id="section-step-1-4" class="bg-surface-container-low rounded-xl p-4 sm:p-5 space-y-4 shadow-md border border-outline-variant/25 fade-slide-up">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant/40 pb-3">
-        <div>
-          <span class="font-mono text-[10px] uppercase tracking-wider text-tertiary font-bold block">Step 1 • Input &amp; Generate</span>
-          <h1 class="font-display text-base sm:text-xl font-extrabold text-white">Thumbnail Generator</h1>
+      <div class="rounded-2xl p-4 bg-gradient-to-r from-[#231942] via-[#2b1e54] to-[#1e1b3a] border border-purple-400/25 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/25 border border-purple-400/40 text-purple-200 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[22px]">photo_library</span></div>
+          <div>
+            <h1 class="font-display text-base sm:text-lg font-extrabold text-white leading-tight">Thumbnail Generator</h1>
+            <span class="font-mono text-[10px] text-purple-200/80 block">Input • Style • Generate</span>
+          </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" id="voiceLangToggleBtn" onclick="toggleVoiceMicLanguage()" class="font-mono text-[10px] px-2.5 py-1 rounded-lg bg-primary/15 text-primary border border-primary/40 font-bold flex items-center gap-1 transition">
@@ -1095,10 +1186,13 @@
     </div>
     <!-- ==================== STEP 12: YOUTUBE SUGGESTED-VIDEO SEO & RANK BLUEPRINT ==================== -->
     <section id="section-step-12" class="hidden bg-surface-container-low rounded-xl p-4 sm:p-5 space-y-4 shadow-md border border-outline-variant/25 fade-slide-up">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-outline-variant/40 pb-3">
-        <div>
-          <span class="font-mono text-[10px] uppercase tracking-wider text-secondary font-bold block">Title SEO</span>
-          <h2 class="font-display text-base sm:text-lg font-extrabold text-white">YouTube Rank &amp; Suggested SEO Pack</h2>
+      <div class="rounded-2xl p-4 bg-gradient-to-r from-[#261742] via-[#351b4f] to-[#1f1938] border border-fuchsia-400/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-fuchsia-500/25 border border-fuchsia-400/40 text-fuchsia-200 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[22px]">sell</span></div>
+          <div>
+            <h2 class="font-display text-base sm:text-lg font-extrabold text-white leading-tight">Title SEO Generator</h2>
+            <span class="font-mono text-[10px] text-fuchsia-200/80 block">Create Viral Title, Description, Tags &amp; Hashtags</span>
+          </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <button type="button" onclick="runSuggestedVideoSeoPack()" class="px-4 py-2.5 rounded-xl bg-secondary text-slate-950 font-display text-xs font-extrabold flex items-center justify-center gap-1.5 shadow hover:brightness-110 transition">
@@ -1296,10 +1390,13 @@
 
     <!-- ==================== TAB 3: YOUTUBE VIDEO LINK & CHANNEL AUDITOR (NO OAUTH NEEDED) ==================== -->
     <section id="section-tab-audit" class="hidden bg-surface-container-low rounded-xl p-4 sm:p-5 space-y-4 shadow-md border border-outline-variant/25 fade-slide-up">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-outline-variant/40 pb-3">
-        <div>
-          <span class="font-mono text-[10px] uppercase tracking-wider text-primary font-bold block">Link SEO</span>
-          <h2 class="font-display text-base sm:text-lg font-extrabold text-white">YouTube Video Link Auditor &amp; 1-Click Fix</h2>
+      <div class="rounded-2xl p-4 bg-gradient-to-r from-[#1b1c40] via-[#271d4f] to-[#1b1b36] border border-indigo-400/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/25 border border-indigo-400/40 text-indigo-200 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[22px]">link</span></div>
+          <div>
+            <h2 class="font-display text-base sm:text-lg font-extrabold text-white leading-tight">Link &amp; Audit</h2>
+            <span class="font-mono text-[10px] text-indigo-200/80 block">YouTube Link Check • SEO Audit • Score</span>
+          </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <span class="font-mono text-[10px] px-2.5 py-1 rounded-lg bg-secondary/15 text-secondary border border-secondary/30 font-bold">No OAuth • Free Public Audit</span>
@@ -1339,10 +1436,13 @@
 
     <!-- ==================== TAB 4: MASTER CHANNEL X-RAY & DEAD-VIDEO REVIVER (NO OAUTH) ==================== -->
     <section id="section-tab-channel" class="hidden bg-surface-container-low rounded-xl p-4 sm:p-5 space-y-4 shadow-md border border-outline-variant/25 fade-slide-up">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-outline-variant/40 pb-3">
-        <div>
-          <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-300 font-bold block">Channel X-Ray • No OAuth</span>
-          <h2 class="font-display text-base sm:text-lg font-extrabold text-white">📡 Master Channel Analyzer &amp; Dead-Video Reviver</h2>
+      <div class="rounded-2xl p-4 bg-gradient-to-r from-[#1b1c40] via-[#291b3b] to-[#361e1d] border border-orange-400/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-orange-500/25 border border-orange-400/40 text-orange-200 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[22px]">bar_chart</span></div>
+          <div>
+            <h2 class="font-display text-base sm:text-lg font-extrabold text-white leading-tight">Channel Analysis</h2>
+            <span class="font-mono text-[10px] text-orange-200/80 block">Your Channel • Growth • Insights</span>
+          </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <span id="channelLastSyncBadge" class="font-mono text-[10px] px-2.5 py-1 rounded-lg bg-surface-container text-outline border border-outline-variant/40">Not synced yet</span>
@@ -1392,7 +1492,58 @@
       </div>
     </section>
 
-  </main>
+    <!-- ==================== PAGE 6: SETTINGS & PRESETS (EXACT MOCKUP ⑥) ==================== -->
+    <section id="section-tab-settings" class="hidden bg-surface-container-low rounded-xl p-4 sm:p-5 space-y-4 shadow-md border border-outline-variant/25 fade-slide-up">
+      <div class="rounded-2xl p-4 bg-gradient-to-r from-[#1c1a36] via-[#281e3b] to-[#362018] border border-orange-400/25 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-orange-500/25 border border-orange-400/40 text-orange-200 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[22px]">settings</span></div>
+          <div>
+            <h2 class="font-display text-base sm:text-lg font-extrabold text-white leading-tight">Settings &amp; Presets</h2>
+            <span class="font-mono text-[10px] text-orange-200/80 block">Customize • Presets • AI • Export</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="settingsSubTabsBar" class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+        <button type="button" data-stab="general" onclick="switchSettingsSubTab('general')" class="stab-btn px-3 py-1.5 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 font-extrabold">General</button>
+        <button type="button" data-stab="presets" onclick="switchSettingsSubTab('presets')" class="stab-btn px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant border border-outline-variant/40 font-bold">Presets</button>
+        <button type="button" data-stab="ai" onclick="switchSettingsSubTab('ai')" class="stab-btn px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant border border-outline-variant/40 font-bold">AI Model</button>
+        <button type="button" data-stab="export" onclick="switchSettingsSubTab('export')" class="stab-btn px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant border border-outline-variant/40 font-bold">Export</button>
+        <button type="button" data-stab="about" onclick="switchSettingsSubTab('about')" class="stab-btn px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant border border-outline-variant/40 font-bold">About</button>
+      </div>
+
+      <div id="settingsPane_general" class="p-4 rounded-2xl bg-[#141324] border border-white/10 space-y-3">
+        <div class="flex items-center justify-between gap-3"><span class="text-xs font-bold text-white">Default Mic Language</span><button type="button" onclick="toggleVoiceMicLanguage()" class="px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/40 font-mono text-[11px] text-amber-300 font-bold">Switch HI / EN</button></div>
+        <div class="flex items-center justify-between gap-3"><span class="text-xs font-bold text-white">Theme Mode (Dark / Light)</span><button type="button" onclick="toggleThemeMode()" class="px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/40 font-mono text-[11px] text-white font-bold">Toggle Theme</button></div>
+        <div class="flex items-center justify-between gap-3"><span class="text-xs font-bold text-white">Private PIN Lock</span><button type="button" onclick="lockAppNow()" class="px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/40 font-mono text-[11px] text-emerald-300 font-bold">Lock App</button></div>
+      </div>
+      <div id="settingsPane_presets" class="hidden p-4 rounded-2xl bg-[#141324] border border-white/10 space-y-3">
+        <p class="text-xs text-on-surface-variant">Manage your Channel Brand Presets, Style &amp; Aspect Ratio.</p>
+        <button type="button" onclick="togglePresetsModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 font-display text-xs font-extrabold">Open Brand Presets</button>
+      </div>
+      <div id="settingsPane_ai" class="hidden p-4 rounded-2xl bg-[#141324] border border-white/10 space-y-3">
+        <p class="text-xs text-on-surface-variant">Configure Gemini, Groq, OpenRouter &amp; YouTube Data API v3 Keys.</p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="toggleAiEngineModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 font-display text-xs font-extrabold">Open API Keys &amp; Settings</button>
+          <button type="button" onclick="openAiHealthModal()" class="px-4 py-2 rounded-xl bg-surface-container text-emerald-300 border border-emerald-500/40 font-mono text-xs font-bold">AI Health &amp; Live Test</button>
+        </div>
+      </div>
+      <div id="settingsPane_export" class="hidden p-4 rounded-2xl bg-[#141324] border border-white/10 space-y-3">
+        <p class="text-xs text-on-surface-variant">Sync your Encrypted Vault across PC &amp; Mobile, or export prompts.</p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="exportEncryptedApiVault()" class="px-3.5 py-2 rounded-xl bg-secondary/20 text-secondary border border-secondary/40 font-mono text-xs font-bold">Sync Copy (Export Vault)</button>
+          <button type="button" onclick="importEncryptedApiVault()" class="px-3.5 py-2 rounded-xl bg-tertiary/20 text-tertiary border border-tertiary/40 font-mono text-xs font-bold">Sync Paste (Import Vault)</button>
+          <button type="button" onclick="exportSelectedVariantPrompts()" class="px-3.5 py-2 rounded-xl bg-surface-container text-white border border-outline-variant/40 font-mono text-xs font-bold">Export Prompts (.txt)</button>
+        </div>
+      </div>
+      <div id="settingsPane_about" class="hidden p-4 rounded-2xl bg-[#141324] border border-white/10 space-y-3">
+        <p class="font-display text-sm font-extrabold text-white">YT SEO — Powered by SSIRO • v1.0</p>
+        <p class="text-xs text-on-surface-variant">Zero-Server Private Creator Growth Studio (No-OAuth Safe Architecture).</p>
+        <button type="button" onclick="forceAppUpdate()" class="px-4 py-2 rounded-xl bg-tertiary text-on-tertiary font-mono text-xs font-extrabold">Check &amp; Install Update</button>
+      </div>
+    </section>
+    </main>
+  </div>
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="toastNotification" class="fixed bottom-5 right-5 z-50 max-w-sm bg-surface-container-highest border border-tertiary/50 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 transition-all duration-300 opacity-0 pointer-events-none translate-y-2">
@@ -1716,34 +1867,32 @@
   </div>
 
 
-  <!-- ==================== FIXED BOTTOM 3-TAB NAVIGATION BAR ==================== -->
-  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-surface-container-low/92 backdrop-blur-xl border-t border-outline-variant/25 shadow-[0_-4px_20px_rgba(0,0,0,0.5)]">
-    <div class="max-w-4xl lg:max-w-6xl xl:max-w-7xl mx-auto flex justify-around items-center h-16 px-2 lg:px-6 gap-1">
-      <button type="button" id="mainTabBtn_seo" onclick="switchWorkspaceTab('seo')" class="flex flex-col items-center justify-center gap-0.5 flex-1 h-13 py-1.5 rounded-xl transition-all text-on-surface-variant hover:text-on-surface">
-        <span class="material-symbols-outlined text-[21px]">manage_search</span>
-        <span class="font-sans text-[10px] font-semibold tracking-tight leading-none">Title SEO</span>
-        <span class="font-mono text-[8px] text-tertiary leading-none uppercase mt-0.5">CTR 4-View</span>
+  <!-- ==================== MOBILE BOTTOM 6-TAB BAR (MD:HIDDEN — PC USES LEFT SIDEBAR) ==================== -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#121122]/95 backdrop-blur-xl border-t border-white/10 shadow-[0_-4px_20px_rgba(0,0,0,0.6)]">
+    <div class="grid grid-cols-6 items-center h-16 px-1 gap-0.5">
+      <button type="button" id="mainTabBtn_dashboard" onclick="switchWorkspaceTab('dashboard')" class="flex flex-col items-center justify-center gap-0.5 h-13 py-1 rounded-xl transition-all mockup-nav-active">
+        <span class="material-symbols-outlined text-[19px]">home</span>
+        <span class="font-sans text-[9px] font-bold leading-none">Home</span>
       </button>
-
-      <button type="button" id="mainTabBtn_thumb" onclick="switchWorkspaceTab('thumb')" class="flex flex-col items-center justify-center gap-0.5 flex-1 h-13 py-1.5 rounded-xl transition-all text-primary-fixed bg-surface-container-highest/60">
-        <div class="relative flex items-center justify-center">
-          <span class="material-symbols-outlined text-[21px]">photo_filter</span>
-          <span class="absolute -top-1 -right-5 text-[7px] bg-secondary text-on-secondary-fixed px-1 rounded-full font-bold uppercase">Auto</span>
-        </div>
-        <span class="font-sans text-[10px] font-semibold tracking-tight leading-none">Thumbnail</span>
-        <span class="font-mono text-[8px] text-secondary leading-none uppercase mt-0.5">Auto-Pilot</span>
+      <button type="button" id="mainTabBtn_thumb" onclick="switchWorkspaceTab('thumb')" class="flex flex-col items-center justify-center gap-0.5 h-13 py-1 rounded-xl transition-all text-on-surface-variant">
+        <span class="material-symbols-outlined text-[19px]">photo_library</span>
+        <span class="font-sans text-[9px] font-semibold leading-none">Thumb</span>
       </button>
-
-      <button type="button" id="mainTabBtn_audit" onclick="switchWorkspaceTab('audit')" class="flex flex-col items-center justify-center gap-0.5 flex-1 h-13 py-1.5 rounded-xl transition-all text-on-surface-variant hover:text-on-surface">
-        <span class="material-symbols-outlined text-[21px]">shield_with_heart</span>
-        <span class="font-sans text-[10px] font-semibold tracking-tight leading-none">Link &amp; Audit</span>
-        <span class="font-mono text-[8px] text-outline leading-none uppercase mt-0.5">No OAuth</span>
+      <button type="button" id="mainTabBtn_seo" onclick="switchWorkspaceTab('seo')" class="flex flex-col items-center justify-center gap-0.5 h-13 py-1 rounded-xl transition-all text-on-surface-variant">
+        <span class="material-symbols-outlined text-[19px]">sell</span>
+        <span class="font-sans text-[9px] font-semibold leading-none">SEO</span>
       </button>
-
-      <button type="button" id="mainTabBtn_channel" onclick="switchWorkspaceTab('channel')" class="flex flex-col items-center justify-center gap-0.5 flex-1 h-13 py-1.5 rounded-xl transition-all text-on-surface-variant hover:text-on-surface">
-        <span class="material-symbols-outlined text-[21px]">radar</span>
-        <span class="font-sans text-[10px] font-semibold tracking-tight leading-none">Channel</span>
-        <span class="font-mono text-[8px] text-emerald-300 leading-none uppercase mt-0.5">X-Ray</span>
+      <button type="button" id="mainTabBtn_audit" onclick="switchWorkspaceTab('audit')" class="flex flex-col items-center justify-center gap-0.5 h-13 py-1 rounded-xl transition-all text-on-surface-variant">
+        <span class="material-symbols-outlined text-[19px]">link</span>
+        <span class="font-sans text-[9px] font-semibold leading-none">Audit</span>
+      </button>
+      <button type="button" id="mainTabBtn_channel" onclick="switchWorkspaceTab('channel')" class="flex flex-col items-center justify-center gap-0.5 h-13 py-1 rounded-xl transition-all text-on-surface-variant">
+        <span class="material-symbols-outlined text-[19px]">bar_chart</span>
+        <span class="font-sans text-[9px] font-semibold leading-none">Channel</span>
+      </button>
+      <button type="button" id="mainTabBtn_settings" onclick="switchWorkspaceTab('settings')" class="flex flex-col items-center justify-center gap-0.5 h-13 py-1 rounded-xl transition-all text-on-surface-variant">
+        <span class="material-symbols-outlined text-[19px]">settings</span>
+        <span class="font-sans text-[9px] font-semibold leading-none">Settings</span>
       </button>
     </div>
   </nav>
@@ -8639,7 +8788,7 @@ Return strict JSON: {"winnerIndex": 0, "summary": "...", "audits": [{"index": 0,
       const seoVal = (document.getElementById('seoStandaloneTopicInput')?.value || '').trim();
       const vt = document.getElementById('videoTitleInput');
       if (seoVal && vt) vt.value = seoVal;
-      switchWorkspaceTab('thumb');
+      switchWorkspaceTab('dashboard');
       showToast('🎨 Title loaded into Thumbnail Studio!');
     }
 
@@ -8662,6 +8811,38 @@ Return strict JSON: {"winnerIndex": 0, "summary": "...", "audits": [{"index": 0,
       }
     }
 
+    function renderDashboardRecentProjects() {
+      const box = document.getElementById('dashboardRecentProjectsList');
+      if (!box) return;
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || '[]'); } catch (e) {}
+      if (!list.length) {
+        box.innerHTML = '<p class="text-xs text-slate-400">No recent projects yet — click Thumbnail Generator above to start your first project!</p>';
+        return;
+      }
+      box.innerHTML = list.slice(0, 4).map(item => `
+        <div class="p-2.5 rounded-xl bg-[#1b1930] border border-white/10 flex items-center justify-between gap-2">
+          <div class="min-w-0 flex-1">
+            <p class="font-display text-xs font-bold text-white truncate">${escHtml(item.title || 'Untitled Project')}</p>
+            <p class="font-mono text-[10px] text-slate-400">${escHtml(item.savedAt || '')} • ${escHtml(item.sizeId || '16:9')}</p>
+          </div>
+          <button type="button" onclick="loadProjectFromHistory(${item.id})" class="px-3 py-1 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 font-mono text-[10px] font-extrabold shrink-0">Load</button>
+        </div>`).join('');
+    }
+
+    function switchSettingsSubTab(sub) {
+      ['general', 'presets', 'ai', 'export', 'about'].forEach(k => {
+        const pane = document.getElementById('settingsPane_' + k);
+        if (pane) pane.classList.toggle('hidden', k !== sub);
+      });
+      document.querySelectorAll('#settingsSubTabsBar .stab-btn').forEach(btn => {
+        const act = btn.getAttribute('data-stab') === sub;
+        btn.className = act
+          ? 'stab-btn px-3 py-1.5 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 font-extrabold'
+          : 'stab-btn px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant border border-outline-variant/40 font-bold';
+      });
+    }
+
     function switchWorkspaceTab(tab) {
       activeWorkspaceTab = tab;
       const thumbWrap = document.getElementById('thumbWorkspaceGrid');
@@ -8670,12 +8851,16 @@ Return strict JSON: {"winnerIndex": 0, "summary": "...", "audits": [{"index": 0,
       const seoIds = ['section-step-12', 'section-step-13'];
       const auditIds = ['section-tab-audit'];
       const channelIds = ['section-tab-channel'];
+      const dashIds = ['section-tab-dashboard'];
+      const settingsIds = ['section-tab-settings'];
 
       const setVis = (ids, show) => ids.forEach(id => {
         const el = document.getElementById(id);
         if (el) { if (show) el.classList.remove('hidden'); else el.classList.add('hidden'); }
       });
 
+      setVis(dashIds, tab === 'dashboard');
+      if (tab === 'dashboard') renderDashboardRecentProjects();
       setVis(['section-step-1-4'], tab === 'thumb');
       syncThumbnailResultsVisibility();
       const subBar = document.getElementById('seoSubTabsBar');
@@ -8687,13 +8872,25 @@ Return strict JSON: {"winnerIndex": 0, "summary": "...", "audits": [{"index": 0,
       }
       setVis(auditIds, tab === 'audit');
       setVis(channelIds, tab === 'channel');
+      setVis(settingsIds, tab === 'settings');
 
-      ['thumb', 'seo', 'audit', 'channel'].forEach(k => {
-        const b = document.getElementById('mainTabBtn_' + k);
-        if (!b) return;
-        b.className = (k === tab)
-          ? 'flex flex-col items-center justify-center gap-0.5 flex-1 h-13 py-1.5 rounded-xl transition-all text-primary-fixed bg-surface-container-highest/60'
-          : 'flex flex-col items-center justify-center gap-0.5 flex-1 h-13 py-1.5 rounded-xl transition-all text-on-surface-variant hover:text-on-surface';
+      const labels = { dashboard: 'Dashboard', thumb: 'Thumbnail Studio', seo: 'Title SEO', audit: 'Link & Audit', channel: 'Channel X-Ray', settings: 'Settings & Presets' };
+      const hLbl = document.getElementById('headerActiveTabLabel');
+      if (hLbl) hLbl.textContent = labels[tab] || 'Thumbnail Studio';
+
+      ['dashboard', 'thumb', 'seo', 'audit', 'channel', 'settings'].forEach(k => {
+        const mb = document.getElementById('mainTabBtn_' + k);
+        if (mb) {
+          mb.className = (k === tab)
+            ? 'flex flex-col items-center justify-center gap-0.5 h-13 py-1 rounded-xl transition-all mockup-nav-active'
+            : 'flex flex-col items-center justify-center gap-0.5 h-13 py-1 rounded-xl transition-all text-on-surface-variant';
+        }
+        const sb = document.getElementById('sideTabBtn_' + k);
+        if (sb) {
+          sb.className = (k === tab)
+            ? 'w-full px-3.5 py-2.5 rounded-xl text-left font-display text-xs flex items-center gap-2.5 transition mockup-nav-active'
+            : 'w-full px-3.5 py-2.5 rounded-xl text-left font-display text-xs font-semibold text-on-surface-variant hover:bg-white/5 flex items-center gap-2.5 transition';
+        }
       });
       updateSidebarActiveState();
     }
