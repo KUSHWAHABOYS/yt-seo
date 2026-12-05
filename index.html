@@ -1749,15 +1749,25 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div>
             <label for="posterOccasionInput" class="block font-mono text-[11px] font-bold text-slate-300 mb-1">Occasion / Festival / Daily Topic:</label>
-            <input id="posterOccasionInput" type="text" placeholder="Auto-filled for today or enter custom occasion..." class="w-full bg-surface-container border border-outline-variant/60 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+            <div class="flex items-center gap-1.5">
+              <input id="posterOccasionInput" type="text" placeholder="Auto-filled for today or enter custom occasion..." class="flex-1 bg-surface-container border border-outline-variant/60 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+              <button type="button" data-mic-for="posterOccasionInput" onclick="toggleVoiceDictation('posterOccasionInput', this)" title="Speak Occasion" class="px-2.5 py-2.5 rounded-xl bg-surface-container hover:bg-tertiary hover:text-on-tertiary text-tertiary border border-tertiary/40 font-mono text-xs font-bold flex items-center justify-center shrink-0 transition">
+                <span class="material-symbols-outlined text-[18px]">mic</span>
+              </button>
+            </div>
           </div>
           <div>
             <label for="posterWishTextInput" class="block font-mono text-[11px] font-bold text-slate-300 mb-1">Main Poster Text / Wish (Optional — AI writes if blank):</label>
-            <input id="posterWishTextInput" type="text" placeholder="Optional headline or greeting text for the poster..." class="w-full bg-surface-container border border-outline-variant/60 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+            <div class="flex items-center gap-1.5">
+              <input id="posterWishTextInput" type="text" placeholder="Optional headline or greeting text for the poster..." class="flex-1 bg-surface-container border border-outline-variant/60 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+              <button type="button" data-mic-for="posterWishTextInput" onclick="toggleVoiceDictation('posterWishTextInput', this)" title="Speak Headline" class="px-2.5 py-2.5 rounded-xl bg-surface-container hover:bg-tertiary hover:text-on-tertiary text-tertiary border border-tertiary/40 font-mono text-xs font-bold flex items-center justify-center shrink-0 transition">
+                <span class="material-symbols-outlined text-[18px]">mic</span>
+              </button>
+            </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>
             <label for="posterLangSel" class="block font-mono text-[10px] font-bold text-slate-400 mb-1">Poster Language</label>
             <select id="posterLangSel" class="w-full bg-[#1b1930] border border-white/15 rounded-xl px-3 py-2 text-xs text-white">
@@ -1767,38 +1777,58 @@
             </select>
           </div>
           <div>
-            <label for="posterStyleSel" class="block font-mono text-[10px] font-bold text-slate-400 mb-1">Design Style (1:1 Square)</label>
-            <select id="posterStyleSel" class="w-full bg-[#1b1930] border border-white/15 rounded-xl px-3 py-2 text-xs text-white">
-              <option value="royal_festive">Royal Traditional &amp; Festive</option>
-              <option value="devotional">Devotional / Spiritual Glow</option>
-              <option value="modern_minimal">Modern Clean Typography</option>
-              <option value="heritage_itihas">Heritage &amp; Historical Editorial</option>
-              <option value="bold_motivation">Bold Creator Motivation</option>
+            <label for="posterFontSel" class="block font-mono text-[10px] font-bold text-slate-400 mb-1">Typography / Font Style</label>
+            <select id="posterFontSel" class="w-full bg-[#1b1930] border border-white/15 rounded-xl px-3 py-2 text-xs text-white">
+              <option value="auto">✨ Auto (Viral Editorial Pair)</option>
+              <option value="Khand">Khand Bold (Viral Hindi)</option>
+              <option value="Rozha One">Rozha One (Royal Serif Hindi)</option>
+              <option value="Teko">Teko Bold (Clean Tall Hindi)</option>
+              <option value="Poppins">Poppins (Modern Clean)</option>
+              <option value="Playfair Display">Playfair Display (Luxury Serif)</option>
+              <option value="Montserrat">Montserrat (Swiss Minimal)</option>
+              <option value="Bebas Neue">Bebas Neue (Bold Statement)</option>
+              <option value="Anton">Anton (Heavy Impact)</option>
             </select>
           </div>
           <div>
-            <label for="posterBrandFooterInput" class="block font-mono text-[10px] font-bold text-slate-400 mb-1">Channel / Brand Signature (Optional)</label>
+            <label for="posterStyleSel" class="block font-mono text-[10px] font-bold text-slate-400 mb-1">Minimalist Aesthetic (1:1)</label>
+            <select id="posterStyleSel" class="w-full bg-[#1b1930] border border-white/15 rounded-xl px-3 py-2 text-xs text-white">
+              <option value="royal_festive">Earthen Ivory &amp; Matte Gold</option>
+              <option value="modern_minimal">Swiss Off-White Minimalist</option>
+              <option value="devotional">Midnight Charcoal &amp; Gold</option>
+              <option value="heritage_itihas">Heritage Parchment Editorial</option>
+              <option value="bold_motivation">Pastel Airy Clean Quote</option>
+            </select>
+          </div>
+          <div>
+            <label for="posterBrandFooterInput" class="block font-mono text-[10px] font-bold text-slate-400 mb-1">Channel / Brand Signature</label>
             <input id="posterBrandFooterInput" type="text" placeholder="@YourChannel or Name..." class="w-full bg-surface-container border border-outline-variant/60 rounded-xl px-3 py-2 text-xs text-white" />
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <div class="flex flex-wrap items-center gap-3">
-            <label class="inline-flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
-              <input id="posterIncludeCreatorChk" type="checkbox" checked class="accent-amber-500 w-4 h-4" />
-              <span>Include Saved Creator Face (if uploaded)</span>
-            </label>
-            <label class="px-3 py-1.5 rounded-lg bg-[#1b1930] hover:bg-white/10 border border-white/15 text-xs font-mono font-bold text-amber-300 cursor-pointer flex items-center gap-1.5 transition">
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-white/10">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div>
+              <label for="posterPhotoModeSel" class="sr-only">Photo Mode</label>
+              <select id="posterPhotoModeSel" onchange="onPosterPhotoModeChange()" class="bg-[#1b1930] border border-amber-400/40 rounded-xl px-3 py-2 text-xs font-bold text-amber-300">
+                <option value="without_photo">📝 Without Photo (Pure Clean Typography)</option>
+                <option value="with_creator">👤 With My Saved Creator Photo</option>
+                <option value="with_ref">🖼️ With Attached Reference Photo</option>
+                <option value="with_both">👥 Creator + Reference Photo</option>
+              </select>
+            </div>
+            <label class="px-3 py-2 rounded-xl bg-[#1b1930] hover:bg-white/10 border border-white/15 text-xs font-mono font-bold text-amber-300 cursor-pointer flex items-center gap-1.5 transition">
               <span class="material-symbols-outlined text-[15px]">add_photo_alternate</span>
-              <span>Attach Poster Photo</span>
+              <span>Attach Photo</span>
               <input id="posterExtraPhotoInput" type="file" accept="image/*" onchange="handlePosterExtraPhotoUpload(this)" class="hidden" />
             </label>
             <span id="posterExtraPhotoBadge" class="hidden font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">Photo Attached</span>
+            <button type="button" id="posterClearPhotoBtn" onclick="clearPosterExtraPhoto()" class="hidden px-2 py-1 rounded-lg bg-red-500/15 text-red-300 border border-red-400/35 font-mono text-[10px] font-bold">✕ Remove</button>
           </div>
 
           <button type="button" id="generatePosterBtn" onclick="generateDailyParvPosters(this)" class="px-5 py-3 rounded-xl mockup-cta-grad font-display text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 shadow-lg hover:brightness-110 transition">
             <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
-            <span>Generate 1:1 Poster Prompts &amp; Caption</span>
+            <span>Generate Clean 1:1 Posters</span>
           </button>
         </div>
       </div>
@@ -10248,7 +10278,7 @@ Return strict JSON: {"videoSummary": "2-sentence summary of what is actually spo
         '2026-11-15': 'छठ पूजा (Chhath Puja)',
         '2026-11-24': 'देव दीपावली / कार्तिक पूर्णिमा / गुरु नानक जयंती',
         '2026-12-04': 'भारतीय नौसेना दिवस (Indian Navy Day)',
-        '2026-12-05': 'विश्व मृदा दिवस & शनिवार विशेष (कर्मफल एवं सनातन ज्ञान)',
+        '2026-12-05': 'विश्व मृदा दिवस (World Soil Day)',
         '2026-12-06': 'डॉ. भीमराव अंबेडकर महापरिनिर्वाण दिवस',
         '2026-12-20': 'गीता जयंती / मोक्षदा एकादशी',
         '2026-12-25': 'तुलसी पूजन दिवस / सुशासन दिवस / क्रिसमस',
@@ -10408,6 +10438,13 @@ Return ONLY valid JSON:
       showToast('✨ Poster theme updated!');
     }
 
+    function onPosterPhotoModeChange() {
+      const mode = document.getElementById('posterPhotoModeSel')?.value || 'without_photo';
+      if ((mode === 'with_creator' || mode === 'with_both') && (!studioCreatorPhotoB64)) {
+        showToast('💡 Tip: Upload your Creator Face in Thumbnail tab or attach a photo here.', false);
+      }
+    }
+
     function handlePosterExtraPhotoUpload(inp) {
       const file = inp?.files?.[0];
       if (!file) return;
@@ -10415,16 +10452,35 @@ Return ONLY valid JSON:
       reader.onload = () => {
         posterExtraPhotoB64 = reader.result;
         document.getElementById('posterExtraPhotoBadge')?.classList.remove('hidden');
+        document.getElementById('posterClearPhotoBtn')?.classList.remove('hidden');
+        const modeSel = document.getElementById('posterPhotoModeSel');
+        if (modeSel && modeSel.value === 'without_photo') modeSel.value = 'with_ref';
         showToast('🖼️ Poster reference photo attached!');
       };
       reader.readAsDataURL(file);
     }
 
+    function clearPosterExtraPhoto() {
+      posterExtraPhotoB64 = null;
+      const inp = document.getElementById('posterExtraPhotoInput');
+      if (inp) inp.value = '';
+      document.getElementById('posterExtraPhotoBadge')?.classList.add('hidden');
+      document.getElementById('posterClearPhotoBtn')?.classList.add('hidden');
+      const modeSel = document.getElementById('posterPhotoModeSel');
+      if (modeSel && modeSel.value === 'with_ref') modeSel.value = 'without_photo';
+      showToast('🗑️ Poster photo removed.');
+    }
+
     function getPosterBridgeImages() {
-      const useCreator = document.getElementById('posterIncludeCreatorChk')?.checked !== false;
+      const mode = document.getElementById('posterPhotoModeSel')?.value || 'without_photo';
+      if (mode === 'without_photo') return [];
       const imgs = [];
-      if (useCreator && typeof studioCreatorPhotoB64 !== 'undefined' && studioCreatorPhotoB64) imgs.push(studioCreatorPhotoB64);
-      if (posterExtraPhotoB64) imgs.push(posterExtraPhotoB64);
+      if ((mode === 'with_creator' || mode === 'with_both') && typeof studioCreatorPhotoB64 !== 'undefined' && studioCreatorPhotoB64) {
+        imgs.push(studioCreatorPhotoB64);
+      }
+      if ((mode === 'with_ref' || mode === 'with_both') && posterExtraPhotoB64) {
+        imgs.push(posterExtraPhotoB64);
+      }
       return imgs.slice(0, 4);
     }
 
@@ -10433,61 +10489,68 @@ Return ONLY valid JSON:
       const occasion = (document.getElementById('posterOccasionInput')?.value || info.occasionTitle).trim();
       const wishText = (document.getElementById('posterWishTextInput')?.value || '').trim();
       const lang = document.getElementById('posterLangSel')?.value || 'hindi';
+      const fontChoice = document.getElementById('posterFontSel')?.value || 'auto';
       const style = document.getElementById('posterStyleSel')?.value || 'royal_festive';
       const brand = (document.getElementById('posterBrandFooterInput')?.value || '').trim();
-      const useCreator = document.getElementById('posterIncludeCreatorChk')?.checked !== false && typeof studioCreatorPhotoB64 !== 'undefined' && !!studioCreatorPhotoB64;
+      const photoMode = document.getElementById('posterPhotoModeSel')?.value || 'without_photo';
+      const bridgeImgs = getPosterBridgeImages();
 
       const orig = btnEl ? btnEl.innerHTML : '';
       if (btnEl) {
         btnEl.disabled = true;
-        btnEl.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">progress_activity</span><span>Creating Clean 1:1 Posters...</span>';
+        btnEl.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">progress_activity</span><span>Designing Minimalist 1:1...</span>';
       }
 
       const langInst = lang === 'hindi'
-        ? 'All poster headline, key points & shloka meaning MUST be in pure, crisp, error-free Devanagari Hindi.'
-        : (lang === 'hinglish' ? 'Headline & key points in crisp Hinglish, Shloka in pure Sanskrit Devanagari.' : 'Headline & key points in crisp English, Shloka in pure Sanskrit Devanagari.');
-      const faceInst = useCreator
-        ? 'Place the attached Creator Photo (IMAGE #1) neatly in a small clean bottom-right circular/portrait frame with soft studio rim-light (99% exact face likeness).'
-        : 'Do NOT add random human faces or extra cartoon characters.';
+        ? 'Headline, Key Points & Shloka meaning MUST be in pure, crisp, error-free Devanagari Hindi.'
+        : (lang === 'hinglish' ? 'Headline & Key Points in crisp Hinglish; Shloka in pure Sanskrit Devanagari.' : 'Headline & Key Points in crisp English; Shloka in pure Sanskrit Devanagari.');
+      const fontInst = fontChoice === 'auto'
+        ? (lang === 'english' ? 'Playfair Display serif headline + Montserrat clean sans-serif body' : 'Rozha One / Khand Bold Devanagari headline + Poppins Devanagari clean body')
+        : `STRICTLY use "${fontChoice}" typography for the main Headline and clean matching sans-serif for Key Points`;
+      const faceInst = photoMode === 'without_photo' || !bridgeImgs.length
+        ? 'WITHOUT PHOTO MODE: Pure minimalist typographic & editorial design. NO human faces, NO deity collages, NO planets, NO busy scenes — ONLY clean matte background, 1px hairline inset border, and at most ONE tiny minimal single-line abstract motif.'
+        : 'WITH ATTACHED PHOTO MODE: Cleanly place ONLY the attached image(s) in a refined editorial frame/corner with soft shadow — zero extra random AI-generated objects or clipart.';
 
       const stylePalettes = {
-        royal_festive: 'Minimalist warm ivory/cream & subtle matte gold (#B45309 / #D97706) editorial poster with generous 55% clean negative space',
-        devotional: 'Serene soft saffron-ivory & deep charcoal editorial card with one subtle minimal temple/diya silhouette and 55% clean negative space',
-        modern_minimal: 'Ultra-clean off-white (#FAF9F6) & deep navy/slate Swiss-editorial grid layout with crisp hairline dividers and 60% whitespace',
-        heritage_itihas: 'Clean matte parchment & charcoal archival editorial poster with subtle thin border frame and 55% clean negative space',
-        bold_motivation: 'Clean matte obsidian-slate & warm gold (#FACC15) minimalist typography poster with 55% clean negative space'
+        royal_festive: 'Earthen Warm Ivory cotton-paper (#F9F6F0) background with subtle #B45309 matte gold hairline border and #1A1A1A crisp ink typography (55% whitespace)',
+        modern_minimal: 'Swiss Minimalist Stark Off-White (#FAFAFA) canvas with 1px slate hairline grid, wide letter-spaced header, and muted amber accent (60% whitespace)',
+        devotional: 'Midnight Luxury Matte Charcoal (#121212) canvas with champagne gold (#EAB308) 1px inset border and crisp ivory typography (55% negative space)',
+        heritage_itihas: 'Soft Matte Parchment (#F4F1EA) archival editorial poster with deep espresso (#1F1A17) typography and fine-line motif (55% whitespace)',
+        bold_motivation: 'Airy Pastel Sage/Ivory (#F3F5F2) minimalist Instagram quote card with sharp charcoal typography and calm focal hierarchy (60% whitespace)'
       };
-      const cleanPalette = stylePalettes[style] || stylePalettes.modern_minimal;
+      const cleanPalette = stylePalettes[style] || stylePalettes.royal_festive;
 
-      const aiPrompt = `You are a Senior Editorial Graphic Designer creating ULTRA-CLEAN, NEAT, MINIMALIST 1:1 (1080x1080) Social Media Posters.
-Occasion / Day: "${occasion}" (${info.hiDate})
-Optional Headline: "${wishText || 'Auto-write crisp 2-5 word headline'}"
-Brand Footer: "${brand || 'Subtle bottom signature line'}"
-${langInst}
-${faceInst}
+      const aiPrompt = `You are a Top Indian Minimalist Instagram & Editorial Poster Designer (Canva/Behance Luxury Standard).
+Create 3 DISTINCT, ULTRA-CLEAN 1:1 (1080x1080) Social Media Posters for ONE SINGLE FOCUS:
+- Single Focus Topic: "${occasion}" (${info.hiDate})
+- Headline Preference: "${wishText || 'Auto-write ultra-short 2-4 word headline'}"
+- Font Direction: ${fontInst}
+- Brand Signature: "${brand || info.hiDate}"
+- ${langInst}
+- ${faceInst}
 
-STRICT ANTI-CLUTTER & PROFESSIONALISM RULES (MANDATORY):
-1. NO AI SLOP / NO CLUTTER: Strictly FORBIDDEN to add busy backgrounds, crowded garlands, heavy glowing rays, floating particles, random clipart, or messy gradients. Keep at least 50-60% clean breathable negative space!
-2. EXACT CONTENT ON POSTER (ONLY THESE 4 CLEAN BLOCKS):
-   - Block 1 (Top): Crisp Occasion Headline (2-5 words).
-   - Block 2 (Upper-Middle): 1 Authentic, famous Sanskrit Shloka (संस्कृत श्लोक — 2 short lines, 100% accurate Devanagari spelling) + 1 ultra-short simple Hindi meaning.
-   - Block 3 (Lower-Middle): Strictly 2 to 3 short, neat bullet Key Points (5-8 words each) explaining the essence/significance of "${occasion}".
-   - Block 4 (Bottom): Clean thin divider + "${brand || info.hiDate}".
-3. ASPECT RATIO: Strictly 1:1 SQUARE (1080x1080) for Instagram / WhatsApp / YouTube Community.
-4. Generate 3 distinct, ultra-neat layout variations (A: Classic Cream & Gold Editorial, B: Swiss Minimalist Typographic Grid, C: Calm Midnight-Gold Spiritual Card).
+STRICT ANTI-CLUTTER VIRAL INSTAGRAM RULES (NEVER VIOLATE):
+1. SINGLE FOCUS ONLY: Never mix unrelated themes/deities/planets together. Stick 100% to "${occasion}".
+2. ZERO KITSCH / ZERO AI SLOP: STRICTLY FORBIDDEN to generate hanging diyas everywhere, crowded marigold garlands, glowing laser rays, floating sparkles, multiple temples, or chaotic collages!
+3. 50–60% NEGATIVE SPACE: Keep at least half the 1080x1080 canvas completely clean matte space so typography breathes like a luxury editorial postcard.
+4. ONLY 4 CLEAN ELEMENTS ON THE POSTER:
+   - Top: Tiny tracked-out tag + Crisp 2–4 word Headline.
+   - Center: 1 Authentic Sanskrit Shloka (2 short lines, 100% exact Devanagari spelling) + 1 ultra-short Hindi meaning.
+   - Lower-Middle: Strictly 2–3 crisp, short Key Points (4–7 words each).
+   - Bottom: Thin 1px hairline divider + "${brand || info.hiDate}".
 
 Return ONLY valid JSON:
 {
-  "caption": "Neat 3-line social caption + 5 relevant hashtags",
+  "caption": "Engaging 3-line Instagram/WhatsApp caption + 5 hashtags",
   "posters": [
     {
       "code": "A",
-      "name": "Classic Cream & Gold Editorial",
-      "headline": "2-5 word headline",
-      "shloka": "संस्कृत श्लोक (2 lines)",
-      "shlokaMeaning": "1-line simple meaning",
+      "name": "Earthen Ivory & Gold Editorial",
+      "headline": "2-4 word headline",
+      "shloka": "संस्कृत श्लोक",
+      "shlokaMeaning": "1-line meaning",
       "keyPoints": ["Key point 1", "Key point 2", "Key point 3"],
-      "prompt": "Full clean 1:1 1080x1080 image prompt specifying exact text, typography, clean negative space, zero clutter..."
+      "prompt": "Full clean 1:1 1080x1080 image prompt following the luxury minimalist blueprint..."
     }
   ]
 }`;
@@ -10495,7 +10558,7 @@ Return ONLY valid JSON:
       let parsed = null;
       try {
         if (getActiveGeminiKey() || getActiveGroqKey() || getActiveOpenRouterKey()) {
-          const raw = await callBestAiWithFailover(aiPrompt, 0.55, false, 'poster_gen');
+          const raw = await callBestAiWithFailover(aiPrompt, 0.5, false, 'poster_gen');
           parsed = safeParseAiJson(raw);
         }
       } catch (e) {}
@@ -10503,21 +10566,21 @@ Return ONLY valid JSON:
       if (!parsed || !Array.isArray(parsed.posters) || !parsed.posters.length) {
         const hl = wishText || occasion;
         const defShloka = 'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।';
-        const defMeaning = 'अपना श्रेष्ठ कर्म पूरी निष्ठा से करें, फल की चिंता न करें।';
+        const defMeaning = 'निष्ठा से श्रेष्ठ कर्म करें — यही जीवन का मूल आधार है।';
         const defPts = [
-          `आज का विशेष: ${occasion}`,
-          'सकारात्मक संकल्प, अनुशासन और सत्य का मार्ग',
-          'परिवार व समाज में शांति, ज्ञान और सद्भाव'
+          `मुख्य संदेश: ${occasion}`,
+          'सकारात्मक सोच, अनुशासन और जागरूकता',
+          'प्रकृति, समाज और संस्कृति के प्रति कर्तव्य'
         ];
-        const buildCleanPrompt = (themeDesc) =>
-          `ASPECT RATIO: STRICT 1:1 SQUARE (1080x1080). ULTRA-CLEAN MINIMALIST EDITORIAL POSTER — ZERO CLUTTER, 55% BREATHABLE NEGATIVE SPACE. Visual Style: ${themeDesc}. STRICTLY INCLUDE ONLY THESE CLEAN TEXT BLOCKS (zero extra random objects): 1) Top Title: "${hl}" in bold crisp typography. 2) Highlighted Sanskrit Shloka Box: "${defShloka}" with subtle 1-line meaning "${defMeaning}". 3) Clean 3-Bullet Key Points: "• ${defPts[0]} • ${defPts[1]} • ${defPts[2]}". ${brand ? '4) Subtle thin bottom footer: "' + brand + '".' : ''} ${faceInst} Pure studio graphic design, 100% accurate Devanagari spelling.`;
+        const buildLuxuryPrompt = (pal) =>
+          `ASPECT RATIO: STRICT 1:1 SQUARE (1080x1080) LUXURY MINIMALIST INSTAGRAM EDITORIAL POSTER. Background & Palette: ${pal}. Layout: Thin 1px inset border, 55% completely clean empty negative space, ZERO busy clipart, ZERO garlands, ZERO floating particles. Typography (${fontInst}): 1) Top Headline: "${hl}". 2) Optical Center Sanskrit Shloka: "${defShloka}" with subtle 1-line meaning "${defMeaning}". 3) Clean 3-line Key Points: "• ${defPts[0]} • ${defPts[1]} • ${defPts[2]}". ${brand ? '4) Tiny minimal bottom handle: "' + brand + '".' : ''} ${faceInst} Pure studio editorial graphic design, crisp 100% accurate Devanagari text.`;
 
         parsed = {
-          caption: `✨ ${occasion}\n📜 ${defShloka}\n${brand ? '\n📲 ' + brand : ''}\n#Suvichar #SanatanGyan #DailyPost #IndianCulture #Inspiration`,
+          caption: `✨ ${occasion}\n\n📜 ${defShloka}\n${defMeaning}\n${brand ? '\n📲 ' + brand : ''}\n#MinimalistPoster #SanatanGyan #Suvichar #InstagramIndia #DailyWisdom`,
           posters: [
-            { code: 'A', name: 'Classic Cream & Gold Editorial', headline: hl, shloka: defShloka, shlokaMeaning: defMeaning, keyPoints: defPts, prompt: buildCleanPrompt(cleanPalette) },
-            { code: 'B', name: 'Swiss Minimalist White Grid', headline: hl, shloka: defShloka, shlokaMeaning: defMeaning, keyPoints: defPts, prompt: buildCleanPrompt('Pure off-white (#FAF9F6) editorial grid with thin charcoal & amber hairline borders, zero background clutter') },
-            { code: 'C', name: 'Calm Midnight-Gold Card', headline: hl, shloka: defShloka, shlokaMeaning: defMeaning, keyPoints: defPts, prompt: buildCleanPrompt('Deep matte charcoal-navy (#0F172A) with clean gold (#FACC15) & crisp white typography, zero busy effects') }
+            { code: 'A', name: 'Earthen Ivory & Gold Editorial', headline: hl, shloka: defShloka, shlokaMeaning: defMeaning, keyPoints: defPts, prompt: buildLuxuryPrompt(cleanPalette) },
+            { code: 'B', name: 'Midnight Charcoal & Gold', headline: hl, shloka: defShloka, shlokaMeaning: defMeaning, keyPoints: defPts, prompt: buildLuxuryPrompt('Matte charcoal black (#121212) luxury canvas, thin champagne gold (#EAB308) 1px border, crisp white & gold typography, 55% empty space') },
+            { code: 'C', name: 'Swiss Off-White Minimal Grid', headline: hl, shloka: defShloka, shlokaMeaning: defMeaning, keyPoints: defPts, prompt: buildLuxuryPrompt('Clean stark off-white (#FAFAFA) cotton paper look, deep navy (#0F172A) typography, single thin terracotta accent line, 60% whitespace') }
           ]
         };
       }
@@ -10535,9 +10598,9 @@ Return ONLY valid JSON:
             <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 font-bold">POSTER ${pt.code || (i + 1)} • 1:1 CLEAN</span>
-                <span class="font-mono text-[10px] text-emerald-300 font-bold">1080×1080</span>
+                <span class="font-mono text-[10px] text-emerald-300 font-bold">${fontChoice === 'auto' ? 'Editorial' : fontChoice}</span>
               </div>
-              <h4 class="font-display text-sm font-extrabold text-white">${escHtml(pt.name || 'Clean Editorial 1:1')}</h4>
+              <h4 class="font-display text-sm font-extrabold text-white">${escHtml(pt.name || 'Minimalist 1:1')}</h4>
               <div class="p-3 rounded-xl bg-[#141324] border border-white/10 space-y-2">
                 <p class="text-xs font-extrabold text-amber-300">${escHtml(pt.headline || occasion)}</p>
                 ${pt.shloka ? `<div class="p-2 rounded-lg bg-amber-500/10 border border-amber-400/25 space-y-0.5">
@@ -10565,7 +10628,7 @@ Return ONLY valid JSON:
       }
       if (resWrap) resWrap.classList.remove('hidden');
       if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = orig; }
-      showToast('✨ 3 Neat & Clean 1:1 Editorial Posters Ready!');
+      showToast('✨ 3 Luxury Minimalist 1:1 Posters Ready!');
     }
 
     function dispatchPosterToChatGPT(idx) {
