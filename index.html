@@ -13,7 +13,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' data: blob: https:; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self';"/>
   <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
   <meta content="web_dashboard" name="shell-type"/>
-  <title>YT SEO — Powered by SSIRO • v1.1 | Thumbnail Generator</title>
+  <title>YT SEO — Powered by SSIRO • v1.2 | Thumbnail Generator</title>
   <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Bangers&amp;family=Bebas+Neue&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Khand:wght@600;700&amp;family=Montserrat:wght@800;900&amp;family=Noto+Sans+Devanagari:wght@600;700;800;900&amp;family=Oswald:wght@700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Poppins:wght@700;800;900&amp;family=Rozha+One&amp;family=Teko:wght@600;700&amp;display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -622,7 +622,7 @@
         <div class="flex flex-col min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="font-display text-base sm:text-lg text-white font-extrabold tracking-tight leading-none whitespace-nowrap">YT SEO</span>
-            <span class="font-mono text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded-md bg-white/10 text-slate-200 font-bold border border-white/15 leading-none">v1.1</span>
+            <span class="font-mono text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded-md bg-white/10 text-slate-200 font-bold border border-white/15 leading-none">v1.2</span>
           </div>
           <div class="flex items-center gap-1.5 mt-1 min-w-0 font-display text-[10px] tracking-wide">
             <span class="uppercase text-amber-300 font-bold leading-none shrink-0">SSIRO</span>
@@ -747,7 +747,7 @@
         </button>
       </div>
       <div class="mt-6 pt-3 border-t border-white/10 space-y-1 font-mono text-[10px] text-slate-400">
-        <div class="flex items-center justify-between"><span class="text-white font-bold">YT SEO</span><span class="text-amber-300">v1.1</span></div>
+        <div class="flex items-center justify-between"><span class="text-white font-bold">YT SEO</span><span class="text-amber-300">v1.2</span></div>
         <div class="text-[9px] text-slate-500">SSIRO • Encrypted Local Studio</div>
       </div>
     </aside>
@@ -1699,7 +1699,7 @@
               <h2 class="font-display text-base sm:text-lg font-extrabold text-white leading-tight">Parv, Festival &amp; Daily 1:1 Poster Studio</h2>
               <span class="font-mono text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-bold">1:1 (1080×1080)</span>
             </div>
-            <span class="font-mono text-[10px] text-amber-200/90 block mt-0.5">Auto-senses Today's Parv, Tithi &amp; Daily Theme • Ready Prompts for ChatGPT / Gemini / In-App</span>
+            <span class="font-mono text-[10px] text-amber-200/90 block mt-0.5">Auto-senses Today's Parv, Tithi &amp; Daily Theme • Ready Prompts for ChatGPT / Gemini</span>
           </div>
         </div>
         <button type="button" onclick="autoDetectTodayParvWithAi(true, this)" class="px-3.5 py-2 rounded-xl bg-[#1b1930] hover:bg-amber-500/20 text-amber-300 border border-amber-400/40 font-mono text-[11px] font-bold flex items-center justify-center gap-1.5 shrink-0 transition">
@@ -1881,7 +1881,7 @@
         </div>
       </div>
       <div id="settingsPane_about" class="hidden p-4 rounded-2xl bg-[#141324] border border-white/10 space-y-3">
-        <p class="font-display text-sm font-extrabold text-white">YT SEO — Powered by SSIRO • v1.1</p>
+        <p class="font-display text-sm font-extrabold text-white">YT SEO — Powered by SSIRO • v1.2</p>
         <p class="text-xs text-on-surface-variant">Zero-Server Private Creator Growth Studio (No-OAuth Safe Architecture).</p>
         <button type="button" onclick="forceAppUpdate()" class="px-4 py-2 rounded-xl bg-tertiary text-on-tertiary font-mono text-xs font-extrabold">Check &amp; Install Update</button>
       </div>
@@ -1980,7 +1980,7 @@
             <span class="material-symbols-outlined text-tertiary">auto_fix_high</span>
             <span>Thumbnail Image Studio</span>
           </h3>
-          <p class="text-[11px] text-on-surface-variant">Upload your mandatory portrait + optional extra photos, then generate via API or 1-click ChatGPT.</p>
+          <p class="text-[11px] text-on-surface-variant">Photos + prompt go straight to ChatGPT / Gemini via SSIRO Bridge.</p>
         </div>
         <button type="button" onclick="closeImageStudioModal()" class="p-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-white">
           <span class="material-symbols-outlined text-[18px]">close</span>
@@ -2053,21 +2053,24 @@
             <span>✨</span>
             <span>Send to Gemini</span>
           </button>
-          <button type="button" onclick="generateThumbnailViaGeminiInApp()" class="py-2.5 px-3 rounded-xl bg-surface-container-high hover:bg-surface-bright text-white border border-outline-variant/60 font-display text-xs font-bold flex items-center justify-center gap-1.5 transition">
-            <span class="material-symbols-outlined text-[16px] text-primary">bolt</span>
-            <span>In-App Gemini Image API</span>
-          </button>
           <button type="button" onclick="dispatchBatchToPlatforms('chatgpt')" class="py-2.5 px-3 rounded-xl bg-tertiary/15 hover:bg-tertiary/25 text-tertiary border border-tertiary/40 font-display text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
             <span>⚡</span>
-            <span>Batch A+B+C (ChatGPT)</span>
+            <span>Batch A+B+C • ChatGPT</span>
           </button>
+          <button type="button" onclick="dispatchBatchToPlatforms('gemini')" class="py-2.5 px-3 rounded-xl bg-secondary/15 hover:bg-secondary/25 text-secondary border border-secondary/40 font-display text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+            <span>⚡</span>
+            <span>Batch A+B+C • Gemini</span>
+          </button>
+        </div>
+        <div id="bridgeStatusBar" class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/40 font-mono text-[10px]">
+          <span class="flex items-center gap-1.5 min-w-0"><span id="bridgeStatusDot" class="w-2 h-2 rounded-full bg-outline shrink-0"></span><span id="bridgeStatusText" class="truncate text-on-surface-variant">SSIRO Bridge: checking…</span></span>
+          <button type="button" onclick="openHindiHelp('bridge')" title="Bridge setup" aria-label="Bridge setup" class="w-7 h-7 rounded-lg bg-primary/15 hover:bg-primary/25 text-primary border border-primary/40 flex items-center justify-center shrink-0 transition"><span class="material-symbols-outlined text-[16px]">info</span></button>
         </div>
         <div id="studioPopupFallbackBar" class="hidden p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/40 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px]">
           <span class="text-amber-200 font-bold">⚠️ Popup blocked? Open directly:</span>
           <div class="flex flex-wrap gap-2">
             <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-emerald-400 text-slate-950 font-extrabold">Open ChatGPT ↗</a>
             <a href="https://gemini.google.com/app" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-amber-300 text-slate-950 font-extrabold">Open Gemini ↗</a>
-            <button type="button" onclick="dispatchBatchToPlatforms('gemini')" class="px-2.5 py-1 rounded-lg bg-secondary/30 text-secondary border border-secondary/50 font-extrabold">Batch A+B+C (Gemini)</button>
           </div>
         </div>
       </div>
@@ -2106,18 +2109,6 @@
         </div>
       </details>
 
-      <div id="studioImageResultBox" class="hidden p-3 rounded-xl bg-surface-container-lowest border border-secondary/40 space-y-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="studioImageStatusText" class="font-mono text-xs font-bold text-secondary">Generating...</span>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button id="studioToStamperBtn" type="button" onclick="sendStudioImageToStamper()" class="hidden px-2.5 py-1 rounded-lg bg-secondary/20 text-secondary border border-secondary/40 font-mono text-[10px] font-extrabold">✍️ Edit Text</button>
-            <button id="studioToCtrBtn" type="button" onclick="sendStudioImageToCtr4View('generated')" class="hidden px-2.5 py-1 rounded-lg bg-primary text-slate-950 font-mono text-[10px] font-extrabold">📊 Test CTR 4-View</button>
-            <a id="studioDownloadImageLink" href="#" download="thumbnail_8k.png" class="hidden px-3 py-1 rounded-lg bg-tertiary text-on-tertiary font-mono text-[11px] font-extrabold">Download PNG</a>
-          </div>
-        </div>
-        <img id="studioGeneratedImg" src="" alt="Generated Thumbnail" class="hidden w-full rounded-xl border border-outline-variant/50 object-contain max-h-80" />
-      </div>
-
       <!-- 1-TAP FOLLOW-UP FIX CHIPS FOR CHATGPT (COLLAPSED BY DEFAULT FOR CLEAN MODAL) -->
       <details class="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/45 space-y-2">
         <summary class="cursor-pointer font-mono text-[11px] font-bold text-secondary select-none flex items-center justify-between">
@@ -2137,41 +2128,6 @@
       </div>
       </details>
 
-      <!-- OPTIONAL: PHOTOSHOP-STYLE DRAG & RESIZE KHAND BOLD TEXT EDITOR (0% TYPO) -->
-      <div class="p-3 rounded-xl bg-surface-container-lowest border border-tertiary/40 space-y-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="font-mono text-[11px] font-bold text-tertiary">✍️ Optional: Drag &amp; Resize Khand Bold Text (0% Typo)</span>
-          <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-tertiary text-on-tertiary font-mono text-[10px] font-extrabold">
-            Upload Clean Image
-            <input type="file" accept="image/*" onchange="loadInteractiveStamperImage(this)" class="hidden" />
-          </label>
-        </div>
-        <div id="stampedResultBox" class="hidden space-y-2.5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input id="stamperLine1Input" type="text" oninput="renderInteractiveStamperCanvas()" placeholder="Line 1 (Yellow)" class="bg-surface-container border border-outline-variant/50 rounded-lg px-2.5 py-1.5 font-khand text-xs font-bold text-[#FFD700]" />
-            <input id="stamperLine2Input" type="text" oninput="renderInteractiveStamperCanvas()" placeholder="Line 2 (White)" class="bg-surface-container border border-outline-variant/50 rounded-lg px-2.5 py-1.5 font-khand text-xs font-bold text-white" />
-          </div>
-          <div class="flex flex-wrap items-center gap-3 text-[10px] font-mono text-on-surface-variant">
-            <label class="flex items-center gap-1.5">
-              <span>Size:</span>
-              <input id="stamperSizeSlider" type="range" min="5" max="20" value="11" oninput="renderInteractiveStamperCanvas()" class="w-24 accent-[#FFD700]" />
-            </label>
-            <button type="button" onclick="toggleStamperAlign()" id="stamperAlignBtn" class="px-2 py-1 rounded bg-surface-container border border-outline-variant/50 text-white font-bold">Align: Left</button>
-            <label class="flex items-center gap-1 cursor-pointer">
-              <input id="stamperSoftShadeCheck" type="checkbox" checked onchange="renderInteractiveStamperCanvas()" class="accent-[#FFD700]" />
-              <span>Soft Dark Shade</span>
-            </label>
-            <span class="text-tertiary font-bold">👆 Drag text anywhere!</span>
-          </div>
-          <canvas id="interactiveStamperCanvas" class="w-full rounded-xl border border-tertiary/50 bg-black cursor-move touch-none"></canvas>
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="downloadInteractiveStamperPng()" class="px-3.5 py-2 rounded-lg bg-tertiary text-on-tertiary font-mono text-[11px] font-extrabold">⬇️ Download Final PNG</button>
-            <button type="button" onclick="sendStudioImageToCtr4View('stamper')" class="px-3.5 py-2 rounded-lg bg-primary text-slate-950 font-mono text-[11px] font-extrabold">📊 Test in CTR 4-View</button>
-            <button type="button" onclick="loadCompetitorFeedFromStudio('stamper')" class="px-3.5 py-2 rounded-lg bg-secondary/20 text-secondary border border-secondary/40 font-mono text-[11px] font-extrabold">⚔️ Feed Battle</button>
-          </div>
-        </div>
-      </div>
-
       <!-- COMPETITOR FEED BATTLE (YOUTUBE HOME FEED COMPARISON) -->
       <div class="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/50 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2180,7 +2136,7 @@
             <span>⚔️ Competitor Feed Battle (Home Feed)</span>
           </span>
           <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" onclick="loadCompetitorFeedFromStudio('auto')" class="px-2.5 py-1 rounded-lg bg-tertiary/20 hover:bg-tertiary/30 text-tertiary border border-tertiary/40 font-mono text-[10px] font-bold">⚡ Use Studio PNG</button>
+            <button type="button" onclick="loadCompetitorFeedFromStudio('auto')" class="px-2.5 py-1 rounded-lg bg-tertiary/20 hover:bg-tertiary/30 text-tertiary border border-tertiary/40 font-mono text-[10px] font-bold">⚡ Latest AI Thumb</button>
             <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-secondary/20 hover:bg-secondary/30 text-secondary border border-secondary/40 font-mono text-[10px] font-bold">
               Upload PNG
               <input type="file" accept="image/*" onchange="previewInYouTubeFeed(this)" class="hidden" />
@@ -2271,7 +2227,7 @@
 
   <!-- ==================== COMPLETE APPLICATION JAVASCRIPT ==================== -->
   <script>
-    const CURRENT_APP_VERSION = 'v1.1';
+    const CURRENT_APP_VERSION = 'v1.2';
 
     if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {
@@ -4266,6 +4222,10 @@ function hasAnyTextAiKey() {
 
     // ==================== 8. HINDI HELP POP-UP GUIDE & BILINGUAL DICTIONARY ====================
     const HINDI_FEATURE_GUIDES = {
+      bridge: {
+        title: 'SSIRO Bridge (ChatGPT / Gemini Auto-Send)',
+        body: '<ul class="list-disc pl-4 space-y-1.5"><li>YT SEO और SSIRO YT OS अब <strong>एक ही SSIRO Bridge</strong> extension से चलते हैं।</li><li>Chrome में <strong>chrome://extensions</strong> खोलें → SSIRO Bridge पर <strong>Reload</strong> दबाएँ (PC वाला <strong>chrome-bridge-extension</strong> फ़ोल्डर अपडेट होने के बाद)।</li><li>पुराना <strong>“YT SEO — SSIRO AI Bridge”</strong> extension हटा दें, ताकि दो bridge न चलें।</li><li>Send दबाते ही प्रॉम्प्ट + फ़ोटो ChatGPT/Gemini में अपने-आप जाएँगे, और बनी थंबनेल वापस CTR Test में आ जाएगी।</li><li>फ़ोन पर Share से ChatGPT/Gemini ऐप में भेजें।</li></ul>'
+      },
       niche: {
         title: 'Step 1: Select Video Niche (वीडियो की कैटेगरी)',
         body: '<p><strong>इसका क्या काम है?</strong> यहाँ आप चुनते हैं कि आपका वीडियो किस विषय (Niche) पर है—जैसे इतिहास, धर्म, विज्ञान, टेक या राजनीति।</p><p><strong>इससे क्या होता है?</strong> जैसे ही आप कैटेगरी चुनते हैं, AI उस कैटेगरी के दर्शकों की पसंद, लाइटिंग, रंग और ऐतिहासिक/आधुनिक नियमों को अपने आप समझ लेता है। अगर आपकी कैटेगरी लिस्ट में नहीं है, तो <strong>20. Other / Custom Niche</strong> चुनकर खुद लिख सकते हैं।</p>'
@@ -4304,6 +4264,34 @@ function hasAnyTextAiKey() {
       if (titleEl) titleEl.textContent = item.title;
       if (bodyEl) bodyEl.innerHTML = item.body;
       if (modal) modal.classList.remove('hidden');
+    }
+
+    // ==================== SSIRO BRIDGE (SHARED WITH SSIRO YT OS) ====================
+    let __ssiroBridgeState = { ok: false, version: '' };
+    function checkSsiroBridge() {
+      return new Promise((resolve) => {
+        const ds = document.documentElement.dataset || {};
+        if (!ds.ssiroBridgeVersion) { resolve(null); return; }
+        const nonce = Math.random().toString(36).slice(2);
+        let done = false;
+        const onMsg = (ev) => {
+          if (ev.source !== window || !ev.data || ev.data.type !== 'SSIRO_BRIDGE_PONG' || ev.data.nonce !== nonce) return;
+          done = true; window.removeEventListener('message', onMsg); resolve(String(ev.data.version || ds.ssiroBridgeVersion));
+        };
+        window.addEventListener('message', onMsg);
+        try { window.postMessage({ type: 'SSIRO_BRIDGE_PING', nonce }, window.location.origin); } catch (e) {}
+        setTimeout(() => { if (!done) { window.removeEventListener('message', onMsg); resolve(null); } }, 900);
+      });
+    }
+    async function refreshBridgeStatus() {
+      const ver = await checkSsiroBridge();
+      __ssiroBridgeState = { ok: !!ver, version: ver || '' };
+      const dot = document.getElementById('bridgeStatusDot');
+      const txt = document.getElementById('bridgeStatusText');
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+      if (dot) dot.className = 'w-2 h-2 rounded-full shrink-0 ' + (ver ? 'bg-emerald-400' : (isMobile ? 'bg-sky-400' : 'bg-amber-400'));
+      if (txt) txt.textContent = ver ? `SSIRO Bridge v${ver} connected • Auto-send ON` : (isMobile ? 'Phone: Share sends photos + prompt' : 'SSIRO Bridge not found • Copy + open mode');
+      return !!ver;
     }
 
     function closeHindiHelp() {
@@ -5529,8 +5517,8 @@ ${heritageBlock}`;
                 </button>
               </div>
               <button type="button" onclick="openImageStudioModal(${idx})" class="w-full py-2.5 px-3 rounded-xl bg-primary/20 hover:bg-primary hover:text-slate-950 border border-primary/40 text-primary font-display text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
-                <span class="material-symbols-outlined text-[16px]">auto_fix_high</span>
-                <span>Generate Image / ChatGPT Studio</span>
+                <span class="material-symbols-outlined text-[16px]">send</span>
+                <span>Send to ChatGPT / Gemini</span>
               </button>
               <div class="grid grid-cols-2 gap-2">
                 <button type="button" onclick="copyAndLaunchAI('chatgpt', ${idx})" class="py-2 px-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline-variant/50 text-white font-mono text-[11px] font-bold flex items-center justify-center gap-1 transition">
@@ -5675,8 +5663,6 @@ ${heritageBlock}`;
       // Clear Image Studio Extra Photos, Generated Image & Feed Simulator
       studioExtraPhotosB64 = [];
       if (typeof renderExtraStudioPreview === 'function') renderExtraStudioPreview();
-      const sResBox = document.getElementById('studioImageResultBox');
-      if (sResBox) sResBox.classList.add('hidden');
       const ytSimCard = document.getElementById('ytFeedSimulatorCard');
       if (ytSimCard) ytSimCard.classList.add('hidden');
 
@@ -6330,12 +6316,7 @@ Return strict JSON: {"details": "..."}`;
         const desc = (document.getElementById('videoTopicDetailsInput')?.value || '').trim();
         v.promptText = composeFullVariantPrompt(v, concept, niche, fmt, title, desc, '', v.activeHook);
         const spec = getActiveThumbnailTypographySpec(v.activeHook, niche, fmt);
-        const l1El = document.getElementById('stamperLine1Input');
-        const l2El = document.getElementById('stamperLine2Input');
-        if (l1El && l1El.value) l1El.value = formatSmartEnglishCase(l1El.value, spec.caseMode);
-        if (l2El && l2El.value) l2El.value = formatSmartEnglishCase(l2El.value, spec.caseMode);
         if (typeof updateStudioFontLivePreview === 'function') updateStudioFontLivePreview(spec);
-        if (typeof renderInteractiveStamperCanvas === 'function' && stamperImgObj) renderInteractiveStamperCanvas();
         if (typeof renderVariantsComparisonAndCards === 'function') renderVariantsComparisonAndCards();
       }
     }
@@ -6435,7 +6416,8 @@ Return strict JSON: {"details": "..."}`;
       const rawImgs = getAllSelectedBridgeImages();
       copyTextSafe(finalPrompt, toastMsg || 'Prompt copied! Sending to ChatGPT...');
       try {
-        window.postMessage({ type: 'SSIRO_CHATGPT_SEND', prompt: finalPrompt, images: rawImgs, ts: Date.now() }, getSafePostMessageOrigin());
+        const vCode = appState.variantsList?.[activeStudioVariantIndex || 0]?.code || 'Thumb';
+        window.postMessage({ type: 'SSIRO_CHATGPT_SEND', prompt: finalPrompt, images: rawImgs, returnImages: true, code: vCode, ts: Date.now() }, getSafePostMessageOrigin());
       } catch (e) {}
       const qParam = (!studioCreatorPhotoB64 && !getSelectedExtraManualUrls().length && finalPrompt.length <= 2800) ? '?q=' + encodeURIComponent(finalPrompt) : '';
       const openedWin = window.open('https://chatgpt.com/' + qParam, '_blank');
@@ -6556,17 +6538,10 @@ Return strict JSON: {"details": "..."}`;
     }
 
     function loadCompetitorFeedFromStudio(source) {
-      let dataUrl = '';
-      if (source === 'stamper' || (!document.getElementById('stampedResultBox')?.classList.contains('hidden') && source === 'auto')) {
-        const c = document.getElementById('interactiveStamperCanvas');
-        if (c && c.width > 0 && stamperImgObj) dataUrl = c.toDataURL('image/png');
-      }
+      const latest = (typeof ctrCompareImages !== 'undefined' && ctrCompareImages.length) ? ctrCompareImages[ctrCompareImages.length - 1] : null;
+      const dataUrl = latest?.dataUrl || '';
       if (!dataUrl) {
-        const im = document.getElementById('studioGeneratedImg');
-        if (im && im.src && !im.classList.contains('hidden')) dataUrl = im.src;
-      }
-      if (!dataUrl) {
-        showToast('⚠️ Pehle image generate karen ya Upload PNG par click karen!', true);
+        showToast('⚠️ ChatGPT/Gemini से थंबनेल आने दें या Upload PNG दबाएँ।', true);
         return;
       }
       showCompetitorFeedWithDataUrl(dataUrl);
@@ -6636,30 +6611,6 @@ Return strict JSON: {"details": "..."}`;
         v.promptText = composeFullVariantPrompt(v, concept, niche, fmt, title, desc, '', v.activeHook);
         if (typeof renderVariantsComparisonAndCards === 'function') renderVariantsComparisonAndCards();
       }
-    }
-    function sendStudioImageToStamper() {
-      const imgEl = document.getElementById('studioGeneratedImg');
-      if (!imgEl || !imgEl.src) { showToast('⚠️ Pehle image generate karen!', true); return; }
-      const v = appState.variantsList?.[activeStudioVariantIndex || 0];
-      const hookText = v ? v.activeHook : 'असली सच! | बड़ा सबूत';
-      const { line1, line2 } = splitHookIntoTwoLines(hookText);
-      const l1El = document.getElementById('stamperLine1Input');
-      const l2El = document.getElementById('stamperLine2Input');
-      if (l1El) l1El.value = line1;
-      if (l2El) l2El.value = line2;
-      const im = new Image();
-      im.onload = () => {
-        stamperImgObj = im;
-        stamperPosX = 0.05;
-        stamperPosY = 0.06;
-        document.getElementById('stampedResultBox')?.classList.remove('hidden');
-        const canvas = document.getElementById('interactiveStamperCanvas');
-        bindStamperDragEvents(canvas);
-        renderInteractiveStamperCanvas();
-        canvas?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        showToast('✍️ Image loaded into Text Stamper!');
-      };
-      im.src = imgEl.src;
     }
     async function autoDetectNicheFormatAndSubStyle(title, desc) {
       const blob = ((title || '') + ' ' + (desc || '') + ' ' + (__lastExtractedSourceText || '').slice(0, 800)).trim();
@@ -6816,34 +6767,6 @@ Return ONLY JSON: {"nicheId": "...", "formatId": "..."}`;
       });
     }
 
-    function sendStudioImageToCtr4View(source) {
-      let dataUrl = '';
-      if (source === 'stamper') {
-        const c = document.getElementById('interactiveStamperCanvas');
-        if (c && c.width > 0 && stamperImgObj) dataUrl = c.toDataURL('image/png');
-      } else {
-        const im = document.getElementById('studioGeneratedImg');
-        if (im && im.src) dataUrl = im.src;
-      }
-      if (!dataUrl) { showToast('⚠️ Pehle image generate ya stamp karen!', true); return; }
-      closeImageStudioModal();
-      if (typeof switchWorkspaceTab === 'function') switchWorkspaceTab('seo');
-      ctrCompareImages = [{ name: 'Studio_Thumbnail.png', dataUrl }];
-      const grid = document.getElementById('ctrThumbsPreviewGrid');
-      const tb = document.getElementById('ctrTinyBwToggleBar');
-      const emptyDz = document.getElementById('ctrEmptyDropzone');
-      const clrBtn = document.getElementById('ctrClearBtn');
-      if (emptyDz) emptyDz.classList.add('hidden');
-      if (clrBtn) clrBtn.classList.remove('hidden');
-      if (tb) tb.classList.remove('hidden');
-      if (grid) {
-        grid.classList.remove('hidden');
-        grid.innerHTML = `<div class="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/50 space-y-1.5"><div class="flex items-center justify-between font-mono text-[10px]"><span class="text-tertiary font-bold">Thumbnail #1</span><span class="text-outline">Studio Export</span></div><img src="${dataUrl}" class="ctr-thumb-img w-full aspect-video object-cover rounded-lg border border-outline-variant/40 transition-all" /></div>`;
-      }
-      renderRealYouTube4Views();
-      document.getElementById('section-step-13')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      analyzeUploadedThumbnailsCTR();
-    }
 
 
 
@@ -7802,138 +7725,11 @@ Return strict JSON:
       }
     }
 
-    let stamperImgObj = null;
-    let stamperPosX = 0.05;
-    let stamperPosY = 0.06;
-    let stamperAlign = 'left';
-    let stamperDragging = false;
-    let stamperDragBound = false;
 
-    function toggleStamperAlign() {
-      stamperAlign = stamperAlign === 'left' ? 'center' : 'left';
-      const btn = document.getElementById('stamperAlignBtn');
-      if (btn) btn.textContent = stamperAlign === 'left' ? 'Align: Left' : 'Align: Center';
-      renderInteractiveStamperCanvas();
-    }
 
-    function bindStamperDragEvents(canvas) {
-      if (!canvas || stamperDragBound) return;
-      stamperDragBound = true;
-      const updatePos = (clientX, clientY) => {
-        const rect = canvas.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        stamperPosX = Math.max(0.02, Math.min(0.95, (clientX - rect.left) / rect.width));
-        stamperPosY = Math.max(0.02, Math.min(0.88, (clientY - rect.top) / rect.height));
-        renderInteractiveStamperCanvas();
-      };
-      canvas.addEventListener('pointerdown', (e) => {
-        stamperDragging = true;
-        if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
-        updatePos(e.clientX, e.clientY);
-      });
-      canvas.addEventListener('pointermove', (e) => {
-        if (stamperDragging) updatePos(e.clientX, e.clientY);
-      });
-      canvas.addEventListener('pointerup', () => { stamperDragging = false; });
-      canvas.addEventListener('pointercancel', () => { stamperDragging = false; });
-    }
 
-    function loadInteractiveStamperImage(input) {
-      const file = (input.files || [])[0];
-      if (!file) return;
-      const v = appState.variantsList[activeStudioVariantIndex];
-      const hookText = v ? v.activeHook : 'असली सच! | ऐतिहासिक प्रमाण';
-      const { line1, line2 } = splitHookIntoTwoLines(hookText);
 
-      const l1El = document.getElementById('stamperLine1Input');
-      const l2El = document.getElementById('stamperLine2Input');
-      if (l1El) l1El.value = line1;
-      if (l2El) l2El.value = line2;
 
-      const reader = new FileReader();
-      reader.onload = () => {
-        const im = new Image();
-        im.onload = () => {
-          stamperImgObj = im;
-          stamperPosX = 0.05;
-          stamperPosY = 0.06;
-          const box = document.getElementById('stampedResultBox');
-          if (box) box.classList.remove('hidden');
-          const canvas = document.getElementById('interactiveStamperCanvas');
-          bindStamperDragEvents(canvas);
-          renderInteractiveStamperCanvas();
-          showToast('👆 Drag text anywhere on the image & adjust size!');
-        };
-        im.src = String(reader.result || '');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function renderInteractiveStamperCanvas() {
-      const canvas = document.getElementById('interactiveStamperCanvas');
-      if (!canvas || !stamperImgObj) return;
-      canvas.width = stamperImgObj.width || 1920;
-      canvas.height = stamperImgObj.height || 1080;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(stamperImgObj, 0, 0, canvas.width, canvas.height);
-
-      const line1 = (document.getElementById('stamperLine1Input')?.value || '').trim();
-      const line2 = (document.getElementById('stamperLine2Input')?.value || '').trim();
-      const sizePct = parseFloat(document.getElementById('stamperSizeSlider')?.value || '11') / 100;
-      const useShade = document.getElementById('stamperSoftShadeCheck')?.checked !== false;
-
-      const fontSize = Math.round(canvas.height * sizePct);
-      const spec = getActiveThumbnailTypographySpec(line1 + ' | ' + line2);
-      ctx.font = `${spec.weight} ${fontSize}px ${spec.canvasFont}`;
-      ctx.textBaseline = 'top';
-      ctx.textAlign = stamperAlign;
-
-      const x = Math.round(canvas.width * stamperPosX);
-      const y = Math.round(canvas.height * stamperPosY);
-      const y2 = y + Math.round(fontSize * 1.08);
-
-      if (useShade) {
-        const wMax = Math.max(ctx.measureText(line1).width, ctx.measureText(line2).width, fontSize * 3);
-        const cx = stamperAlign === 'center' ? x : x + wMax * 0.45;
-        const cy = y + fontSize * 0.95;
-        const rad = Math.max(wMax * 0.72, fontSize * 2.2);
-        const rg = ctx.createRadialGradient(cx, cy, rad * 0.12, cx, cy, rad);
-        rg.addColorStop(0, 'rgba(0,0,0,0.72)');
-        rg.addColorStop(0.6, 'rgba(0,0,0,0.35)');
-        rg.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = rg;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-      }
-
-      ctx.shadowColor = 'rgba(0,0,0,0.95)';
-      ctx.shadowBlur = Math.round(fontSize * 0.18);
-      ctx.shadowOffsetX = 4;
-      ctx.shadowOffsetY = 5;
-      ctx.lineWidth = Math.max(4, Math.round(fontSize * 0.08));
-      ctx.strokeStyle = '#000000';
-
-      if (line1) {
-        ctx.strokeText(line1, x, y);
-        ctx.fillStyle = '#FFD700';
-        ctx.fillText(line1, x, y);
-      }
-      if (line2) {
-        ctx.strokeText(line2, x, y2);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillText(line2, x, y2);
-      }
-    }
-
-    function downloadInteractiveStamperPng() {
-      const canvas = document.getElementById('interactiveStamperCanvas');
-      if (!canvas || !stamperImgObj) return;
-      const a = document.createElement('a');
-      a.href = canvas.toDataURL('image/png');
-      a.download = 'thumbnail_khand_exact.png';
-      markProjectWorkflowCompleted();
-      a.click();
-      showToast('✅ Downloaded 100% Typo-Free Thumbnail PNG!');
-    }
 
     function computeVariantCtrScore(hookRaw, v) {
       const { line1, line2 } = splitHookIntoTwoLines(hookRaw);
@@ -8408,7 +8204,7 @@ Return strict JSON:
       activeStudioVariantIndex = idx;
       const v = appState.variantsList[idx];
       const titleEl = document.getElementById('imageStudioModalTitle');
-      if (titleEl && v) titleEl.innerHTML = `<span class="material-symbols-outlined text-tertiary">auto_fix_high</span><span>Image Studio — Variant ${v.code}</span>`;
+      if (titleEl && v) titleEl.innerHTML = `<span class="material-symbols-outlined text-tertiary">send</span><span>Send to AI — Variant ${v.code}</span>`;
       loadSavedCreatorFace();
       renderExtraStudioPreview();
       ensureStudioFontsPreloaded().then(() => updateStudioFontLivePreview());
@@ -8416,8 +8212,7 @@ Return strict JSON:
       updateStudioFontLivePreview();
       renderWinningStyleBanner();
       setTimeout(updatePreFlightQualityGuard, 80);
-      const resBox = document.getElementById('studioImageResultBox');
-      if (resBox) resBox.classList.add('hidden');
+      refreshBridgeStatus();
       const m = document.getElementById('imageStudioModalOverlay');
       if (m) m.classList.remove('hidden');
     }
@@ -8499,7 +8294,8 @@ Return strict JSON:
       const rawImgs = getAllSelectedBridgeImages();
       copyTextSafe(finalPrompt, toastMsg || '📋 Prompt copied & sent to Gemini! (अगर टेक्स्ट न दिखे तो Paste करें)');
       try {
-        window.postMessage({ type: 'SSIRO_GEMINI_SEND', prompt: finalPrompt, images: rawImgs, ts: Date.now() }, getSafePostMessageOrigin());
+        const vCode = appState.variantsList?.[activeStudioVariantIndex || 0]?.code || 'Thumb';
+        window.postMessage({ type: 'SSIRO_GEMINI_SEND', prompt: finalPrompt, images: rawImgs, returnImages: true, code: vCode, ts: Date.now() }, getSafePostMessageOrigin());
       } catch (e) {}
       const openedWin = window.open('https://gemini.google.com/app', '_blank');
       if (!openedWin) document.getElementById('studioPopupFallbackBar')?.classList.remove('hidden');
@@ -8568,87 +8364,6 @@ Return strict JSON:
       dispatchToChatGPTBridge(v.promptText, `Prompt ${v.code} copied & sent to ChatGPT!`);
     }
 
-    async function generateThumbnailViaGeminiInApp() {
-      const v = appState.variantsList[activeStudioVariantIndex];
-      // clean start
-      loadSavedCreatorFace();
-      const resBox = document.getElementById('studioImageResultBox');
-      const statusEl = document.getElementById('studioImageStatusText');
-      const imgEl = document.getElementById('studioGeneratedImg');
-      const dlEl = document.getElementById('studioDownloadImageLink');
-      if (resBox) resBox.classList.remove('hidden');
-      if (imgEl) imgEl.classList.add('hidden');
-      if (dlEl) dlEl.classList.add('hidden');
-      document.getElementById('studioToStamperBtn')?.classList.add('hidden');
-      document.getElementById('studioToCtrBtn')?.classList.add('hidden');
-
-      if (!appState.geminiApiKey) {
-        if (statusEl) statusEl.textContent = '⚠️ No Gemini API Key connected — use "Copy & Open ChatGPT" on the right!';
-        return;
-      }
-      if (statusEl) statusEl.textContent = '⏳ Calling Gemini Image API (if supported on your key)...';
-      try {
-        const cleanedPrompt = buildPromptWithAttachedImageManifest(v.promptText)
-          .replace(/STOP AND CHECK BEFORE GENERATING ANY IMAGE[\s\S]*?WAIT until the user uploads their portrait photo \(or explicitly replies 'skip'\)\./i, 'GENERATE IMAGE NOW USING ALL ATTACHED PHOTOS.');
-        const parts = [{ text: cleanedPrompt }];
-        const allImgs = getAllSelectedBridgeImages();
-        allImgs.forEach(dataUrl => {
-          const [meta, b64] = dataUrl.split(',');
-          const mime = (meta.match(/data:(.*?);/) || [])[1] || 'image/jpeg';
-          if (b64) parts.push({ inlineData: { mimeType: mime, data: b64 } });
-        });
-        resBox?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        const imgModels = ['gemini-2.5-flash-image', 'gemini-2.0-flash-preview-image-generation', 'gemini-2.0-flash-exp-image-generation'];
-        let data = {}, imgPart = null;
-        for (const mName of imgModels) {
-          if (statusEl) statusEl.textContent = `⏳ Calling ${mName}...`;
-          const ep = `https://generativelanguage.googleapis.com/v1beta/models/${mName}:generateContent?key=${encodeURIComponent(appState.geminiApiKey)}`;
-          const resp = await fetch(ep, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseModalities: ['TEXT', 'IMAGE'] } })
-          });
-          data = await resp.json().catch(() => ({}));
-          const outParts = data?.candidates?.[0]?.content?.parts || [];
-          imgPart = outParts.find(pt => pt.inlineData && pt.inlineData.data);
-          if (imgPart) break;
-        }
-        if (imgPart) {
-          const outSrc = `data:${imgPart.inlineData.mimeType || 'image/png'};base64,${imgPart.inlineData.data}`;
-          if (imgEl) { imgEl.src = outSrc; imgEl.classList.remove('hidden'); }
-          if (dlEl) { dlEl.href = outSrc; dlEl.download = `thumbnail_${v.code}.png`; dlEl.classList.remove('hidden'); }
-          document.getElementById('studioToStamperBtn')?.classList.remove('hidden');
-          document.getElementById('studioToCtrBtn')?.classList.remove('hidden');
-          getTodayUsageCount(true);
-          if (statusEl) statusEl.textContent = '✅ 8K Thumbnail Generated!';
-          return;
-        }
-        if (appState.openrouterApiKey) {
-          if (statusEl) statusEl.textContent = '⏳ Trying OpenRouter Image fallback...';
-          try {
-            const orResp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + appState.openrouterApiKey, 'HTTP-Referer': location.origin },
-              body: JSON.stringify({ model: 'google/gemini-2.5-flash-image-preview', modalities: ['image', 'text'], messages: [{ role: 'user', content: cleanedPrompt }] })
-            });
-            const orData = await orResp.json().catch(() => ({}));
-            const orImg = orData?.choices?.[0]?.message?.images?.[0]?.image_url?.url;
-            if (orImg) {
-              if (imgEl) { imgEl.src = orImg; imgEl.classList.remove('hidden'); }
-              if (dlEl) { dlEl.href = orImg; dlEl.download = `thumbnail_${v.code}.png`; dlEl.classList.remove('hidden'); }
-              document.getElementById('studioToStamperBtn')?.classList.remove('hidden');
-              document.getElementById('studioToCtrBtn')?.classList.remove('hidden');
-              if (statusEl) statusEl.textContent = '✅ 8K Thumbnail Generated (OpenRouter)!';
-              return;
-            }
-          } catch (e) {}
-        }
-        const errMsg = data?.error?.message || 'Free Gemini/OpenRouter tier does not include image generation.';
-        if (statusEl) statusEl.textContent = `⚠️ ${errMsg.slice(0, 90)} — Use "Send to ChatGPT" or "Send to Gemini" above for FREE!`;
-      } catch (e) {
-        if (statusEl) statusEl.textContent = '⚠️ Gemini Image API unavailable — Click "Copy & Open ChatGPT"!';
-      }
-    }
 
 
     // ==================== 15. V3.3 RAW PPT (.pptx) ANALYZER, SINGLE REFERENCE SHEET & 24H AUTO-DELETE ====================
@@ -10939,12 +10654,10 @@ Return ONLY valid JSON:
               </details>
             </div>
             <div class="space-y-2 pt-1">
-              <div id="posterInAppImgBox_${i}" class="hidden rounded-xl overflow-hidden border border-amber-400/40 bg-black/40 p-2 space-y-2"></div>
-              <div class="grid grid-cols-2 gap-1.5">
+              <div class="grid grid-cols-3 gap-1.5">
                 <button type="button" onclick="dispatchPosterToChatGPT(${i})" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-[10px] font-bold flex items-center justify-center gap-1 transition">🤖 ChatGPT</button>
                 <button type="button" onclick="dispatchPosterToGemini(${i})" class="py-2 px-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-mono text-[10px] font-bold flex items-center justify-center gap-1 transition">✨ Gemini</button>
-                <button type="button" onclick="generatePosterViaGeminiInApp(${i}, this)" class="py-2 px-2 rounded-lg mockup-cta-grad text-white font-mono text-[10px] font-extrabold flex items-center justify-center gap-1 transition">🎨 In-App 1:1</button>
-                <button type="button" onclick="shareOrCopyPoster(${i})" class="py-2 px-2 rounded-lg bg-[#1b1930] hover:bg-white/10 text-white border border-white/15 font-mono text-[10px] font-bold flex items-center justify-center gap-1 transition">📤 Share / Copy</button>
+                <button type="button" onclick="shareOrCopyPoster(${i})" class="py-2 px-2 rounded-lg bg-[#1b1930] hover:bg-white/10 text-white border border-white/15 font-mono text-[10px] font-bold flex items-center justify-center gap-1 transition">📤 Share</button>
               </div>
             </div>
           </div>`;
@@ -10984,61 +10697,6 @@ Return ONLY valid JSON:
       }
     }
 
-    async function generatePosterViaGeminiInApp(idx, btnEl) {
-      const pt = posterGeneratedVariants[idx];
-      if (!pt) return;
-      const key = getActiveGeminiKeyEntries()[0]?.[1] || '';
-      if (!key) {
-        showToast('⚠️ Add Gemini API Key in Settings for In-App 1:1 generation (or click ChatGPT/Gemini).', true);
-        return;
-      }
-      const orig = btnEl ? btnEl.innerHTML : '';
-      if (btnEl) { btnEl.disabled = true; btnEl.innerHTML = '⏳ Generating...'; }
-      try {
-        const parts = [{ text: pt.prompt }];
-        getPosterBridgeImages().forEach(dUrl => {
-          const [meta, b64] = dUrl.split(',');
-          const mime = (meta.match(/data:(.*?);/) || [])[1] || 'image/jpeg';
-          if (b64) parts.push({ inline_data: { mime_type: mime, data: b64 } });
-        });
-        const models = ['gemini-2.0-flash-exp-image-generation', 'gemini-2.5-flash-image-preview', 'gemini-2.0-flash-preview-image-generation'];
-        let imgB64 = null;
-        let imgMime = 'image/png';
-        for (const m of models) {
-          try {
-            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${key}`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseModalities: ['IMAGE', 'TEXT'] } })
-            });
-            if (!resp.ok) continue;
-            const data = await resp.json();
-            const cParts = data?.candidates?.[0]?.content?.parts || [];
-            const imgPart = cParts.find(x => x.inlineData?.data || x.inline_data?.data);
-            if (imgPart) {
-              const idata = imgPart.inlineData || imgPart.inline_data;
-              imgB64 = idata.data;
-              imgMime = idata.mimeType || idata.mime_type || 'image/png';
-              break;
-            }
-          } catch (e) {}
-        }
-        if (imgB64) {
-          const url = `data:${imgMime};base64,${imgB64}`;
-          const box = document.getElementById(`posterInAppImgBox_${idx}`);
-          if (box) {
-            box.classList.remove('hidden');
-            box.innerHTML = `<img src="${url}" class="w-full aspect-square object-cover rounded-lg" />
-              <a href="${url}" download="social_poster_1x1_${idx + 1}.png" class="block w-full py-1.5 rounded-lg bg-emerald-600 text-white text-center font-mono text-[10px] font-bold">⬇️ Download 1:1 Poster PNG</a>`;
-          }
-          showToast('🎨 1:1 Poster generated in-app!');
-        } else {
-          showToast('⚠️ In-App Gemini Image quota unavailable — use ChatGPT or Gemini button above!', true);
-        }
-      } finally {
-        if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = orig; }
-      }
-    }
 
     // ==================== 13. INITIALIZATION ====================
     window.addEventListener('DOMContentLoaded', () => {
