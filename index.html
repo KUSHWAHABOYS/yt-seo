@@ -10,10 +10,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="YT SEO" />
   <meta charset="utf-8"/>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://generativelanguage.googleapis.com https://openrouter.ai https://api.groq.com https://api.mistral.ai https://www.googleapis.com https://en.wikipedia.org https://commons.wikimedia.org https://api.github.com https://gist.githubusercontent.com https://noembed.com https://corsproxy.io; object-src 'none'; base-uri 'self';"/>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' data: blob: https:; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self';"/>
   <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
   <meta content="web_dashboard" name="shell-type"/>
-  <title>YT SEO — Powered by SSIRO • v1.0 | Thumbnail Generator</title>
+  <title>YT SEO — Powered by SSIRO • v1.1 | Thumbnail Generator</title>
   <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Bangers&amp;family=Bebas+Neue&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Khand:wght@600;700&amp;family=Montserrat:wght@800;900&amp;family=Noto+Sans+Devanagari:wght@600;700;800;900&amp;family=Oswald:wght@700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Poppins:wght@700;800;900&amp;family=Rozha+One&amp;family=Teko:wght@600;700&amp;display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -218,7 +218,7 @@
     html.light-mode .bg-surface-container-lowest\/95,
     html.light-mode .bg-surface-container-lowest\/90,
     html.light-mode .bg-surface-container-lowest\/80 { background-color: #ffffff !important; border-color: #cbd5e1 !important; }
-    html.light-mode #compactStyleSummaryText span { border-color: #cbd5e1 !important; }
+    html.light-mode #compactStyleSummaryText span, html.light-mode #compactStyleSummaryText button { border-color: #cbd5e1 !important; }
     html.light-mode .bg-surface-container-low,
     html.light-mode .bg-surface-container-low\/92,
     html.light-mode .bg-surface-container-low\/90 { background-color: #ffffff !important; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important; border-color: #cbd5e1 !important; }
@@ -622,7 +622,7 @@
         <div class="flex flex-col min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="font-display text-base sm:text-lg text-white font-extrabold tracking-tight leading-none whitespace-nowrap">YT SEO</span>
-            <span class="font-mono text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded-md bg-white/10 text-slate-200 font-bold border border-white/15 leading-none">v1.0</span>
+            <span class="font-mono text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded-md bg-white/10 text-slate-200 font-bold border border-white/15 leading-none">v1.1</span>
           </div>
           <div class="flex items-center gap-1.5 mt-1 min-w-0 font-display text-[10px] tracking-wide">
             <span class="uppercase text-amber-300 font-bold leading-none shrink-0">SSIRO</span>
@@ -747,7 +747,7 @@
         </button>
       </div>
       <div class="mt-6 pt-3 border-t border-white/10 space-y-1 font-mono text-[10px] text-slate-400">
-        <div class="flex items-center justify-between"><span class="text-white font-bold">YT SEO</span><span class="text-amber-300">v1.0</span></div>
+        <div class="flex items-center justify-between"><span class="text-white font-bold">YT SEO</span><span class="text-amber-300">v1.1</span></div>
         <div class="text-[9px] text-slate-500">SSIRO • Encrypted Local Studio</div>
       </div>
     </aside>
@@ -846,34 +846,32 @@
       <div class="space-y-4">
     <!-- ==================== STEPS 1 TO 5: NICHE, FORMAT, TOPIC INPUT & RESEARCH TRIGGER ==================== -->
     <section id="section-step-1-4" class="bg-surface-container-low rounded-xl p-4 sm:p-5 space-y-4 shadow-md border border-outline-variant/25 fade-slide-up">
-      <div class="rounded-2xl p-4 bg-gradient-to-r from-[#231942] via-[#2b1e54] to-[#1e1b3a] border border-purple-400/25 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
+      <div class="rounded-2xl p-3 sm:p-4 bg-gradient-to-r from-[#231942] via-[#2b1e54] to-[#1e1b3a] border border-purple-400/25 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-10 h-10 rounded-xl bg-purple-500/25 border border-purple-400/40 text-purple-200 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[22px]">photo_library</span></div>
-          <div>
-            <h1 class="font-display text-base sm:text-lg font-extrabold text-white leading-tight">Thumbnail Generator</h1>
-            <span class="font-mono text-[10px] text-purple-200/80 block">Input • Style • Generate</span>
+          <div class="min-w-0">
+            <h1 class="font-display text-[15px] sm:text-lg font-extrabold text-white leading-tight">Thumbnail Generator</h1>
+            <span class="font-mono text-[10px] text-purple-200/80 block truncate">Input • Style • Prompt</span>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="voiceLangToggleBtn" onclick="toggleVoiceMicLanguage()" class="font-mono text-[10px] px-2.5 py-1 rounded-lg bg-primary/15 text-primary border border-primary/40 font-bold flex items-center gap-1 transition">
-            <span class="material-symbols-outlined text-[14px]">mic</span>
-            <span id="voiceLangLabel">Voice Mic: Hindi (hi-IN)</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="voiceLangToggleBtn" onclick="toggleVoiceMicLanguage()" title="Voice Mic Language (Hindi / English)" aria-label="Voice Mic Language" class="h-9 px-2.5 rounded-xl bg-primary/15 hover:bg-primary/25 text-primary border border-primary/40 font-mono text-[11px] font-bold flex items-center gap-1 transition">
+            <span class="material-symbols-outlined text-[17px]">mic</span>
+            <span id="voiceLangLabel">HI</span>
           </button>
-          <span class="font-mono text-[10px] px-2.5 py-1 rounded-lg bg-surface-container text-secondary border border-secondary/30 font-bold">
-            Ref-Image-First • Khand Bold
-          </span>
-          <button type="button" onclick="clearThumbnailInputSection(true)" title="Clear this section (Keep API Keys, Face & Links)" class="px-2.5 py-1 rounded-lg bg-error-container/50 hover:bg-error-container text-on-error-container border border-error/30 font-mono text-[10px] font-bold flex items-center gap-1 transition">
-            <span class="material-symbols-outlined text-[14px]">delete_sweep</span>
-            <span>Clear</span>
+          <button type="button" onclick="resetStudioFresh(true)" title="Clear inputs &amp; results (old project is saved in History; API Keys, Face &amp; Links stay safe)" aria-label="Clear" class="w-9 h-9 rounded-xl bg-error-container/50 hover:bg-error-container text-on-error-container border border-error/30 flex items-center justify-center transition">
+            <span class="material-symbols-outlined text-[18px]">delete_sweep</span>
           </button>
         </div>
       </div>
 
-            <!-- SLEEK PRO-SAAS STYLE & SIZE STRIP (STEPS 1 & 2 COLLAPSED BY DEFAULT) -->
+      <!-- STYLE PICKER: ACTIVE PRESET SUMMARY + 3 ORGANISED TABS (NICHE • FORMAT • SIZE) -->
       <div class="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/50 space-y-2">
         <div class="flex items-center justify-between gap-2">
-          <span class="font-mono text-[10px] uppercase tracking-wider text-outline font-bold">Active Preset</span>
-          <button type="button" onclick="toggleCompactSection('styleSizeCollapseWrap', this, 'Change Style', 'Done')" class="px-2.5 py-1 rounded-lg bg-tertiary/15 hover:bg-tertiary/25 border border-tertiary/35 font-mono text-[10px] font-bold text-tertiary shrink-0 transition">Change Style</button>
+          <span class="font-mono text-[10px] uppercase tracking-wider text-outline font-bold">Active Style</span>
+          <button type="button" id="styleSizeToggleBtn" onclick="toggleStylePicker()" title="Change Style" aria-label="Change Style" class="w-8 h-8 rounded-lg bg-tertiary/15 hover:bg-tertiary/25 border border-tertiary/35 text-tertiary flex items-center justify-center shrink-0 transition">
+            <span id="styleSizeToggleIcon" class="material-symbols-outlined text-[18px]">tune</span>
+          </button>
         </div>
         <div id="compactStyleSummaryText" class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
           <span class="px-2 py-0.5 rounded-md bg-surface-container border border-outline-variant/40 text-white font-semibold">🏛️ History</span>
@@ -881,110 +879,73 @@
           <span class="px-2 py-0.5 rounded-md bg-tertiary/15 border border-tertiary/35 text-tertiary font-bold">📐 16:9</span>
         </div>
       </div>
-      <div id="styleSizeCollapseWrap" class="hidden space-y-5">
-      <!-- STEP 1: 20 NICHES + CUSTOM NICHE SELECTION SYSTEM -->
-      <div class="space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <label class="font-display text-sm font-bold text-white flex items-center gap-1.5">
-            <span class="px-2 py-0.5 rounded bg-tertiary text-on-tertiary font-mono text-[11px] font-black whitespace-nowrap shrink-0">STEP 1</span>
-            <span>Select Niche</span> <button type="button" onclick="openHindiHelp('niche')" title="हिंदी में निर्देश देखें" class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-primary/15 hover:bg-primary/25 text-primary border border-primary/40 shadow-sm transition shrink-0"><span class="material-symbols-outlined text-[18px] sm:text-[20px]">info</span></button>
-          </label>
-          <div class="flex items-center gap-1.5">
-            <span id="activeNicheBadge" class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-tertiary/15 text-tertiary border border-tertiary/40 font-bold">
-            1. History &amp; Archaeology</span>
-            <button type="button" onclick="toggleCompactSection('nicheCollapseWrap', this)" class="px-2 py-0.5 rounded-lg bg-surface-container text-[10px] font-mono text-outline hover:text-white border border-outline-variant/40">Minimize</button>
-          </div>
+      <div id="styleSizeCollapseWrap" class="hidden space-y-3">
+        <!-- Segmented tabs -->
+        <div id="stylePickerTabs" class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-surface-container-lowest border border-outline-variant/40">
+          <button type="button" data-spt="niche" onclick="switchStylePickerTab('niche')" class="spt-btn min-w-0 py-2 rounded-lg font-display text-xs font-bold flex items-center justify-center gap-1.5 transition"><span class="material-symbols-outlined text-[17px] shrink-0">category</span><span class="truncate">Niche</span></button>
+          <button type="button" data-spt="format" onclick="switchStylePickerTab('format')" class="spt-btn min-w-0 py-2 rounded-lg font-display text-xs font-bold flex items-center justify-center gap-1.5 transition"><span class="material-symbols-outlined text-[17px] shrink-0">style</span><span class="truncate">Format</span></button>
+          <button type="button" data-spt="size" onclick="switchStylePickerTab('size')" class="spt-btn min-w-0 py-2 rounded-lg font-display text-xs font-bold flex items-center justify-center gap-1.5 transition"><span class="material-symbols-outlined text-[17px] shrink-0">aspect_ratio</span><span class="truncate">Size</span></button>
         </div>
 
-        <div id="nicheCollapseWrap" class="space-y-3"><div id="nicheButtonsGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2"></div>
-
-        <!-- Custom Niche Input (Shown when #20 Other / Custom Niche is selected) -->
-        <div id="customNicheContainer" class="hidden p-3 rounded-xl bg-surface-container-lowest border border-tertiary/50 space-y-1.5">
-          <label for="customNicheInput" class="block font-mono text-[11px] uppercase text-tertiary font-bold">Enter Your Custom Niche &amp; Target Audience Style:</label>
-          <div class="flex items-center gap-2">
-            <input
-              id="customNicheInput"
-              type="text"
-              placeholder="Enter custom niche..."
-              oninput="updateCustomNicheIntelligence()"
-              class="min-w-0 flex-1 bg-surface-container border border-outline-variant/60 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-tertiary"
-            />
-            <button type="button" data-mic-for="customNicheInput" onclick="toggleVoiceDictation('customNicheInput', this)" title="Speak Custom Niche" class="w-10 h-10 rounded-xl bg-surface-container-high hover:bg-tertiary hover:text-on-tertiary text-tertiary border border-tertiary/40 flex items-center justify-center shrink-0 transition">
-              <span class="material-symbols-outlined text-[20px]">mic</span>
-            </button>
+        <!-- TAB 1: NICHE -->
+        <div id="stylePane_niche" class="spt-pane space-y-2.5">
+          <div class="flex items-center justify-between gap-2 min-w-0">
+            <span id="activeNicheBadge" class="min-w-0 truncate font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-tertiary/15 text-tertiary border border-tertiary/40 font-bold">History &amp; Archaeology</span>
+            <button type="button" onclick="openHindiHelp('niche')" title="हिंदी में मदद" aria-label="हिंदी में मदद" class="w-7 h-7 rounded-lg bg-primary/15 hover:bg-primary/25 text-primary border border-primary/40 flex items-center justify-center shrink-0 transition"><span class="material-symbols-outlined text-[17px]">info</span></button>
           </div>
-        </div>
-
-        <!-- Active Niche Visual Intelligence Summary Bar -->
-        <div class="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/40 grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
-          <div>
-            <span class="font-mono text-[10px] uppercase text-tertiary font-bold block">Niche Visual Pattern:</span>
-            <p id="nichePatternPreview" class="text-on-surface-variant mt-0.5"></p>
-          </div>
-          <div>
-            <span class="font-mono text-[10px] uppercase text-secondary font-bold block">Audience Curiosity Trigger:</span>
-            <p id="nicheTriggerPreview" class="text-on-surface-variant mt-0.5"></p>
-          </div>
-          <div>
-            <span class="font-mono text-[10px] uppercase text-primary font-bold block">Lighting &amp; Color Palette:</span>
-            <p id="nicheLightingPreview" class="text-on-surface-variant mt-0.5"></p>
-          </div>
-        </div>
-      </div>
-
-      </div>
-      <!-- STEP 2: THUMBNAIL FORMAT & SUB-STYLE SELECTION SYSTEM (6 FORMATS • 49 SUB-STYLES) -->
-      <div class="space-y-3 pt-2 border-t border-outline-variant/30">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <label class="font-display text-sm font-bold text-white flex items-center gap-1.5">
-            <span class="px-2 py-0.5 rounded bg-secondary text-slate-950 font-mono text-[11px] font-black whitespace-nowrap shrink-0">STEP 2</span>
-            <span>Select Format</span> <button type="button" onclick="openHindiHelp('format')" title="हिंदी में निर्देश देखें" class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-primary/15 hover:bg-primary/25 text-primary border border-primary/40 shadow-sm transition shrink-0"><span class="material-symbols-outlined text-[18px] sm:text-[20px]">info</span></button>
-          </label>
-          <div class="flex items-center gap-1.5">
-            <span id="activeFormatBadge" class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-secondary/15 text-secondary border border-secondary/40 font-bold">
-            A. Documentary Thumbnail</span>
-            <button type="button" onclick="toggleCompactSection('formatCollapseWrap', this)" class="px-2 py-0.5 rounded-lg bg-surface-container text-[10px] font-mono text-outline hover:text-white border border-outline-variant/40">Minimize</button>
-          </div>
-        </div>
-
-        <div id="formatCollapseWrap" class="space-y-3"><!-- 6 Format Cards -->
-        <div id="formatButtonsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
-
-        <!-- Sub-Style Selector + Format Visual Blueprint Preview -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant/40">
-          <div class="lg:col-span-5">
-            <label for="formatSubStyleSelect" class="block font-mono text-[11px] uppercase text-secondary font-bold mb-1">
-              Select Specific Format Sub-Style:
-            </label>
-            <select
-              id="formatSubStyleSelect"
-              onchange="handleSubStyleChange()"
-              class="w-full bg-surface-container border border-outline-variant/60 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white font-semibold focus:outline-none focus:border-secondary"
-            ></select>
-          </div>
-          <div class="lg:col-span-7 flex flex-col justify-center">
-            <span class="font-mono text-[10px] uppercase text-primary font-bold block">Selected Format &amp; Sub-Style Visual Architecture:</span>
-            <p id="formatArchitecturePreview" class="text-xs text-on-surface-variant mt-1 leading-relaxed"></p>
-          </div>
-        </div>
-      </div>
-
-      </div>
-      <!-- STEP 2B: MULTI-PLATFORM SOCIAL MEDIA THUMBNAIL SIZE SELECTOR -->
-      <div class="space-y-3 pt-2 border-t border-outline-variant/30">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-2 py-0.5 rounded bg-tertiary/20 text-tertiary border border-tertiary/40 font-mono text-[11px] font-bold">SIZE</span>
-            <h3 class="font-display text-sm sm:text-base font-bold text-white">Thumbnail Size</h3>
-            <button type="button" onclick="openHindiHelp('size')" title="हिंदी में निर्देश देखें" aria-label="हिंदी में निर्देश देखें" class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-primary/15 hover:bg-primary/25 text-primary border border-primary/40 shadow-sm transition shrink-0"><span class="material-symbols-outlined text-[18px] sm:text-[20px]">info</span></button>
-          </div>
-          <span id="selectedSizeBadge" class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-tertiary/15 text-tertiary border border-tertiary/30 font-bold">16:9 • 1920x1080 (YouTube / FB Video)</span>
-        </div>
-        <div id="thumbnailSizeGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"></div>
-      </div>
-
+          <div id="nicheCollapseWrap" class="space-y-2.5">
+            <div id="nicheButtonsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-1.5"></div>
+            <div id="customNicheContainer" class="hidden p-3 rounded-xl bg-surface-container-lowest border border-tertiary/50 space-y-1.5">
+              <label for="customNicheInput" class="block font-mono text-[11px] uppercase text-tertiary font-bold">Custom Niche</label>
+              <div class="flex items-center gap-2">
+                <input id="customNicheInput" type="text" placeholder="Enter custom niche..." oninput="updateCustomNicheIntelligence()" class="min-w-0 flex-1 bg-surface-container border border-outline-variant/60 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-tertiary" />
+                <button type="button" data-mic-for="customNicheInput" onclick="toggleVoiceDictation('customNicheInput', this)" title="Speak Custom Niche" class="w-10 h-10 rounded-xl bg-surface-container-high hover:bg-tertiary/20 text-tertiary border border-outline-variant/50 flex items-center justify-center shrink-0 transition">
+                  <span class="material-symbols-outlined text-[20px]">mic</span>
+                </button>
+              </div>
             </div>
+            <details class="group rounded-xl bg-surface-container-lowest border border-outline-variant/40">
+              <summary class="cursor-pointer list-none px-3 py-2 flex items-center justify-between gap-2 font-mono text-[10px] uppercase text-outline font-bold">
+                <span>Niche Visual DNA</span><span class="material-symbols-outlined text-[16px] transition group-open:rotate-180">expand_more</span>
+              </summary>
+              <div class="px-3 pb-3 grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+                <div><span class="font-mono text-[10px] uppercase text-tertiary font-bold block">Visual Pattern</span><p id="nichePatternPreview" class="text-on-surface-variant mt-0.5"></p></div>
+                <div><span class="font-mono text-[10px] uppercase text-secondary font-bold block">Curiosity Trigger</span><p id="nicheTriggerPreview" class="text-on-surface-variant mt-0.5"></p></div>
+                <div><span class="font-mono text-[10px] uppercase text-primary font-bold block">Lighting &amp; Colour</span><p id="nicheLightingPreview" class="text-on-surface-variant mt-0.5"></p></div>
+              </div>
+            </details>
+          </div>
+        </div>
 
+        <!-- TAB 2: FORMAT + SUB-STYLE -->
+        <div id="stylePane_format" class="spt-pane hidden space-y-2.5">
+          <div class="flex items-center justify-between gap-2 min-w-0">
+            <span id="activeFormatBadge" class="min-w-0 truncate font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-secondary/15 text-secondary border border-secondary/40 font-bold">A. Documentary Thumbnail</span>
+            <button type="button" onclick="openHindiHelp('format')" title="हिंदी में मदद" aria-label="हिंदी में मदद" class="w-7 h-7 rounded-lg bg-primary/15 hover:bg-primary/25 text-primary border border-primary/40 flex items-center justify-center shrink-0 transition"><span class="material-symbols-outlined text-[17px]">info</span></button>
+          </div>
+          <div id="formatCollapseWrap" class="space-y-2.5">
+            <div id="formatButtonsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
+            <div class="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/40 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[10px] uppercase text-secondary font-bold">Sub-Style</span>
+                <span id="subStyleCountBadge" class="font-mono text-[10px] text-outline"></span>
+              </div>
+              <div id="formatSubStyleChips" class="flex flex-wrap gap-1.5"></div>
+              <select id="formatSubStyleSelect" onchange="handleSubStyleChange()" class="hidden" aria-hidden="true" tabindex="-1"></select>
+              <p id="formatArchitecturePreview" class="text-xs text-on-surface-variant leading-relaxed pt-1 border-t border-outline-variant/25"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: SIZE -->
+        <div id="stylePane_size" class="spt-pane hidden space-y-2.5">
+          <div class="flex items-center justify-between gap-2 min-w-0">
+            <span id="selectedSizeBadge" class="min-w-0 truncate font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-tertiary/15 text-tertiary border border-tertiary/30 font-bold">16:9 • 1920x1080 (YouTube)</span>
+            <button type="button" onclick="openHindiHelp('size')" title="हिंदी में मदद" aria-label="हिंदी में मदद" class="w-7 h-7 rounded-lg bg-primary/15 hover:bg-primary/25 text-primary border border-primary/40 flex items-center justify-center shrink-0 transition"><span class="material-symbols-outlined text-[17px]">info</span></button>
+          </div>
+          <div id="thumbnailSizeGrid" class="grid grid-cols-3 lg:grid-cols-6 gap-1.5"></div>
+        </div>
+      </div>
       <!-- STEPS 3 & 4: ONLY 2 CLEAN INPUTS (VIDEO TITLE + OPTIONAL VIDEO DETAILS) -->
       <div class="space-y-4 pt-2 border-t border-outline-variant/30">
         <!-- RAW PPT (.pptx) AUTO-ANALYZER & SINGLE REFERENCE SHEET EXTRACTOR (24h AUTO-DELETE) -->
@@ -1116,12 +1077,12 @@
           </div>
 
       <!-- STEP 5: START YOUTUBE RESEARCH & CONCEPT GENERATION BUTTONS -->
-      <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+      <div class="pt-2 flex flex-wrap items-stretch gap-2.5">
         <button
           id="startResearchBtn"
           type="button"
           onclick="runThumbnailResearchAndConcepts()"
-          class="flex-1 py-3 px-4 rounded-xl mockup-cta-grad font-display text-sm font-extrabold flex items-center justify-center gap-2 active:scale-[0.99] transition"
+          class="w-full sm:w-auto sm:flex-1 py-3 px-4 rounded-xl mockup-cta-grad font-display text-sm font-extrabold flex items-center justify-center gap-2 active:scale-[0.99] transition"
         >
           <span class="material-symbols-outlined text-[20px]">travel_explore</span>
           <span id="startResearchBtnText">⚡ Generate Thumbnail</span>
@@ -1130,20 +1091,10 @@
           type="button"
           onclick="runAutoPilotWorkflow(this)"
           title="1-Click Auto-Pilot: Generate Best Hook, Designs & Open ChatGPT Studio"
-          class="py-3 px-4 rounded-lg bg-tertiary-container hover:bg-tertiary text-on-tertiary-container font-display text-sm font-bold flex items-center justify-center gap-1.5 shrink-0 active:scale-[0.99] transition"
+          class="flex-1 sm:flex-none py-3 px-5 rounded-xl bg-tertiary-container hover:bg-tertiary text-on-tertiary-container font-display text-sm font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition"
         >
           <span class="material-symbols-outlined text-[18px]">rocket_launch</span>
           <span>Auto-Pilot</span>
-        </button>
-
-        <button
-          type="button"
-          onclick="resetStudioFresh(true)"
-          title="Data Eraser: Clear Old Search, Prompts &amp; Inputs"
-          class="py-3 px-3.5 rounded-lg bg-surface-container-high hover:bg-error-container text-on-surface-variant hover:text-on-error-container font-mono text-xs font-bold flex items-center justify-center gap-1.5 shrink-0 transition"
-        >
-          <span class="material-symbols-outlined text-[18px]">delete_sweep</span>
-          <span>Clear Data</span>
         </button>
       </div>
 
@@ -1930,7 +1881,7 @@
         </div>
       </div>
       <div id="settingsPane_about" class="hidden p-4 rounded-2xl bg-[#141324] border border-white/10 space-y-3">
-        <p class="font-display text-sm font-extrabold text-white">YT SEO — Powered by SSIRO • v1.0</p>
+        <p class="font-display text-sm font-extrabold text-white">YT SEO — Powered by SSIRO • v1.1</p>
         <p class="text-xs text-on-surface-variant">Zero-Server Private Creator Growth Studio (No-OAuth Safe Architecture).</p>
         <button type="button" onclick="forceAppUpdate()" class="px-4 py-2 rounded-xl bg-tertiary text-on-tertiary font-mono text-xs font-extrabold">Check &amp; Install Update</button>
       </div>
@@ -2320,7 +2271,7 @@
 
   <!-- ==================== COMPLETE APPLICATION JAVASCRIPT ==================== -->
   <script>
-    const CURRENT_APP_VERSION = 'v1.0';
+    const CURRENT_APP_VERSION = 'v1.1';
 
     if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {
@@ -2715,7 +2666,7 @@
       const vd = document.getElementById('videoTopicDetailsInput');
       if (vt) vt.value = '';
       if (vd) vd.value = '';
-      if (typeof clearPptxExtractedData === 'function') clearPptxExtractedData(false);
+      if (typeof clearPptxTempData === 'function') clearPptxTempData(false);
       if (typeof clearExtraStudioPhotos === 'function') clearExtraStudioPhotos();
       appState.conceptsList = [];
       appState.variantsList = [];
@@ -2753,12 +2704,16 @@
 
     function autoCleanUnusedStorage() {
       try {
+        // SAFE CLEAN: never touch other apps on this domain or any saved key/ID/setting.
+        // Only old, versioned temp workspace keys of THIS app are removed.
+        const LEGACY_TEMP_RE = /^yt_seo_ss(?:i|ri)ro_(?:studio_state|pptx_temp)_v\d+$/;
         const toRemove = [];
         for (let i = 0; i < localStorage.length; i++) {
           const k = localStorage.key(i);
-          if (k && !ESSENTIAL_STORAGE_KEYS.has(k)) toRemove.push(k);
+          if (k && LEGACY_TEMP_RE.test(k) && !ESSENTIAL_STORAGE_KEYS.has(k) && k !== PPTX_TEMP_STORAGE_KEY) toRemove.push(k);
         }
         toRemove.forEach(k => localStorage.removeItem(k));
+        if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
         // Smart AI Staleness Sense: if previous project was completed & >= 6 hours passed, auto-refresh temp workspace
         const doneTs = Number(localStorage.getItem('yt_seo_ssiro_last_project_done') || '0');
         if (doneTs && (Date.now() - doneTs) > 6 * 60 * 60 * 1000) {
@@ -2826,6 +2781,7 @@
         localStorage.setItem('yt_seo_ssiro_pin', newP);
         localStorage.setItem('yt_seo_ssiro_unlocked', '1');
       } catch (e) {}
+      saveEncryptedApiVault();
       document.getElementById('oldPinInput').value = '';
       document.getElementById('newPinInput').value = '';
       document.getElementById('changePinBox').classList.add('hidden');
@@ -3028,6 +2984,13 @@
             if (v.or) { appState.openrouterApiKey = v.or; localStorage.setItem('yt_seo_ssiro_openrouter_key', v.or); }
             if (v.yt) { appState.youtubeApiKey = v.yt; localStorage.setItem('yt_seo_ssiro_yt_key', v.yt); }
             if (v.myChannel) localStorage.setItem('yt_seo_ssiro_my_channel_v1', v.myChannel);
+            if (v.model) { appState.geminiModel = v.model; localStorage.setItem('yt_seo_ssrio_gemini_model', v.model); }
+            try {
+              if (v.links && typeof v.links === 'object' && !localStorage.getItem('yt_seo_ssiro_channel_links_v1')) localStorage.setItem('yt_seo_ssiro_channel_links_v1', JSON.stringify(v.links));
+              if (Array.isArray(v.presets) && !localStorage.getItem('yt_seo_ssiro_presets_v30')) localStorage.setItem('yt_seo_ssiro_presets_v30', JSON.stringify(v.presets));
+              if (v.winningStyles && !localStorage.getItem('yt_seo_ssiro_winning_styles_v1')) localStorage.setItem('yt_seo_ssiro_winning_styles_v1', JSON.stringify(v.winningStyles));
+            } catch (e) {}
+            if (typeof loadSavedChannelLinks === 'function') loadSavedChannelLinks();
             return true;
           }
         }
@@ -3246,7 +3209,10 @@
         const shortNiche = (n ? n.name : 'History').split('&')[0].trim();
         const fName = f ? f.name.replace(/^[A-F]\.\s*/i, '').replace(/\s*Thumbnail$/i, '') : 'Documentary';
         const shortRatio = s ? s.ratio : '16:9';
-        el.innerHTML = `<span class="px-2 py-0.5 rounded-md bg-surface-container border border-outline-variant/40 text-white font-semibold">${nIcon} ${escHtml(shortNiche)}</span><span class="px-2 py-0.5 rounded-md bg-surface-container border border-outline-variant/40 text-on-surface-variant">🎬 ${escHtml(fName)}</span><span class="px-2 py-0.5 rounded-md bg-tertiary/15 border border-tertiary/35 text-tertiary font-bold">📐 ${escHtml(shortRatio)}</span>`;
+        const sub = typeof getActiveSubStyleObj === 'function' ? getActiveSubStyleObj() : null;
+        const fIcon = f?.icon || '🎬';
+        const chip = 'max-w-full truncate px-2 py-1 rounded-md border transition hover:brightness-125';
+        el.innerHTML = `<button type="button" onclick="openStylePickerTab('niche')" class="${chip} bg-surface-container border-outline-variant/40 text-white font-semibold">${nIcon} ${escHtml(shortNiche)}</button><button type="button" onclick="openStylePickerTab('format')" class="${chip} bg-surface-container border-outline-variant/40 text-on-surface-variant">${fIcon} ${escHtml(sub ? sub.name : fName)}</button><button type="button" onclick="openStylePickerTab('size')" class="${chip} bg-tertiary/15 border-tertiary/35 text-tertiary font-bold">📐 ${escHtml(shortRatio)}</button>`;
       } catch (e) {}
     }
 
@@ -4127,17 +4093,17 @@ function hasAnyTextAiKey() {
       grid.innerHTML = NICHE_INTELLIGENCE_DB.map(n => {
         const isSel = n.id === appState.selectedNicheId;
         const cls = isSel
-          ? 'p-2.5 rounded-xl bg-tertiary text-on-tertiary font-display text-xs font-extrabold flex items-center gap-2 shadow transition text-left leading-snug'
-          : 'p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface-variant border border-outline-variant/50 font-display text-xs font-semibold flex items-center gap-2 transition text-left leading-snug';
-        return `<button type="button" onclick="selectNiche('${n.id}')" class="${cls}">
-          <span class="shrink-0 text-sm">${n.icon}</span>
-          <span class="break-words">${n.num}. ${n.name}</span>
+          ? 'min-h-[44px] px-2.5 py-2 rounded-xl bg-tertiary text-on-tertiary border border-tertiary font-display text-[12px] font-extrabold flex items-center gap-2 shadow transition text-left leading-tight'
+          : 'min-h-[44px] px-2.5 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface-variant border border-outline-variant/50 font-display text-[12px] font-semibold flex items-center gap-2 transition text-left leading-tight';
+        return `<button type="button" onclick="selectNiche('${n.id}')" title="${escHtml(n.name)}" class="${cls}">
+          <span class="shrink-0 text-base leading-none">${n.icon}</span>
+          <span class="min-w-0 break-words">${escHtml(n.name)}</span>
         </button>`;
       }).join('');
 
       const activeNiche = getActiveNicheObj();
       const badge = document.getElementById('activeNicheBadge');
-      if (badge) badge.textContent = `${activeNiche.num}. ${activeNiche.name}`;
+      if (badge) badge.textContent = activeNiche.name;
 
       const custBox = document.getElementById('customNicheContainer');
       if (custBox) {
@@ -4154,6 +4120,7 @@ function hasAnyTextAiKey() {
       appState.selectedNicheId = nicheId;
       renderNicheSelectionGrid();
       updateCompactStyleSummary();
+      refreshVariantsAfterStyleChange();
       saveStudioState();
     }
 
@@ -4169,15 +4136,17 @@ function hasAnyTextAiKey() {
       grid.innerHTML = formats.map(f => {
         const isSel = f.id === appState.selectedFormatId;
         const cls = isSel
-          ? 'p-2.5 rounded-xl bg-secondary text-slate-950 font-display text-xs font-extrabold flex flex-col justify-between gap-1 shadow transition text-left'
-          : 'p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-white border border-outline-variant/50 font-display text-xs font-semibold flex flex-col justify-between gap-1 transition text-left';
-        const subClr = isSel ? 'text-slate-900 font-mono text-[10px]' : 'text-outline font-mono text-[10px]';
+          ? 'min-w-0 p-2.5 rounded-xl bg-secondary text-slate-950 border border-secondary font-display flex flex-col gap-0.5 shadow transition text-left'
+          : 'min-w-0 p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-white border border-outline-variant/50 font-display flex flex-col gap-0.5 transition text-left';
+        const subClr = isSel ? 'text-slate-900' : 'text-outline';
+        const shortName = f.name.replace(/\s*Thumbnail$/i, '');
         return `<button type="button" onclick="selectThumbnailFormat('${f.id}')" class="${cls}">
-          <div class="flex items-center justify-between w-full gap-2">
-            <span class="font-bold text-xs sm:text-sm">${f.icon} ${f.code}. ${f.name}</span>
-            <span class="${subClr} shrink-0">${f.subStyles.length} styles</span>
-          </div>
-          <span class="${subClr} leading-snug mt-0.5 block">${f.shortDesc}</span>
+          <span class="flex items-center justify-between gap-1.5 w-full">
+            <span class="text-lg leading-none">${f.icon}</span>
+            <span class="font-mono text-[10px] font-bold ${subClr}">${f.subStyles.length}</span>
+          </span>
+          <span class="text-[12px] font-extrabold leading-tight break-words">${escHtml(shortName)}</span>
+          <span class="font-mono text-[10px] leading-snug ${subClr} line-clamp-2">${escHtml(f.shortDesc)}</span>
         </button>`;
       }).join('');
 
@@ -4193,7 +4162,77 @@ function hasAnyTextAiKey() {
         }
         selEl.value = appState.selectedSubStyleId;
       }
+      renderSubStyleChips();
       updateSubStyleBlueprintPreview();
+    }
+
+    function renderSubStyleChips() {
+      const box = document.getElementById('formatSubStyleChips');
+      if (!box) return;
+      const fmt = getActiveFormatObj();
+      const cnt = document.getElementById('subStyleCountBadge');
+      if (cnt) cnt.textContent = `${fmt.subStyles.length} styles`;
+      box.innerHTML = fmt.subStyles.map(st => {
+        const on = st.id === appState.selectedSubStyleId;
+        return `<button type="button" onclick="selectSubStyle('${st.id}')" class="${on
+          ? 'px-2.5 py-1.5 rounded-lg bg-secondary text-slate-950 border border-secondary font-display text-[11px] font-extrabold transition'
+          : 'px-2.5 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant border border-outline-variant/50 font-display text-[11px] font-semibold transition'}">${escHtml(st.name)}</button>`;
+      }).join('');
+    }
+
+    function selectSubStyle(subId) {
+      const selEl = document.getElementById('formatSubStyleSelect');
+      if (selEl) selEl.value = subId;
+      appState.selectedSubStyleId = subId;
+      handleSubStyleChange();
+    }
+
+    function refreshVariantsAfterStyleChange() {
+      if (!Array.isArray(appState.conceptsList) || !appState.conceptsList.length) return false;
+      if (appState.fullHubMode) {
+        const allVars = [];
+        appState.conceptsList.slice(0, 3).forEach((c, cIdx) => {
+          allVars.push(...buildThreeDistinctVariantsForConcept(c, appState.variantRegenCount + cIdx));
+        });
+        appState.variantsList = allVars;
+        renderVariantsComparisonAndCards();
+      } else {
+        selectConceptAndGenerateVariants(appState.selectedConceptIndex || 0, true);
+      }
+      return true;
+    }
+
+    let __activeStylePickerTab = 'format';
+    function switchStylePickerTab(tab) {
+      __activeStylePickerTab = tab;
+      ['niche', 'format', 'size'].forEach(k => {
+        document.getElementById('stylePane_' + k)?.classList.toggle('hidden', k !== tab);
+      });
+      document.querySelectorAll('#stylePickerTabs .spt-btn').forEach(b => {
+        const on = b.getAttribute('data-spt') === tab;
+        b.classList.toggle('bg-tertiary', on);
+        b.classList.toggle('text-on-tertiary', on);
+        b.classList.toggle('shadow', on);
+        b.classList.toggle('text-on-surface-variant', !on);
+        b.classList.toggle('hover:bg-surface-container', !on);
+      });
+    }
+
+    function toggleStylePicker(forceOpen) {
+      const wrap = document.getElementById('styleSizeCollapseWrap');
+      if (!wrap) return;
+      const open = typeof forceOpen === 'boolean' ? forceOpen : wrap.classList.contains('hidden');
+      wrap.classList.toggle('hidden', !open);
+      const ic = document.getElementById('styleSizeToggleIcon');
+      if (ic) ic.textContent = open ? 'close' : 'tune';
+      const btn = document.getElementById('styleSizeToggleBtn');
+      if (btn) { btn.title = open ? 'Done' : 'Change Style'; btn.setAttribute('aria-label', btn.title); }
+      if (open) switchStylePickerTab(__activeStylePickerTab);
+    }
+
+    function openStylePickerTab(tab) {
+      __activeStylePickerTab = tab;
+      toggleStylePicker(true);
     }
 
     function selectThumbnailFormat(formatId) {
@@ -4201,13 +4240,19 @@ function hasAnyTextAiKey() {
       const fmt = getActiveFormatObj();
       appState.selectedSubStyleId = fmt.subStyles[0].id;
       renderFormatSelectionGrid();
+      updateCompactStyleSummary();
+      if (refreshVariantsAfterStyleChange()) showToast(`🎨 ${fmt.name} — prompts updated!`);
       saveStudioState();
     }
 
     function handleSubStyleChange() {
       const selEl = document.getElementById('formatSubStyleSelect');
-      if (selEl) appState.selectedSubStyleId = selEl.value;
+      if (selEl && selEl.value) appState.selectedSubStyleId = selEl.value;
+      renderSubStyleChips();
       updateSubStyleBlueprintPreview();
+      updateCompactStyleSummary();
+      refreshVariantsAfterStyleChange();
+      saveStudioState();
     }
 
     function updateSubStyleBlueprintPreview() {
@@ -5709,7 +5754,7 @@ ${heritageBlock}`;
     function toggleVoiceMicLanguage() {
       voiceMicLang = voiceMicLang === 'hi-IN' ? 'en-IN' : 'hi-IN';
       const lbl = document.getElementById('voiceLangLabel');
-      if (lbl) lbl.textContent = voiceMicLang === 'hi-IN' ? 'Voice Mic: Hindi (hi-IN)' : 'Voice Mic: English (en-IN)';
+      if (lbl) lbl.textContent = voiceMicLang === 'hi-IN' ? 'HI' : 'EN';
       showToast(voiceMicLang === 'hi-IN' ? 'Voice Mic set to Hindi + Hinglish (hi-IN)' : 'Voice Mic set to English (en-IN)');
     }
 
@@ -5986,18 +6031,18 @@ Return strict JSON: {"details": "..."}`;
       const grid = document.getElementById('thumbnailSizeGrid');
       const badge = document.getElementById('selectedSizeBadge');
       const sz = getSelectedThumbnailSize();
-      if (badge) badge.textContent = `${sz.ratio} • ${sz.resolution} (${sz.platform})`;
+      if (badge) badge.textContent = `${sz.ratio} • ${sz.resolution} • ${sz.platform}`;
       if (!grid) return;
 
       grid.innerHTML = THUMBNAIL_SIZES.map(s => {
         const active = s.id === appState.selectedSizeId;
-        return `<button type="button" onclick="selectThumbnailSize('${s.id}')" class="p-2.5 rounded-xl border text-left transition flex flex-col gap-1 ${active ? 'bg-tertiary/15 border-tertiary text-white shadow' : 'bg-surface-container-lowest border-outline-variant/50 text-on-surface-variant hover:border-tertiary/50 hover:text-white'}">
+        return `<button type="button" onclick="selectThumbnailSize('${s.id}')" title="${escHtml(s.platform)} • ${s.resolution}" class="min-w-0 p-2 rounded-xl border text-left transition flex flex-col gap-0.5 ${active ? 'bg-tertiary/15 border-tertiary text-white shadow' : 'bg-surface-container-lowest border-outline-variant/50 text-on-surface-variant hover:border-tertiary/50 hover:text-white'}">
           <div class="flex items-center justify-between gap-1">
             <span class="text-sm">${s.icon}</span>
             <span class="font-mono text-[11px] font-black ${active ? 'text-tertiary' : 'text-white'}">${s.ratio}</span>
           </div>
           <div class="font-display text-[11px] font-bold leading-tight truncate">${s.platform}</div>
-          <div class="font-mono text-[10px] text-outline">${s.resolution}px</div>
+          <div class="font-mono text-[10px] text-outline truncate">${s.resolution}</div>
         </button>`;
       }).join('');
     }
@@ -6005,21 +6050,8 @@ Return strict JSON: {"details": "..."}`;
     function selectThumbnailSize(sizeId) {
       appState.selectedSizeId = sizeId;
       renderThumbnailSizeGrid();
-      loadSavedChannelLinks();
-      updateSidebarActiveState();
-      switchWorkspaceTab('seo');
       const sz = getSelectedThumbnailSize();
-      if (appState.conceptsList && appState.conceptsList.length > 0) {
-        if (appState.fullHubMode) {
-          const allVars = [];
-          appState.conceptsList.slice(0, 3).forEach((c, cIdx) => {
-            allVars.push(...buildThreeDistinctVariantsForConcept(c, appState.variantRegenCount + cIdx));
-          });
-          appState.variantsList = allVars;
-          renderVariantsComparisonAndCards();
-        } else {
-          selectConceptAndGenerateVariants(appState.selectedConceptIndex, true);
-        }
+      if (refreshVariantsAfterStyleChange()) {
         showToast(`📐 Size updated to ${sz.ratio} (${sz.platform}) — Prompts re-arranged!`);
       } else {
         showToast(`📐 Selected ${sz.ratio} (${sz.platform})`);
@@ -6037,6 +6069,7 @@ Return strict JSON: {"details": "..."}`;
           selectedSubStyleId: appState.selectedSubStyleId,
           selectedSizeId: appState.selectedSizeId,
           selectedMood: appState.selectedMood,
+          videoIntentDirection: appState.videoIntentDirection || 'auto',
           videoTitle: (document.getElementById('videoTitleInput') || {}).value || '',
           optionalHookOverride: '',
           videoTopicDetails: (document.getElementById('videoTopicDetailsInput') || {}).value || '',
@@ -6068,6 +6101,7 @@ Return strict JSON: {"details": "..."}`;
         if (data.selectedSubStyleId) appState.selectedSubStyleId = data.selectedSubStyleId;
         if (data.selectedSizeId) appState.selectedSizeId = data.selectedSizeId;
         if (data.selectedMood) selectExpressionMood(data.selectedMood);
+        if (data.videoIntentDirection) appState.videoIntentDirection = data.videoIntentDirection;
         if (data.researchSource) appState.researchSource = data.researchSource;
         if (data.researchInsights) appState.researchInsights = data.researchInsights;
         if (Array.isArray(data.thumbnailHooksPreview)) appState.thumbnailHooksPreview = data.thumbnailHooksPreview;
@@ -6086,9 +6120,15 @@ Return strict JSON: {"details": "..."}`;
         renderNicheSelectionGrid();
         renderFormatSelectionGrid();
         renderThumbnailSizeGrid();
+        document.querySelectorAll('#intentDirectionChipBar .intent-chip').forEach(btn => {
+          const active = btn.getAttribute('data-intent') === (appState.videoIntentDirection || 'auto');
+          btn.className = active
+            ? 'intent-chip px-2.5 py-1 rounded-lg bg-tertiary text-on-tertiary font-extrabold transition'
+            : 'intent-chip px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant border border-outline-variant/40 font-bold transition';
+        });
 
         if (appState.researchInsights) {
-          renderResearchInsightsUI(appState.researchInsights, data.videoTitle || '', appState.researchSource);
+          renderResearchInsightsSection();
         }
         renderAiHooksPreview();
         if (appState.conceptsList.length > 0) {
@@ -6626,7 +6666,7 @@ Return strict JSON: {"details": "..."}`;
       if (!blob) return;
       let chosenNiche = null, chosenFmt = null;
       const fmtKeys = Object.keys(THUMBNAIL_FORMATS_DB || {});
-      const nicheIds = (typeof NICHES !== 'undefined' ? NICHES : []).map(n => n.id);
+      const nicheIds = (typeof NICHE_INTELLIGENCE_DB !== 'undefined' ? NICHE_INTELLIGENCE_DB : []).map(n => n.id);
 
       if (hasAnyTextAiKey()) {
         const clsPrompt = `Classify this YouTube video into the single best Niche ID and Format ID.
@@ -7922,14 +7962,13 @@ Return strict JSON:
       const detailsVal = (document.getElementById('videoTopicDetailsInput')?.value || '').trim();
       const fullBlob = (titleVal + ' ' + detailsVal + ' ' + line1 + ' ' + line2).toLowerCase();
 
-      const intentMode = (typeof smartIntentState !== 'undefined' && smartIntentState?.intentMode) ? smartIntentState.intentMode : '';
+      const intentMode = appState.videoIntentDirection || '';
       const isDebate = appState.selectedMood === 'debate' ||
-        appState.selectedFormatId === 'debate_vs' ||
-        intentMode === 'debate_two_person' ||
-        intentMode === 'support_two_person' ||
+        appState.selectedFormatId === 'debate' ||
+        intentMode === 'debate' || intentMode === 'exposing' ||
         /(बनाम|\bvs\.?\b|डिबेट|debate|बहस|मुकाबला|टक्कर|लड़ाई|युद्ध|battle|war|clash|comparison)/i.test(fullBlob);
-      const isTribute = !isDebate && (appState.selectedFormatId === 'tribute' || intentMode === 'mahapurush_tribute' || /(महाराणा|शिवाजी|शंकराचार्य|बुद्ध|विवेकानंद|चाणक्य|राम|कृष्ण|महापुरुष|गौरव|maharana|shivaji|buddha)/i.test(fullBlob));
-      const isShock = !isDebate && (appState.selectedMood === 'shock' || appState.selectedFormatId === 'exposing' || /(खुलासा|पर्दाफाश|शॉक|झूठ|गायब|exposed|shock|secret|mystery|hidden)/i.test(fullBlob));
+      const isTribute = !isDebate && (intentMode === 'tribute' || /(महाराणा|शिवाजी|शंकराचार्य|बुद्ध|विवेकानंद|चाणक्य|राम|कृष्ण|महापुरुष|गौरव|maharana|shivaji|buddha)/i.test(fullBlob));
+      const isShock = !isDebate && (appState.selectedMood === 'shock' || intentMode === 'shock' || /(खुलासा|पर्दाफाश|शॉक|झूठ|गायब|exposed|shock|secret|mystery|hidden)/i.test(fullBlob));
 
       const pptPicked = (typeof pptxSelectedImageIndices !== 'undefined' && typeof pptxExtractedImages !== 'undefined')
         ? [...pptxSelectedImageIndices].map(i => pptxExtractedImages[i]?.dataUrl).filter(Boolean)
@@ -9689,9 +9728,10 @@ Return strict JSON: {"winnerIndex": 0, "summary": "...", "audits": [{"index": 0,
         function updateSidebarActiveState() {
       const lbl = document.getElementById('headerActiveTabLabel');
       if (lbl) {
-        lbl.textContent = activeWorkspaceTab === 'thumb'
-          ? 'Thumbnail Studio'
-          : (activeWorkspaceTab === 'audit' ? 'Link Auditor' : (activeSeoSubTab === 13 ? 'CTR & 4-View Test' : 'Title SEO'));
+        const tabLabels = { dashboard: 'Dashboard', thumb: 'Thumbnail Studio', audit: 'Link & Audit', channel: 'Channel X-Ray', poster: 'Parv & Daily 1:1', settings: 'Settings' };
+        lbl.textContent = activeWorkspaceTab === 'seo'
+          ? (activeSeoSubTab === 13 ? 'CTR & 4-View Test' : 'Title SEO')
+          : (tabLabels[activeWorkspaceTab] || 'Dashboard');
       }
     }
 
@@ -11069,6 +11109,8 @@ Return ONLY valid JSON:
       renderThumbnailSizeGrid();
       const restored = restoreStudioState();
       loadSavedChannelLinks();
+      updateCompactStyleSummary();
+      switchStylePickerTab('format');
       initDailyParvAutoSense();
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       switchWorkspaceTab('dashboard');
